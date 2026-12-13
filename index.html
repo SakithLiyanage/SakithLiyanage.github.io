@@ -39,6 +39,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="responsive.css" />
@@ -333,8 +342,9 @@
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-ring-label"></span></div>
-  <!-- Particle Canvas -->
+  <!-- Particle & Three.js WebGL Canvases -->
   <canvas id="particle-canvas"></canvas>
+  <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
   <div class="overlay"></div>
 
   <header id="header">
@@ -738,6 +748,32 @@
       </div>
     </div>
 
+    <!-- Interactive 3D Tech-Stack Constellation (Three.js + Blender GLB) -->
+    <div class="three-tech-stage" id="threeTechStage">
+      <div class="three-stage-hud">
+        <span class="three-stage-label"><i class="bx bx-cube-alt"></i> 02.5 // INTERACTIVE_3D_STACK &middot; WEBGL + BLENDER GLB</span>
+        <div class="three-stage-controls">
+          <button type="button" class="three-hud-btn is-active" id="threeAutoBtn" title="Toggle auto-rotation">
+            <i class="bx bx-sync"></i> Auto Orbit
+          </button>
+          <button type="button" class="three-hud-btn" id="threeResetBtn" title="Reset camera angle">
+            <i class="bx bx-reset"></i> Reset
+          </button>
+        </div>
+      </div>
+      <canvas id="threeTechCanvas" aria-label="Interactive 3D Tech Stack Constellation"></canvas>
+      <div class="three-node-card" id="threeNodeCard">
+        <span class="three-node-cat">Interactive 3D Stack</span>
+        <h4>Drag to orbit 360&deg; &middot; Hover or click any node</h4>
+        <p>Real-time Blender GLB core + 14 interactive WebGL skill nodes.</p>
+      </div>
+      <div class="three-legend" aria-hidden="true">
+        <span><i class="dot-fe"></i> Frontend</span>
+        <span><i class="dot-be"></i> Backend &amp; Cloud</span>
+        <span><i class="dot-ai"></i> Mobile &amp; AI</span>
+      </div>
+    </div>
+
     <div class="tech-stack">
       <div class="tech-categories">
         <div class="tech-category">
@@ -964,11 +1000,9 @@
       </div>
 
       <div class="portfolio-box mix web mobile ai-cloud">
-        <div class="portfolio-img portfolio-3d-media">
-          <video class="portfolio-3d-video" autoplay loop muted playsinline preload="metadata" poster="img/bizpilot-poster.png" aria-label="BizPilot AI 3D holographic core animation">
-            <source src="img/bizpilot-3d.webm" type="video/webm" />
-            <source src="img/bizpilot-3d.mp4" type="video/mp4" />
-          </video>
+        <div class="portfolio-visual">
+          <i class="bx bx-bot"></i>
+          <span>AI Business OS Monorepo</span>
         </div>
         <div class="portfolio-content">
           <h3>BizPilot AI &mdash; SME Business Operating System</h3>
@@ -1600,11 +1634,8 @@
     </div>
     <div class="awards-container">
       <div class="award-item">
-        <div class="award-icon award-icon-3d">
-          <video class="award-3d-video" autoplay loop muted playsinline preload="metadata" poster="img/trophy-poster.png" aria-label="3D crystal award trophy animation">
-            <source src="img/trophy-3d.webm" type="video/webm" />
-            <source src="img/trophy-3d.mp4" type="video/mp4" />
-          </video>
+        <div class="award-icon">
+          <i class="bx bx-trophy"></i>
         </div>
         <div class="award-content">
           <h3>Dean's List (3&times; Honoree) · SLIIT</h3>
@@ -1890,6 +1921,8 @@
   <script src="script.js"></script>
   <!-- Sakith Personal Assistant -->
   <script src="assistant.js"></script>
+  <!-- Three.js WebGL + Blender GLB Scene -->
+  <script type="module" src="three-scene.js"></script>
 </body>
 
 </html>

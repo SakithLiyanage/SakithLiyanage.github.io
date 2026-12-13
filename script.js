@@ -99,7 +99,7 @@
     }
 
     function animate() {
-        if (document.hidden) {
+        if (document.hidden || document.body.classList.contains('three-active')) {
             animId = null;
             return;
         }
@@ -671,7 +671,7 @@ function showToast(message) {
                 vClone.appendChild(src);
             });
             modalMedia.appendChild(vClone);
-            vClone.play().catch(() => {});
+            vClone.play().catch(() => { });
         } else if (img) {
             const clone = document.createElement('img');
             clone.src = img.src;
@@ -1212,7 +1212,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('DOMContentLoaded', function () {
         const banner = document.querySelector('.proposal');
         const visual = document.getElementById('proposalVisual');
-        const video  = document.getElementById('ideaVideo');
+        const video = document.getElementById('ideaVideo');
         if (!banner || !visual || !video) return;
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1231,7 +1231,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             try {
                 video.playbackRate = currentRate;
-            } catch (_) {}
+            } catch (_) { }
         }
 
         function setTargetRate(rate) {
@@ -1288,7 +1288,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (reducedMotion.matches) return;
-                    if (entry.isIntersecting) video.play().catch(() => {});
+                    if (entry.isIntersecting) video.play().catch(() => { });
                     else video.pause();
                 });
             }, { threshold: 0.15 });
@@ -1303,8 +1303,8 @@ document.addEventListener('DOMContentLoaded', function () {
 (function initAboutAvatarInteractive() {
     document.addEventListener('DOMContentLoaded', function () {
         const container = document.querySelector('.about-img');
-        const wrap      = document.getElementById('aboutAvatarWrap');
-        const video     = document.getElementById('aboutAvatarVideo');
+        const wrap = document.getElementById('aboutAvatarWrap');
+        const video = document.getElementById('aboutAvatarVideo');
         if (!container || !wrap || !video) return;
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1332,7 +1332,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (reducedMotion.matches) return;
-                    if (entry.isIntersecting) video.play().catch(() => {});
+                    if (entry.isIntersecting) video.play().catch(() => { });
                     else video.pause();
                 });
             }, { threshold: 0.15 });
@@ -1354,7 +1354,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else if ('IntersectionObserver' in window) {
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    if (entry.isIntersecting) entry.target.play().catch(() => { });
                     else entry.target.pause();
                 });
             }, { threshold: 0.1 });
