@@ -456,10 +456,6 @@ function showToast(message) {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal-visible');
-                const tag = entry.target.querySelector('.section-tag');
-                if (tag && !tag.dataset.scrambled) {
-                    scrambleText(tag);
-                }
                 obs.unobserve(entry.target);
             }
         });
@@ -712,7 +708,15 @@ function showToast(message) {
         }
 
         modalActions.innerHTML = '';
+        if (card.dataset.slug) {
+            const csBtn = document.createElement('a');
+            csBtn.href = `projects/?slug=${encodeURIComponent(card.dataset.slug)}`;
+            csBtn.className = 'btn';
+            csBtn.innerHTML = '<i class="bx bx-book-open"></i> Full Case Study';
+            modalActions.appendChild(csBtn);
+        }
         links.forEach((a) => {
+            if (a.classList.contains('case-study')) return;
             const btn = document.createElement('a');
             btn.href = a.href;
             btn.target = '_blank';
@@ -780,6 +784,7 @@ function showToast(message) {
         { group: 'Navigate', icon: 'bx-layer', title: 'Tech Stack', sub: 'Frontend, Backend, Cloud, Mobile & Design tools', action: () => scrollToSection('#tech-skills') },
         { group: 'Navigate', icon: 'bx-cog', title: 'Services', sub: 'Web, Cloud/Backend, Mobile & UI/UX services', action: () => scrollToSection('#services') },
         { group: 'Navigate', icon: 'bx-briefcase-alt', title: 'Portfolio Projects', sub: 'Browse & search 38 projects', action: () => scrollToSection('#portfolio') },
+        { group: 'Navigate', icon: 'bx-buildings', title: 'Professional Experience', sub: 'Data Management Systems & SLIIT timeline', action: () => scrollToSection('#experience') },
         { group: 'Navigate', icon: 'bx-trophy', title: 'Awards & Achievements', sub: 'SLIIT Dean\'s List, Hackathons & CodeFest', action: () => scrollToSection('#awards') },
         { group: 'Navigate', icon: 'bx-envelope', title: 'Contact', sub: 'Send a message or copy contact info', action: () => scrollToSection('#contact') }
     ];
@@ -1393,6 +1398,37 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (submitBtn) submitBtn.disabled = false;
                     if (btnText) btnText.textContent = origText;
                 }
+            });
+        }
+
+        // Guard: ES module Three.js scenes require HTTP(S), not file://
+        if (window.location.protocol === 'file:') {
+            const techStage = document.getElementById('threeTechStage');
+            const nodeCard = document.getElementById('threeNodeCard');
+            if (techStage) techStage.classList.add('three-fallback-mode');
+            if (nodeCard) {
+                nodeCard.innerHTML =
+                    '<span class="three-node-cat">Local Preview Notice</span>' +
+                    '<h4>Open via HTTP server for 3D WebGL</h4>' +
+                    '<p>Browsers block ES modules &amp; GLB files on <code>file://</code>. Open <strong>http://127.0.0.1:5500/</strong> or <strong>https://sakith.me/</strong>.</p>';
+            }
+        }
+
+        // Subtle GSAP + ScrollTrigger editorial reveals (respects reduced motion)
+        if (!reducedMotion.matches && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+            window.gsap.utils.toArray('.timeline-card, .cert-pill-card').forEach((el) => {
+                window.gsap.from(el, {
+                    y: 22,
+                    opacity: 0,
+                    duration: 0.65,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 88%',
+                        once: true
+                    }
+                });
             });
         }
     });

@@ -20,13 +20,13 @@
     height: 62px;
     padding: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
     border: none;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 32px rgba(139,92,246,.5);
+    box-shadow: 0 8px 32px rgba(59,130,246,.45);
     transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
     outline: none;
     flex-shrink: 0;
@@ -111,10 +111,10 @@
     max-height: 620px;
     display: flex;
     flex-direction: column;
-    background: rgba(7,7,22,.97);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border: 1px solid rgba(139,92,246,.22);
+    background: rgba(11,16,27,.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(59,130,246,.26);
     border-radius: 22px;
     overflow: hidden;
     box-shadow:

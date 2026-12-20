@@ -10,10 +10,11 @@
 - **GitHub:** https://github.com/SakithLiyanage (42 public repositories, 1,650+ contributions in the past year)
 - **LinkedIn:** https://www.linkedin.com/in/sakith-chanlaka/
 - **Website:** https://sakith.me/
+- **Engineering Case Studies:** https://sakith.me/projects/
 
 ## Core Technical Stack
 - **Languages:** Java, TypeScript, JavaScript (ES6+), C#, Kotlin, Python, Dart, C, C++, SQL
-- **Frontend:** React 18, Next.js, Vite, Tailwind CSS, Shadcn UI, Framer Motion, Bootstrap, SASS
+- **Frontend & 3D:** React 18, Next.js, Vite, Tailwind CSS, Shadcn UI, Three.js, WebGL, Blender 3D, Framer Motion, Bootstrap, SASS
 - **Backend & Cloud:** Java Spring Boot, ASP.NET Core (.NET 8), Node.js, Express.js, Prisma ORM, PostgreSQL, MongoDB, MySQL, RabbitMQ, Redis, Docker, Kubernetes, AWS
 - **Mobile:** Flutter (Dart), Native Android (Kotlin / Java)
 - **AI & Security:** Google Gemini, Groq (Llama 3), OpenRouter, Qwen2-VL, Sentence-BERT, Tesseract.js OCR, OAuth 2.0 / OIDC, JWT

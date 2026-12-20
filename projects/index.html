@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090F" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Sakith Liyanage" />
+  <title>Engineering Case Studies | Sakith Liyanage</title>
+  <meta name="description" content="Software engineering case studies by Sakith Liyanage: Solvance, HEART, BizPilot AI, SynapseCare, BuildMart Secure, TrustFund, NovaPOS, and BizNest." />
+  <link rel="canonical" id="canonicalLink" href="https://sakith.me/projects/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sakith Liyanage Portfolio" />
+  <meta property="og:title" id="ogTitle" content="Engineering Case Studies | Sakith Liyanage" />
+  <meta property="og:description" id="ogDesc" content="Architecture, problem statements, tech stacks, and repositories for Sakith Liyanage's flagship software engineering projects." />
+  <meta property="og:url" id="ogUrl" content="https://sakith.me/projects/" />
+  <meta property="og:image" content="https://sakith.me/img/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twTitle" content="Engineering Case Studies | Sakith Liyanage" />
+  <meta name="twitter:description" id="twDesc" content="Architecture, problem statements, tech stacks, and repositories for Sakith Liyanage's flagship software engineering projects." />
+  <meta name="twitter:image" content="https://sakith.me/img/og-card.jpg" />
+  <script type="application/ld+json" id="projectSchema">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": "Engineering Case Studies — Sakith Liyanage",
+          "url": "https://sakith.me/projects/",
+          "author": { "@type": "Person", "name": "Sakith Liyanage", "url": "https://sakith.me/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sakith.me/" },
+            { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://sakith.me/projects/" }
+          ]
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/png" href="../img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    body { background: #07090F; color: #f8fafc; min-height: 100vh; }
+    .cs-shell { max-width: 1040px; margin: 0 auto; padding: 112px 24px 80px; }
+    .cs-topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; background: rgba(7, 9, 15, 0.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .cs-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .cs-back:hover { color: #f8fafc; }
+    .cs-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: #38bdf8; background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 1.1rem;
+    }
+    .cs-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12;
+      letter-spacing: -0.025em; margin-bottom: 1rem; color: #f8fafc;
+    }
+    .cs-summary { font-size: 1.05rem; color: #94a3b8; max-width: 66ch; line-height: 1.7; margin-bottom: 1.6rem; }
+    .cs-meta-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+    .cs-role-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #cbd5e1;
+      background: #111827; border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 7px 14px; border-radius: 8px;
+    }
+    .cs-hero-img {
+      width: 100%; max-height: 480px; object-fit: cover; display: block;
+      border-radius: 18px; border: 1px solid rgba(148, 163, 184, 0.16);
+      background: #0B101B; margin-bottom: 2.5rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .cs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    .cs-card {
+      background: #0B101B; border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px; padding: 1.6rem;
+    }
+    .cs-card.full { grid-column: 1 / -1; }
+    .cs-card h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem;
+      color: #f8fafc; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;
+    }
+    .cs-card h2 i { color: #3b82f6; }
+    .cs-card p, .cs-card li { color: #94a3b8; font-size: 0.94rem; line-height: 1.7; }
+    .cs-card ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .cs-card ul li { list-style: disc; }
+    .cs-stack { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.5rem; }
+    .cs-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: #e2e8f0; background: #111827;
+      border: 1px solid rgba(59, 130, 246, 0.32); padding: 6px 12px; border-radius: 999px;
+    }
+    .cs-more { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+    .cs-more h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .cs-more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .cs-more-link {
+      display: block; padding: 1rem 1.15rem; border-radius: 12px; text-decoration: none;
+      background: #0B101B; border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .cs-more-link:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-3px); }
+    .cs-more-link strong { display: block; color: #f8fafc; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .cs-more-link span { font-size: 0.78rem; color: #94a3b8; }
+    @media (max-width: 768px) { .cs-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="cs-topbar">
+    <a href="../#home" class="logo code-logo"><span class="logo-bracket">&lt;</span>Sakith<span class="logo-ext">.dev</span><span class="logo-bracket"> /&gt;</span></a>
+    <a href="../#portfolio" class="cs-back"><i class="bx bx-arrow-back"></i> Back to All 38 Projects</a>
+  </header>
+
+  <main class="cs-shell" id="csRoot">
+    <noscript>
+      <h1>Featured Software Engineering Case Studies — Sakith Liyanage</h1>
+      <p>Explore flagship software engineering projects by Sakith Liyanage:</p>
+      <ul>
+        <li><a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System">Solvance — Smart Solar Microgrid Trading System</a></li>
+        <li><a href="https://github.com/SakithLiyanage/J26-SE-334">HEART (J26-SE-334) — Mobile Robustness Testing Framework</a></li>
+        <li><a href="https://github.com/SakithLiyanage/BizPilot-Project">BizPilot AI — Multi-Platform SME Business OS</a></li>
+        <li><a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform">SynapseCare — Cloud-Native Healthcare Platform</a></li>
+        <li><a href="https://github.com/SakithLiyanage/BuildMart-Secure">BuildMart Secure — Security-Hardened Construction Marketplace</a></li>
+        <li><a href="https://github.com/SakithLiyanage/NGO-donation-tracker">TrustFund — NGO Donation &amp; Transparency Tracker</a></li>
+        <li><a href="https://github.com/SakithLiyanage/NovaPOS_POS_System">NovaPOS — AI-Powered Point of Sale System</a></li>
+        <li><a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App">BizNest — Entrepreneurial Toolkit Mobile App</a></li>
+      </ul>
+    </noscript>
+  </main>
+
+  <script type="module">
+    import { CASE_STUDIES } from '../js/projects-data.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get('slug') || '').toLowerCase();
+    const root = document.getElementById('csRoot');
+    const allStudies = Object.values(CASE_STUDIES);
+    const study = CASE_STUDIES[slug];
+
+    if (!study) {
+      document.title = 'Engineering Case Studies | Sakith Liyanage';
+      root.innerHTML = `
+        <span class="cs-eyebrow">CASE_STUDIES // INDEX</span>
+        <h1 class="cs-title">Featured Engineering Case Studies</h1>
+        <p class="cs-summary">Select a flagship project below to inspect its problem statement, system architecture, engineering responsibilities, and technology stack.</p>
+        <div class="cs-more-grid">
+          ${allStudies.map(s => `
+            <a class="cs-more-link" href="?slug=${s.slug}">
+              <strong>${s.title}</strong>
+              <span>${s.category}</span>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      document.title = `${study.title} | Sakith Liyanage`;
+      const canonicalUrl = `https://sakith.me/projects/?slug=${study.slug}`;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute('content', study.summary.slice(0, 158));
+      const canonEl = document.getElementById('canonicalLink');
+      if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+      const ogTitle = document.getElementById('ogTitle');
+      if (ogTitle) ogTitle.setAttribute('content', `${study.title} | Sakith Liyanage`);
+      const ogDesc = document.getElementById('ogDesc');
+      if (ogDesc) ogDesc.setAttribute('content', study.summary.slice(0, 158));
+      const ogUrl = document.getElementById('ogUrl');
+      if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+      const twTitle = document.getElementById('twTitle');
+      if (twTitle) twTitle.setAttribute('content', `${study.title} | Sakith Liyanage`);
+      const twDesc = document.getElementById('twDesc');
+      if (twDesc) twDesc.setAttribute('content', study.summary.slice(0, 158));
+      const schemaEl = document.getElementById('projectSchema');
+      if (schemaEl) {
+        schemaEl.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareSourceCode',
+              name: study.title,
+              description: study.summary,
+              url: canonicalUrl,
+              codeRepository: study.github,
+              programmingLanguage: study.stack,
+              author: { '@type': 'Person', name: 'Sakith Liyanage', url: 'https://sakith.me/' }
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sakith.me/' },
+                { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://sakith.me/projects/' },
+                { '@type': 'ListItem', position: 3, name: study.title, item: canonicalUrl }
+              ]
+            }
+          ]
+        });
+      }
+      const related = allStudies.filter(s => s.slug !== study.slug).slice(0, 4);
+      root.innerHTML = `
+        <span class="cs-eyebrow">${study.category}</span>
+        <h1 class="cs-title">${study.title}</h1>
+        <p class="cs-summary">${study.summary}</p>
+        <div class="cs-meta-row">
+          <span class="cs-role-pill">Role: ${study.role}</span>
+          <a href="${study.github}" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="bx bxl-github"></i> View Repository</a>
+          ${study.demo ? `<a href="${study.demo}" target="_blank" rel="noopener noreferrer" class="btn"><i class="bx bx-link-external"></i> ${study.demoLabel || 'Live Demo'}</a>` : ''}
+        </div>
+        <img class="cs-hero-img" src="${study.image}" alt="${study.title}" />
+        <div class="cs-grid">
+          <section class="cs-card">
+            <h2><i class="bx bx-error-circle"></i> Problem Statement</h2>
+            <p>${study.problem}</p>
+          </section>
+          <section class="cs-card">
+            <h2><i class="bx bx-bulb"></i> Proposed Solution</h2>
+            <p>${study.solution}</p>
+          </section>
+          <section class="cs-card full">
+            <h2><i class="bx bx-network-chart"></i> System Architecture</h2>
+            <p>${study.architecture}</p>
+          </section>
+          <section class="cs-card">
+            <h2><i class="bx bx-check-shield"></i> Engineering Responsibilities</h2>
+            <ul>${study.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul>
+          </section>
+          <section class="cs-card">
+            <h2><i class="bx bx-star"></i> Key Features</h2>
+            <ul>${study.keyFeatures.map(f => `<li>${f}</li>`).join('')}</ul>
+          </section>
+          <section class="cs-card full">
+            <h2><i class="bx bx-layer"></i> Technology Stack</h2>
+            <div class="cs-stack">${study.stack.map(t => `<span class="cs-pill">${t}</span>`).join('')}</div>
+          </section>
+        </div>
+        <section class="cs-more">
+          <h3>Explore More Case Studies</h3>
+          <div class="cs-more-grid">
+            ${related.map(s => `
+              <a class="cs-more-link" href="?slug=${s.slug}">
+                <strong>${s.title}</strong>
+                <span>${s.category}</span>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+  </script>
+</body>
+</html>
