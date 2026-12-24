@@ -55,12 +55,19 @@ const journey = $('.journey'), steps = $$('.step'), railBox = $('.rail'), rail =
 const navLinks = $$('.nav nav a'), marks = navLinks.map((a) => $(a.hash));
 let tops = [], lastY = scrollY, queued = false;
 const measureSteps = () => { const j = journey.getBoundingClientRect().top + scrollY; tops = steps.map((s) => s.offsetTop + j); };
-const progress = () => clamp(tops.length ? 1 + (scrollY - tops[0]) / (tops[1] - tops[0] || 1) : 0, 0, 5);
+// 0 at the hero, then n when section n reaches the top; sections may differ in height
+const progress = () => {
+  if (!tops.length || scrollY <= 0) return 0;
+  const i = tops.findIndex((t) => scrollY < t);
+  if (i < 0) return tops.length;
+  const from = i ? tops[i - 1] : 0;
+  return i + (scrollY - from) / (tops[i] - from || 1);
+};
 function onScroll() {
   queued = false;
   const at = Math.round(progress());
-  journey.style.setProperty('--ground', at ? steps[at - 1].style.getPropertyValue('--g') : 'var(--sun)');
-  railBox.classList.toggle('on', progress() > 0.6);
+  journey.style.setProperty('--ground', at ? steps[at - 1].style.getPropertyValue('--g') : '#14040b');
+  railBox.classList.toggle('on', progress() > 0.6 && progress() < 5.5);
   rail.forEach((a, i) => a.toggleAttribute('aria-current', i === at - 1));
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('away', scrollY > lastY && scrollY > innerHeight * 0.6); lastY = scrollY; }
   let cur = -1;
@@ -76,10 +83,46 @@ addEventListener('resize', () => { measureSteps(); onScroll(); });
 measureSteps(); onScroll();
 
 /* ---------- the 3D tower arrives after the words ---------- */
+let tower = null;
 const startStack = () => import('./stack3d.js')
-  .then((m) => m.mountStack($('.stage canvas'), { progress, reduced }))
+  .then((m) => { tower = m.mountStack($('.stage canvas'), { progress, reduced }); })
   .catch((e) => console.warn('3D scene unavailable, page continues without it.', e));
 if ('requestIdleCallback' in window) requestIdleCallback(startStack, { timeout: 1200 }); else setTimeout(startStack, 200);
+
+/* a real request to this site, timed, while the tower shows it travelling */
+const ping = $('#ping'), pong = $('#pong');
+ping.addEventListener('click', async () => {
+  ping.disabled = true; pong.textContent = '';
+  const shown = tower ? tower.send() : Promise.resolve(), t0 = performance.now();
+  let line;
+  try {
+    const r = await fetch('site.webmanifest', { cache: 'no-store' }); await r.text();
+    line = `${r.status} ${r.ok ? 'OK' : 'error'}. This site answered in ${Math.max(1, Math.round(performance.now() - t0))} ms.`;
+  } catch { line = 'No answer. You may be offline.'; }
+  await shown; pong.textContent = line; ping.disabled = false;
+});
+
+/* headings rise word by word; screenshots open and lean toward the pointer */
+if (!reduced) {
+  const show = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); } }), { threshold: 0.25 });
+  $$('.band h2').forEach((h) => {
+    if ($('.name', h)) return;
+    const words = h.textContent.trim().split(/\s+/);
+    h.replaceChildren(...words.flatMap((w, i) => {
+      const o = document.createElement('span'), s = document.createElement('span');
+      o.className = 'w'; s.textContent = w; s.style.setProperty('--n', i); o.append(s); return i ? [' ', o] : [o];
+    }));
+    h.classList.add('rise'); show.observe(h);
+  });
+  $$('.shot').forEach((s) => { s.classList.add('open'); show.observe(s); });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) cases.forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      c.style.setProperty('--ry', `${(x * 16).toFixed(2)}deg`); c.style.setProperty('--rx', `${(-y * 12).toFixed(2)}deg`);
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+}
 
 /* ---------- index: search, filter, preview ---------- */
 const items = $$('.index li'), search = $('#projectSearch'), more = $('#moreProjects'), none = $('.none');
