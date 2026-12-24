@@ -57,7 +57,7 @@ export const CASE_STUDIES = {
     title: 'BizPilot AI — SME Business Operating System',
     category: 'AI Platform · Full-Stack Monorepo & Mobile',
     role: 'Full-Stack & AI Systems Engineer',
-    image: '../img/og-card.jpg',
+    image: '../img/bizpilot-poster.png',
     summary: 'Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.',
     problem: 'Small and medium enterprises spend hours manually answering repetitive WhatsApp inquiries, typing supplier invoices into spreadsheets, and generating customer quotations across disconnected tools.',
     solution: 'Built a unified TypeScript monorepo connecting an automated WhatsApp AI agent (Groq Llama 3 + WaAPI), OCR invoice extraction (Tesseract.js), real-time inventory management, dynamic PDF quotation generation, and a Flutter mobile companion.',

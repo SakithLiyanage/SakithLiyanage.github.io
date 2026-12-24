@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 
   <!-- Google tag (gtag.js) -->
@@ -14,8 +13,8 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07090F" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#FFB61E" />
+  <meta name="color-scheme" content="light" />
   <meta name="title" content="Sakith Liyanage (Sakith Chanlaka) | Software Engineer &amp; Full Stack Developer" />
   <meta name="description"
     content="Sakith Liyanage — Software Engineer at Data Management Systems &amp; SLIIT undergraduate building React, Next.js, Spring Boot, .NET 8, AI, and 3D WebGL systems." />
@@ -48,12 +47,11 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Instrument+Sans:wght@400..700&display=swap" />
   <link rel="stylesheet" href="assistant.css" />
-  <!-- boxicon css link -->
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <!-- icon font: used only by the chat assistant, so it does not block rendering -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="canonical" href="https://sakith.me/" />
   <link rel="alternate" href="https://sakith.me/" hreflang="en" />
   <link rel="alternate" href="https://sakith.me/" hreflang="x-default" />
@@ -331,1599 +329,533 @@
     </script>
 
 </head>
-
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <!-- Scroll Progress Bar & Subtle Cinematic Lighting -->
-  <div id="scroll-progress-bar" aria-hidden="true"></div>
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-  </div>
-  <div class="cyber-grid" aria-hidden="true"></div>
-  <!-- Particle & Three.js WebGL Canvases -->
-  <canvas id="particle-canvas"></canvas>
-  <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
-  <div class="overlay"></div>
+  <a href="#main-content" class="skip">Skip to main content</a>
 
-  <header id="header">
-    <a href="#home" class="logo code-logo"><span class="logo-bracket">&lt;</span>Sakith<span class="logo-ext">.dev</span><span class="logo-bracket"> /&gt;</span></a>
-    <ul class="navlist">
-      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#tech-skills">Stack</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#portfolio">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="right-header">
-      <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command palette (Ctrl+K)">
-        <i class="bx bx-terminal"></i>
-        <span class="cmd-trigger-text">search</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-      <a href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer" class="btn">Let's chat <i
-          class="bx bx-message-dots"></i></a>
-      <div class="menu-icon">
-        <div class="bar"></div>
-      </div>
-    </div>
+  <header class="nav">
+    <a href="#home" class="me">Sakith</a>
+    <nav aria-label="Main">
+      <a href="#tech-skills">Stack</a>
+      <a href="#portfolio" class="keep">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+    <button type="button" id="cmdTrigger" aria-haspopup="dialog">Jump to<kbd>Ctrl K</kbd></button>
   </header>
 
-  <!-- ==================== HOME ==================== -->
   <main id="main-content">
-  <noscript><div style="padding:12px 20px;background:#111827;color:#e2e8f0;text-align:center;font-size:0.9rem;border-bottom:1px solid #334155;">JavaScript is disabled — interactive 3D WebGL scenes are hidden, while all 38 portfolio projects, experience, and contact links remain accessible below.</div></noscript>
-  <section class="home" id="home" aria-label="Introduction">
-    <div class="hero-info">
-      <div class="hero-eyebrow mono-pill">
-        <span class="dot"></span>
-        <span>~/sakith.me</span>
-        <span class="eyebrow-sep">&middot;</span>
-        <span class="eyebrow-branch"><i class="bx bx-git-branch"></i> main</span>
-        <span class="eyebrow-sep">&middot;</span>
-        <span class="eyebrow-status">200 OK · Open to work</span>
+  <div class="journey" id="home">
+    <div class="stagebox"><div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <nav class="rail" id="tech-rail" aria-label="Layers of the stack">
+        <a href="#interface">Interface</a>
+        <a href="#api">API</a>
+        <a href="#queue">Queue</a>
+        <a href="#ai">AI</a>
+        <a href="#data">Data</a>
+      </nav>
+    </div></div>
+    <section class="hero" aria-label="Introduction">
+      <h1><span class="sr">Sakith Liyanage, software engineer</span>
+        <span class="name" aria-hidden="true" style="display:block"><span class="row">Sakith</span><span class="row">Liyanage</span></span></h1>
+      <p class="lede">Software engineer in Colombo, Sri Lanka. I build web, cloud, mobile and AI systems, from the screen down to the database.</p>
+      <div class="acts">
+        <a class="btn solid" href="#portfolio">See the work</a>
+        <a class="btn" href="img/resume.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
       </div>
-      <div class="title-container">
-        <h1>Hi, I'm <span class="name-accent">Sakith.</span></h1>
-        <p class="hero-subheadline">Engineering Digital Experiences.</p>
-        <p class="hero-identity">Software Engineer | Full-Stack Developer | Creative Technologist</p>
-        <div class="text-animate">
-          <h2 style="font-size: 22px">Focus: <span class="typing-text">Software Engineer</span></h2>
-        </div>
+      <p class="now">Now at Data Management Systems. Open to collaborations.</p>
+    </section>
+    <span id="tech-skills"></span>
+    <section class="step" id="interface" style="--g:var(--pink)" aria-label="Interface">
+      <div class="step-body">
+        <h2>Interface</h2>
+        <p>What people touch. Web apps in React and Next.js, native Android and Flutter on phones.</p>
+        <ul class="tech"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Framer Motion</li><li>Three.js</li><li>Flutter</li><li>Kotlin</li></ul>
+        <p>Solvance pairs a React portal with a native Android station map. <a href="projects/?slug=solvance">Read the case study</a></p>
       </div>
-
-      <p>
-        Building scalable software systems, intelligent applications and meaningful digital experiences &mdash;
-        with 5+ years of full-stack engineering across React, Next.js, TypeScript, Java Spring Boot, ASP.NET Core, Flutter, and cloud-native tooling.
-      </p>
-
-      <div class="btn-box">
-        <a href="#portfolio" class="btn">Explore Projects <i class="bx bx-right-arrow-alt"></i></a>
-        <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn d-CV">Download CV <i class="bx bx-download"></i></a>
+    </section>
+    <section class="step" id="api" style="--g:var(--orange)" aria-label="API">
+      <div class="step-body">
+        <h2>API</h2>
+        <p>Where rules live. Enterprise services in Spring Boot and .NET, with sign-in and permissions handled properly.</p>
+        <ul class="tech"><li>Java Spring Boot</li><li>ASP.NET Core (.NET 8)</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>OAuth 2.0 / OIDC</li><li>JWT</li></ul>
+        <p>BuildMart Secure closed 25 distinct CWE weaknesses here. <a href="projects/?slug=buildmart-secure">Read the case study</a></p>
       </div>
-
-      <div class="social-media">
-        <div class="bg-icon">
-          <a href="https://www.linkedin.com/in/sakith-chanlaka/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
-              class="bx bxl-linkedin"></i></a>
-        </div>
-        <div class="bg-icon">
-          <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-        </div>
-        <div class="bg-icon">
-          <a href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
-              class="bx bxl-whatsapp"></i></a>
-        </div>
-        <div class="bg-icon">
-          <a href="https://www.youtube.com/channel/UCV0CYfi3zsP5MEstI24aPMA" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
-              class="bx bxl-youtube"></i></a>
-        </div>
+    </section>
+    <section class="step" id="queue" style="--g:var(--sky)" aria-label="Queue and containers">
+      <div class="step-body">
+        <h2>Queue and containers</h2>
+        <p>Work that should not make anyone wait goes on a queue, and every service ships in its own container.</p>
+        <ul class="tech"><li>RabbitMQ</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>IIS</li><li>DigitalOcean</li><li>Vercel</li></ul>
+        <p>SynapseCare sends its notifications over RabbitMQ. <a href="projects/?slug=synapsecare">Read the case study</a></p>
       </div>
-
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-number">5+</span>
-          <span class="stat-label">Years Exp</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">42+</span>
-          <span class="stat-label">GitHub Repos</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">500+</span>
-          <span class="stat-label">LinkedIn Connects</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-number">1,650+</span>
-          <span class="stat-label">Yearly Commits</span>
-        </div>
+    </section>
+    <section class="step" id="ai" style="--g:var(--butter)" aria-label="AI">
+      <div class="step-body">
+        <h2>AI</h2>
+        <p>Models with a job to do: reading invoices, answering customers, spotting broken screens.</p>
+        <ul class="tech"><li>Google Gemini</li><li>Groq (Llama 3)</li><li>OpenRouter</li><li>Qwen2-VL</li><li>Sentence-BERT</li><li>Tesseract.js OCR</li></ul>
+        <p>HEART uses a vision-language model to find GUI defects. <a href="projects/?slug=heart">Read the case study</a></p>
       </div>
-    </div>
-
-    <div class="img-hero hero-right-stack">
-      <div class="img-hero-wrapper" data-tilt="subtle">
-        <img src="img/opt/itz-me.webp" alt="Portrait of Sakith Liyanage, Software Engineer &amp; Full Stack Developer" fetchpriority="high" decoding="async" width="420" height="420" />
-        <div class="img-hero-ring"></div>
-        <div class="hero-float-badge badge-1">
-          <i class="bx bx-code-curly"></i>
-          <span>Spring Boot &amp; .NET 8</span>
-        </div>
-        <div class="hero-float-badge badge-2">
-          <i class="bx bx-brain"></i>
-          <span>React · Next.js · AI</span>
-        </div>
-        <div class="hero-float-badge badge-3">
-          <i class="bx bx-trophy"></i>
-          <span>3&times; SLIIT Dean's List</span>
-        </div>
+    </section>
+    <section class="step" id="data" style="--g:var(--paper)" aria-label="Data">
+      <div class="step-body">
+        <h2>Data</h2>
+        <p>Where it all has to be right. Relational when the shape is known, documents when it is not.</p>
+        <ul class="tech"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>SQL</li></ul>
+        <p>BizPilot AI keeps stock, quotes and invoices in PostgreSQL. <a href="projects/?slug=bizpilot-ai">Read the case study</a></p>
       </div>
+    </section>
+  </div>
 
-      <!-- Interactive Engineering Terminal -->
-      <div class="hero-terminal" id="heroTerminal" aria-label="Interactive developer terminal">
-        <div class="term-chrome">
-          <div class="term-dots">
-            <span class="dot-red"></span>
-            <span class="dot-yellow"></span>
-            <span class="dot-green"></span>
-          </div>
-          <span class="term-title">sakith@colombo: ~/portfolio &mdash; zsh</span>
-          <span class="term-badge">LIVE CLI</span>
+  <section class="band work" id="portfolio">
+    <div class="wrap">
+      <h2>Eight systems worth opening up</h2>
+      <p class="lede">Each has a case study covering the problem, the architecture and what I was responsible for.</p>
+      <div class="deck">
+      <article class="case" style="--c:var(--sun)">
+        <div class="case-text">
+          <h3>Solvance</h3>
+          <p class="kind">Smart solar microgrid trading</p>
+          <p class="sum">Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations and QR verification.</p>
+          <dl><dt>Role</dt><dd>Group Leader &amp; Full-Stack Engineer</dd><dt>Built with</dt><dd>C# ASP.NET Core, React, Vite, Android (Java), MongoDB, Google Maps SDK, QR Verification</dd></dl>
+          <div class="acts"><a href="projects/?slug=solvance">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
         </div>
-        <div class="term-quick-cmds" id="termQuickCmds">
-          <button type="button" data-cmd="whoami">whoami</button>
-          <button type="button" data-cmd="stack">stack</button>
-          <button type="button" data-cmd="projects">projects</button>
-          <button type="button" data-cmd="neofetch">neofetch</button>
-          <button type="button" data-cmd="help">help</button>
+        <div class="shot"><img class="tall" width="720" height="1600" src="img/opt/solvance.webp" alt="Solvance screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--maroon);--f:#fff">
+        <div class="case-text">
+          <h3>HEART</h3>
+          <p class="kind">Mobile robustness testing, final-year research</p>
+          <p class="sum">Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental and human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.</p>
+          <dl><dt>Role</dt><dd>Research Engineer &amp; Full-Stack Developer</dd><dt>Built with</dt><dd>React 18, Vite, Three.js, Recharts, Python, Qwen2-VL, Sentence-BERT</dd></dl>
+          <div class="acts"><a href="projects/?slug=heart">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
         </div>
-        <div class="term-body" id="termBody"></div>
-        <div class="term-input-row">
-          <span class="term-prompt"><span class="tp-user">sakith</span><span class="tp-sep">@</span><span class="tp-host">dev</span><span class="tp-path">:~$</span></span>
-          <input type="text" id="termInput" placeholder="type 'help', 'stack', 'projects', 'neofetch'..." autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
+        <div class="shot"><img width="1000" height="625" src="img/opt/heart-ui.webp" alt="HEART screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--pink)">
+        <div class="case-text">
+          <h3>BizPilot AI</h3>
+          <p class="kind">A business operating system for small companies</p>
+          <p class="sum">Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.</p>
+          <dl><dt>Role</dt><dd>Full-Stack &amp; AI Systems Engineer</dd><dt>Built with</dt><dd>TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Shadcn UI, Flutter, Groq AI (Llama 3), Tesseract.js OCR</dd></dl>
+          <div class="acts"><a href="projects/?slug=bizpilot-ai">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ABOUT ==================== -->
-  <section class="about" id="about">
-    <div class="about-inner">
-      <div class="about-img">
-        <div class="about-img-frame about-avatar-interactive" id="aboutAvatarWrap">
-          <video id="aboutAvatarVideo" class="aboutHero about-avatar-video" autoplay loop muted playsinline preload="auto" poster="img/about-avatar-poster.png" aria-label="Animated 3D portrait of Sakith Liyanage">
-            <source src="img/about-avatar.webm" type="video/webm" />
-            <source src="img/about-avatar.mp4" type="video/mp4" />
-          </video>
-          <div class="about-avatar-sheen" aria-hidden="true"></div>
+        <div class="shot"><video muted loop playsinline preload="none" width="512" height="288" poster="img/bizpilot-poster.png" aria-label="BizPilot AI product animation"><source src="img/bizpilot-3d.webm" type="video/webm" /><source src="img/bizpilot-3d.mp4" type="video/mp4" /></video></div>
+      </article>
+      <article class="case" style="--c:var(--sky)">
+        <div class="case-text">
+          <h3>SynapseCare</h3>
+          <p class="kind">Cloud-native healthcare platform</p>
+          <p class="sum">Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.</p>
+          <dl><dt>Role</dt><dd>Microservices &amp; Backend Engineer</dd><dt>Built with</dt><dd>Java Spring Boot, PostgreSQL 15, RabbitMQ, Docker, Kubernetes, REST APIs</dd></dl>
+          <div class="acts"><a href="projects/?slug=synapsecare">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
-        <div class="about-img-decoration"></div>
-        <div class="about-img-decoration2"></div>
-      </div>
-      <div class="about-content">
-        <div class="section-tag">01 // WHO_I_AM</div>
-        <h2 class="heading">About Me</h2>
-        <h3>Software Engineer · Full Stack Developer · SLIIT Undergraduate</h3>
-        <p>
-          Software Engineer at <strong style="color:#60a5fa">Data Management Systems (Pvt) Ltd</strong> (Division 2),
-          currently pursuing a BSc (Hons) in Information Technology specializing in Software Engineering at SLIIT
-          (Cumulative GPA: 3.55). With 5+ years of coding experience, I architect intuitive front-end
-          experiences, enterprise .NET &amp; Java Spring Boot backends, mobile apps, and AI-driven platforms &mdash;
-          recently building systems such as <strong style="color:#22d3ee">Solvance</strong>,
-          <strong style="color:#22d3ee">HEART (J26-SE-334)</strong>, and <strong style="color:#22d3ee">BizPilot AI</strong>.
-          A 3-time SLIIT Dean's List achiever (SGPA &gt; 3.70), 1st Runner-Up at SLIIT MS Club Mini Hackathon 2025, and
-          Top 10 Finalist at ReviveNation CodeFest 2025 &mdash; with 500+ LinkedIn connections, 42 public repositories, and 1,650+ contributions on GitHub in the past year.
-        </p>
-        <blockquote class="about-philosophy">
-          <strong>Engineering Philosophy:</strong> Prioritize clean architecture, security by default, measurable performance, and thoughtful visual craft so complex backend systems feel effortless to the people who use them.
-        </blockquote>
-        <div class="github-stats">
-          <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer" class="github-profile-link">
-            <i class="bx bxl-github"></i> github.com/SakithLiyanage
-          </a>
-          <div class="github-metrics">
-            <div class="metric">
-              <span class="count">42</span>
-              <span class="label">Public Repositories</span>
-            </div>
-            <div class="metric">
-              <span class="count">1,650+</span>
-              <span class="label">Contributions (Past Year)</span>
-            </div>
-            <div class="metric">
-              <span class="count">2,700+</span>
-              <span class="label">Total Contributions</span>
-            </div>
-          </div>
+        <div class="shot"><img width="1000" height="558" src="img/opt/synapsecare.webp" alt="SynapseCare screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--orange)">
+        <div class="case-text">
+          <h3>BuildMart Secure</h3>
+          <p class="kind">A hardened construction marketplace</p>
+          <p class="sum">Scalable MERN auction and procurement platform for the construction industry, hardened in BuildMart-Secure by remediating 25 distinct CWE vulnerabilities and adding Google OAuth 2.0 / OIDC.</p>
+          <dl><dt>Role</dt><dd>Full-Stack &amp; Security Remediation Engineer</dd><dt>Built with</dt><dd>MongoDB, Express, React, Tailwind CSS, Google OAuth 2.0 / OIDC, Helmet / CSP, OWASP / CWE Remediation</dd></dl>
+          <div class="acts"><a href="projects/?slug=buildmart-secure">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
         </div>
-        <div class="about-btn ide-tabs">
-          <button type="button" class="active"><i class="bx bx-code-curly"></i> skills.json</button>
-          <button type="button"><i class="bx bx-terminal"></i> experience.log</button>
-          <button type="button"><i class="bx bx-badge-check"></i> certs.yml</button>
-          <button type="button"><i class="bx bx-book-alt"></i> education.md</button>
-          <button type="button"><i class="bx bxl-github"></i> github.stat</button>
+        <div class="shot"><img width="1000" height="668" src="img/opt/buildmart.webp" alt="BuildMart Secure screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--maroon);--f:#fff">
+        <div class="case-text">
+          <h3>TrustFund</h3>
+          <p class="kind">NGO donation and transparency tracker</p>
+          <p class="sum">Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.</p>
+          <dl><dt>Role</dt><dd>Full Stack Lead</dd><dt>Built with</dt><dd>React, Vite, Tailwind CSS, Node.js (Express v5), MongoDB, Mapbox, PayHere, Google Gemini AI</dd></dl>
+          <div class="acts"><a href="projects/?slug=trustfund">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
-        <div class="content-btn">
-          <div class="content">
-            <div class="text-box">
-              <p>Programming Languages</p>
-              <span>Java, TypeScript, JavaScript (ES6+), C#, Kotlin, Python, Dart, C, C++, SQL</span>
-            </div>
-            <div class="text-box">
-              <p>Frontend Development</p>
-              <span>React.js, Next.js, Vite, Tailwind CSS, Shadcn UI, Bootstrap, SASS, Framer Motion, HTML5, CSS3</span>
-            </div>
-            <div class="text-box">
-              <p>Backend &amp; Cloud</p>
-              <span>Java Spring Boot, ASP.NET Core (.NET 8), Node.js, Express, Prisma, PostgreSQL, MongoDB, MySQL, RabbitMQ, Redis, Docker, Kubernetes, AWS</span>
-            </div>
-            <div class="text-box">
-              <p>Mobile Development</p>
-              <span>Flutter (Dart), Android Studio (Java / Kotlin)</span>
-            </div>
-            <div class="text-box">
-              <p>AI, Security &amp; Integrations</p>
-              <span>Google Gemini, Groq (Llama 3), OpenRouter, Tesseract.js OCR, OAuth 2.0 / OIDC, JWT, Google Maps API, PayHere, Stripe</span>
-            </div>
-            <div class="text-box">
-              <p>Tools &amp; DevOps</p>
-              <span>Git, GitHub, Docker, Kubernetes, IIS, Postman, VS Code, Android Studio, DigitalOcean, Vercel</span>
-            </div>
-            <div class="text-box">
-              <p>Soft Skills</p>
-              <span>Technical Leadership, Problem Solving, Agile Engineering, Cross-functional Teamwork, Clear Technical Communication</span>
-            </div>
-          </div>
-
-          <div class="content">
-            <div class="text-box">
-              <p>Software Engineer</p>
-              <span>Data Management Systems (Pvt) Ltd (Division 2) · Full-time (Hybrid) | Aug 2025 – Present · Colombo, Sri Lanka</span>
-              <span style="display:block; margin-top: 6px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
-                Software Division &mdash; Architecting enterprise-grade software applications, engineering full-stack solutions, designing REST APIs, and maintaining robust system performance.
-              </span>
-            </div>
-          </div>
-
-          <div class="content">
-            <div class="text-box">
-              <p>AWS Essential Training for Developers</p>
-              <span>LinkedIn Learning · May 2026</span>
-            </div>
-            <div class="text-box">
-              <p>Next.js: Creating and Hosting a Full-Stack Site</p>
-              <span>LinkedIn Learning · Feb 2026</span>
-            </div>
-            <div class="text-box">
-              <p>AI/ML Engineer &ndash; Stage 1</p>
-              <span>Sri Lanka Institute of Information Technology (SLIIT)</span>
-            </div>
-            <div class="text-box">
-              <p>MongoDB Node.js Developer Path</p>
-              <span>MongoDB</span>
-            </div>
-            <div class="text-box">
-              <p>JavaScript for Beginners Complete Course</p>
-              <span>Udemy · Nov 2024</span>
-            </div>
-            <div class="text-box">
-              <p>Introduction to Java</p>
-              <span>Sololearn · Credential ID: CC-Q0EVVKUS · Jul 2024</span>
-            </div>
-            <div class="text-box">
-              <p>Certificate Course in Web Designing</p>
-              <span>University of Kelaniya Sri Lanka · Credential ID: WD28/009 · Oct 2023</span>
-            </div>
-            <div class="text-box">
-              <p>Certificate Course in Graphic Designing</p>
-              <span>University of Kelaniya Sri Lanka · Credential ID: GD16/052 · Jul 2023</span>
-            </div>
-            <div class="text-box">
-              <p>The Complete HTML &amp; CSS Course: Build Websites like a Pro</p>
-              <span>Udemy · Credential ID: UC-52d54a00-0e47-4740-8afb-493dc7c8ddae</span>
-            </div>
-            <div class="text-box">
-              <p>Python for Beginners</p>
-              <span>University of Moratuwa · Credential ID: EIvEg3O7o2 · Mar 2022</span>
-            </div>
-            <div class="text-box">
-              <p>Web Design for Beginners</p>
-              <span>University of Moratuwa · Credential ID: QMODdWAeOJ</span>
-            </div>
-            <div class="text-box">
-              <p>Front-End Web Development</p>
-              <span>University of Moratuwa</span>
-            </div>
-            <div class="text-box">
-              <p>Responsive Web Design Course, HTML &amp; CSS</p>
-              <span>Sololearn · Jul 2022</span>
-            </div>
-            <div class="text-box">
-              <p>Problem Solving (Intermediate)</p>
-              <span>HackerRank</span>
-            </div>
-            <div class="text-box">
-              <p>Project Management Foundations</p>
-              <span>LinkedIn Learning</span>
-            </div>
-          </div>
-
-          <div class="content">
-            <div class="text-box">
-              <p>Sri Lanka Institute of Information Technology (SLIIT)</p>
-              <span>BSc (Hons) in Information Technology Specialising in Software Engineering | 2023 - 2027<br>
-              <strong>Cumulative GPA: 3.55</strong> &middot; 3&times; Dean's List Achiever (SGPA &gt; 3.70)<br>
-              Societies: Microsoft Club of SLIIT, SLIIT FOSS Community, Rotaract Club</span>
-            </div>
-            <div class="text-box">
-              <p>Mahinda Rajapaksha College, Homagama</p>
-              <span>G.C.E. A/L – A2C1 (Business Studies, Accounting, IT) | G.C.E. O/L – A7 B2 | 2016 - 2022<br>
-              Leadership: President, Commerce Society</span>
-            </div>
-          </div>
-
-          <div class="content">
-            <div class="text-box">
-              <p>42 Public Repositories &amp; 1,650+ Yearly Contributions</p>
-              <span>Active across TypeScript, JavaScript, Java, C#, Kotlin, Dart, and Python with 2,700+ total GitHub contributions since 2023.</span>
-            </div>
-            <div class="text-box">
-              <p>Enterprise, Cloud &amp; AI Systems</p>
-              <span>Built microservices, monorepos, and mobile-web platforms including Solvance, HEART (J26-SE-334), BizPilot AI, SynapseCare, and BuildMart Secure.</span>
-            </div>
-            <div class="text-box">
-              <p>Collaborative &amp; Open-Source Engineering</p>
-              <span>Led team projects, code reviews, security vulnerability remediations (25 CWE patches), and full-stack deployments on Vercel &amp; GitHub Pages.</span>
-            </div>
-          </div>
+        <div class="shot"><img width="1000" height="558" src="img/opt/trustfund.webp" alt="TrustFund screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--butter)">
+        <div class="case-text">
+          <h3>NovaPOS</h3>
+          <p class="kind">AI-powered point of sale</p>
+          <p class="sum">Smart retail POS application with real-time barcode scanning, conversational AI assistant, intelligent product recommendations, and live sales analytics.</p>
+          <dl><dt>Role</dt><dd>Full Stack Developer</dd><dt>Built with</dt><dd>React 18, Vite, Tailwind CSS, Node.js, Express, MongoDB, Docker</dd></dl>
+          <div class="acts"><a href="projects/?slug=novapos">Case study</a> <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
-        <div class="cvContent">
-          <a href="img/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn d-CV">Download CV <i class="bx bx-download"></i></a>
+        <div class="shot"><img width="1000" height="558" src="img/opt/novapos.webp" alt="NovaPOS screenshot" loading="lazy" /></div>
+      </article>
+      <article class="case" style="--c:var(--sky)">
+        <div class="case-text">
+          <h3>BizNest</h3>
+          <p class="kind">A mobile toolkit for entrepreneurs</p>
+          <p class="sum">Comprehensive mobile toolkit empowering entrepreneurs with AI business planning, financial modeling, and KPI tracking.</p>
+          <dl><dt>Role</dt><dd>Mobile Engineer &amp; UI Designer</dd><dt>Built with</dt><dd>Flutter, Dart, OpenRouter API, Provider, Mobile UI/UX</dd></dl>
+          <div class="acts"><a href="projects/?slug=biznest">Case study</a> <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
+        <div class="shot"><img width="1000" height="666" src="img/opt/biznest.webp" alt="BizNest screenshot" loading="lazy" /></div>
+      </article>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TECH SKILLS ==================== -->
-  <section class="tech-section" id="tech-skills">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">02 // SYSTEM_STACK</div>
-      <h2 class="heading">Tools &amp; Technologies</h2>
-      <span>Technologies I'm proficient with</span>
-    </div>
-
-    <div class="tech-marquee-wrap" aria-hidden="true">
-      <div class="marquee-row marquee-left">
-        <div class="marquee-track">
-          <span class="marquee-pill"><i class="bx bxl-react"></i> React 18</span>
-          <span class="marquee-pill"><i class="bx bx-layer"></i> Next.js</span>
-          <span class="marquee-pill"><i class="bx bxl-typescript"></i> TypeScript</span>
-          <span class="marquee-pill"><i class="bx bxl-spring-boot"></i> Spring Boot</span>
-          <span class="marquee-pill"><i class="bx bx-code-block"></i> ASP.NET Core</span>
-          <span class="marquee-pill"><i class="bx bxl-nodejs"></i> Node.js</span>
-          <span class="marquee-pill"><i class="bx bxl-postgresql"></i> PostgreSQL</span>
-          <span class="marquee-pill"><i class="bx bxl-mongodb"></i> MongoDB</span>
-          <span class="marquee-pill"><i class="bx bxl-docker"></i> Docker</span>
-          <span class="marquee-pill"><i class="bx bx-cube-alt"></i> Kubernetes</span>
-          <span class="marquee-pill"><i class="bx bxl-aws"></i> AWS</span>
-          <span class="marquee-pill"><i class="bx bxl-flutter"></i> Flutter</span>
-          <!-- Duplicate for seamless loop -->
-          <span class="marquee-pill"><i class="bx bxl-react"></i> React 18</span>
-          <span class="marquee-pill"><i class="bx bx-layer"></i> Next.js</span>
-          <span class="marquee-pill"><i class="bx bxl-typescript"></i> TypeScript</span>
-          <span class="marquee-pill"><i class="bx bxl-spring-boot"></i> Spring Boot</span>
-          <span class="marquee-pill"><i class="bx bx-code-block"></i> ASP.NET Core</span>
-          <span class="marquee-pill"><i class="bx bxl-nodejs"></i> Node.js</span>
-          <span class="marquee-pill"><i class="bx bxl-postgresql"></i> PostgreSQL</span>
-          <span class="marquee-pill"><i class="bx bxl-mongodb"></i> MongoDB</span>
-          <span class="marquee-pill"><i class="bx bxl-docker"></i> Docker</span>
-          <span class="marquee-pill"><i class="bx bx-cube-alt"></i> Kubernetes</span>
-          <span class="marquee-pill"><i class="bx bxl-aws"></i> AWS</span>
-          <span class="marquee-pill"><i class="bx bxl-flutter"></i> Flutter</span>
+  <section class="band" id="index">
+    <div class="wrap">
+      <h2>All 38 projects</h2>
+      <div class="tools">
+        <label class="sr" for="projectSearch">Search projects</label>
+        <input id="projectSearch" type="search" placeholder="Search by name or technology" autocomplete="off" />
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All 38</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web 31</button>
+          <button type="button" data-filter="ai-cloud" aria-pressed="false">AI, cloud and security 10</button>
+          <button type="button" data-filter="mobile" aria-pressed="false">Mobile 7</button>
+          <button type="button" data-filter="branding" aria-pressed="false">Branding 2</button>
         </div>
       </div>
-      <div class="marquee-row marquee-right">
-        <div class="marquee-track">
-          <span class="marquee-pill"><i class="bx bxl-java"></i> Java</span>
-          <span class="marquee-pill"><i class="bx bx-code-curly"></i> Kotlin</span>
-          <span class="marquee-pill"><i class="bx bxl-tailwind-css"></i> Tailwind CSS</span>
-          <span class="marquee-pill"><i class="bx bx-network-chart"></i> RabbitMQ</span>
-          <span class="marquee-pill"><i class="bx bx-data"></i> Prisma ORM</span>
-          <span class="marquee-pill"><i class="bx bx-bot"></i> Gemini &amp; Groq AI</span>
-          <span class="marquee-pill"><i class="bx bx-shield-quarter"></i> OAuth 2.0 / OIDC</span>
-          <span class="marquee-pill"><i class="bx bxl-firebase"></i> Firebase</span>
-          <span class="marquee-pill"><i class="bx bxl-figma"></i> Figma</span>
-          <span class="marquee-pill"><i class="bx bxl-python"></i> Python</span>
-          <span class="marquee-pill"><i class="bx bxl-git"></i> Git &amp; CI/CD</span>
-          <!-- Duplicate for seamless loop -->
-          <span class="marquee-pill"><i class="bx bxl-java"></i> Java</span>
-          <span class="marquee-pill"><i class="bx bx-code-curly"></i> Kotlin</span>
-          <span class="marquee-pill"><i class="bx bxl-tailwind-css"></i> Tailwind CSS</span>
-          <span class="marquee-pill"><i class="bx bx-network-chart"></i> RabbitMQ</span>
-          <span class="marquee-pill"><i class="bx bx-data"></i> Prisma ORM</span>
-          <span class="marquee-pill"><i class="bx bx-bot"></i> Gemini &amp; Groq AI</span>
-          <span class="marquee-pill"><i class="bx bx-shield-quarter"></i> OAuth 2.0 / OIDC</span>
-          <span class="marquee-pill"><i class="bx bxl-firebase"></i> Firebase</span>
-          <span class="marquee-pill"><i class="bx bxl-figma"></i> Figma</span>
-          <span class="marquee-pill"><i class="bx bxl-python"></i> Python</span>
-          <span class="marquee-pill"><i class="bx bxl-git"></i> Git &amp; CI/CD</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive 3D Tech-Stack Constellation (Three.js + Blender GLB) -->
-    <div class="three-tech-stage" id="threeTechStage">
-      <div class="three-stage-hud">
-        <span class="three-stage-label"><i class="bx bx-cube-alt"></i> 02.5 // INTERACTIVE_3D_STACK &middot; WEBGL + BLENDER GLB</span>
-        <div class="three-stage-filters" role="group" aria-label="Filter 3D tech stack nodes">
-          <button type="button" class="three-filter-btn is-active" data-three-filter="all">All</button>
-          <button type="button" class="three-filter-btn" data-three-filter="frontend">Frontend</button>
-          <button type="button" class="three-filter-btn" data-three-filter="backend">Backend</button>
-          <button type="button" class="three-filter-btn" data-three-filter="cloud">Cloud &amp; DB</button>
-          <button type="button" class="three-filter-btn" data-three-filter="ai">AI &amp; Mobile</button>
-        </div>
-        <div class="three-stage-controls">
-          <button type="button" class="three-hud-btn is-active" id="threeAutoBtn" title="Toggle auto-rotation">
-            <i class="bx bx-sync"></i> Auto Orbit
-          </button>
-          <button type="button" class="three-hud-btn" id="threeResetBtn" title="Reset camera angle">
-            <i class="bx bx-reset"></i> Reset
-          </button>
-        </div>
-      </div>
-      <canvas id="threeTechCanvas" aria-label="Interactive 3D Tech Stack Constellation"></canvas>
-      <div class="three-node-card" id="threeNodeCard">
-        <span class="three-node-cat">Interactive 3D Stack</span>
-        <h4>Drag to orbit 360&deg; &middot; Hover or click any node</h4>
-        <p>Real-time Blender GLB core + 16 interactive WebGL skill nodes.</p>
-      </div>
-      <div class="three-legend" aria-hidden="true">
-        <span><i class="dot-fe"></i> Frontend</span>
-        <span><i class="dot-be"></i> Backend &amp; Cloud</span>
-        <span><i class="dot-ai"></i> Mobile &amp; AI</span>
-      </div>
-    </div>
-
-    <div class="tech-stack">
-      <div class="tech-categories">
-        <div class="tech-category">
-          <h3 class="category-title">1. Frontend Engineering</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="React"><i class="bx bxl-react"></i></div>
-            <div class="tech-icon" data-tooltip="Next.js"><i class="bx bx-layer"></i></div>
-            <div class="tech-icon" data-tooltip="TypeScript"><i class="bx bxl-typescript"></i></div>
-            <div class="tech-icon" data-tooltip="JavaScript"><i class="bx bxl-javascript"></i></div>
-            <div class="tech-icon" data-tooltip="Tailwind CSS"><i class="bx bxl-tailwind-css"></i></div>
-            <div class="tech-icon" data-tooltip="Three.js"><i class="bx bx-cube"></i></div>
-            <div class="tech-icon" data-tooltip="HTML5"><i class="bx bxl-html5"></i></div>
-            <div class="tech-icon" data-tooltip="CSS3"><i class="bx bxl-css3"></i></div>
-            <div class="tech-icon" data-tooltip="SASS"><i class="bx bxl-sass"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">2. Backend Engineering</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="Java"><i class="bx bxl-java"></i></div>
-            <div class="tech-icon" data-tooltip="Spring Boot"><i class="bx bxl-spring-boot"></i></div>
-            <div class="tech-icon" data-tooltip="C# / ASP.NET Core"><i class="bx bx-code-block"></i></div>
-            <div class="tech-icon" data-tooltip="Node.js"><i class="bx bxl-nodejs"></i></div>
-            <div class="tech-icon" data-tooltip="Express.js"><i class="bx bx-server"></i></div>
-            <div class="tech-icon" data-tooltip="RabbitMQ / Redis"><i class="bx bx-network-chart"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">3. Cloud &amp; DevOps</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="Docker"><i class="bx bxl-docker"></i></div>
-            <div class="tech-icon" data-tooltip="Kubernetes"><i class="bx bx-cube-alt"></i></div>
-            <div class="tech-icon" data-tooltip="AWS"><i class="bx bxl-aws"></i></div>
-            <div class="tech-icon" data-tooltip="Git"><i class="bx bxl-git"></i></div>
-            <div class="tech-icon" data-tooltip="GitHub"><i class="bx bxl-github"></i></div>
-            <div class="tech-icon" data-tooltip="Terminal"><i class="bx bx-terminal"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">4. Database Engineering</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="PostgreSQL"><i class="bx bxl-postgresql"></i></div>
-            <div class="tech-icon" data-tooltip="MongoDB"><i class="bx bxl-mongodb"></i></div>
-            <div class="tech-icon" data-tooltip="MySQL"><i class="bx bx-data"></i></div>
-            <div class="tech-icon" data-tooltip="Prisma ORM"><i class="bx bx-table"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">5. AI &amp; Machine Learning</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="Python"><i class="bx bxl-python"></i></div>
-            <div class="tech-icon" data-tooltip="Gemini &amp; Groq AI"><i class="bx bx-bot"></i></div>
-            <div class="tech-icon" data-tooltip="Qwen2-VL / OCR"><i class="bx bx-brain"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">6. Mobile Development</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="Flutter"><i class="bx bxl-flutter"></i></div>
-            <div class="tech-icon" data-tooltip="Kotlin"><i class="bx bx-code-curly"></i></div>
-            <div class="tech-icon" data-tooltip="Android Studio"><i class="bx bxl-android"></i></div>
-            <div class="tech-icon" data-tooltip="Firebase"><i class="bx bxl-firebase"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">7. Security &amp; Integrations</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="OAuth 2.0 / OIDC"><i class="bx bx-shield-quarter"></i></div>
-            <div class="tech-icon" data-tooltip="JWT &amp; CSP"><i class="bx bx-lock-alt"></i></div>
-            <div class="tech-icon" data-tooltip="PayHere &amp; Stripe"><i class="bx bx-credit-card"></i></div>
-            <div class="tech-icon" data-tooltip="Google Maps / Mapbox"><i class="bx bx-map-pin"></i></div>
-          </div>
-        </div>
-
-        <div class="tech-category">
-          <h3 class="category-title">8. Design &amp; Creative Tools</h3>
-          <div class="tech-icons">
-            <div class="tech-icon" data-tooltip="Figma"><i class="bx bxl-figma"></i></div>
-            <div class="tech-icon" data-tooltip="Blender 3D"><i class="bx bx-cube-alt"></i></div>
-            <div class="tech-icon" data-tooltip="VS Code"><i class="bx bxl-visual-studio"></i></div>
-            <div class="tech-icon" data-tooltip="Adobe Photoshop"><i class="bx bxl-adobe"></i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SERVICES ==================== -->
-  <section class="services" id="services">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">03 // CAPABILITIES</div>
-      <h2 class="heading">Engineering Services</h2>
-      <span>End-to-end software engineering spanning full-stack web platforms,
-        enterprise backends, cloud infrastructure, AI workflows, mobile apps, and interactive 3D web experiences.</span>
-    </div>
-
-    <div class="allServices">
-      <div class="servicesItem">
-        <span class="svc-code">SVC_01</span>
-        <div class="icon-services"><i class="bx bx-code-alt"></i><span></span></div>
-        <h3>Full-Stack Application Development</h3>
-        <p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p>
-      </div>
-      <div class="servicesItem">
-        <span class="svc-code">SVC_02</span>
-        <div class="icon-services"><i class="bx bx-server"></i><span></span></div>
-        <h3>Enterprise Backend Development</h3>
-        <p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p>
-      </div>
-      <div class="servicesItem">
-        <span class="svc-code">SVC_03</span>
-        <div class="icon-services"><i class="bx bx-cloud"></i><span></span></div>
-        <h3>Cloud &amp; DevOps Engineering</h3>
-        <p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p>
-      </div>
-      <div class="servicesItem">
-        <span class="svc-code">SVC_04</span>
-        <div class="icon-services"><i class="bx bx-brain"></i><span></span></div>
-        <h3>AI Integration</h3>
-        <p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p>
-      </div>
-      <div class="servicesItem">
-        <span class="svc-code">SVC_05</span>
-        <div class="icon-services"><i class="bx bx-mobile-alt"></i><span></span></div>
-        <h3>Mobile Application Development</h3>
-        <p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p>
-      </div>
-      <div class="servicesItem">
-        <span class="svc-code">SVC_06</span>
-        <div class="icon-services"><i class="bx bx-cube"></i><span></span></div>
-        <h3>UI/UX &amp; Interactive Web Experiences</h3>
-        <p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p>
-      </div>
-    </div>
-
-    <div class="proposal">
-      <div class="text-box">
-        <span>Get In Touch</span>
-        <h3>Have a Project On Your Mind</h3>
-        <a href="#contact" class="btn">Contact Me <i class="bx bx-right-arrow-alt"></i></a>
-      </div>
-      <div class="proposal-visual" id="proposalVisual" role="button" tabindex="0" aria-label="Interactive 3D idea animation — click to spark">
-        <div class="proposal-aura" aria-hidden="true"></div>
-        <video id="ideaVideo" class="proposal-video" autoplay loop muted playsinline preload="auto" poster="img/idea-poster.png">
-          <source src="img/idea-animation.webm" type="video/webm" />
-          <source src="img/idea-animation.mp4" type="video/mp4" />
-        </video>
-        <span class="proposal-spark-hint" aria-hidden="true">Click to spark</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PORTFOLIO ==================== -->
-  <section class="portfolio" id="portfolio">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">04 // SELECTED_WORK</div>
-      <h2 class="heading">My Latest Projects</h2>
-      <span>Explore a showcase of my recent full stack development projects,
-        where frontend elegance meets backend robustness. Each project
-        demonstrates my ability to create complete, scalable solutions with
-        modern technologies.</span>
-    </div>
-    <div class="portfolio-toolbar">
-      <div class="project-search-wrap">
-        <i class="bx bx-search"></i>
-        <input type="search" id="projectSearch" placeholder="Search 38 projects by name, stack, or role (e.g. React, .NET, Flutter, AI)..." aria-label="Search projects" autocomplete="off" />
-        <button type="button" id="clearProjectSearch" class="clear-search-btn" aria-label="Clear search" hidden><i class="bx bx-x"></i></button>
-      </div>
-      <span class="project-count-label" id="projectCountLabel">Showing 9 of 38 projects</span>
-    </div>
-
-    <div class="fillter-buttons" id="portfolioFilters">
-      <button type="button" class="button active" data-filter="all">
-        All Work <span class="filter-count">38</span>
-      </button>
-      <button type="button" class="button" data-filter="web">
-        Web Development <span class="filter-count">0</span>
-      </button>
-      <button type="button" class="button" data-filter="ai-cloud">
-        AI, Cloud &amp; Security <span class="filter-count">0</span>
-      </button>
-      <button type="button" class="button" data-filter="mobile">
-        Mobile Apps <span class="filter-count">0</span>
-      </button>
-      <button type="button" class="button" data-filter="branding">
-        Branding <span class="filter-count">0</span>
-      </button>
-    </div>
-
-    <div class="portfolio-gallery" id="portfolioGallery">
-
-      <div class="portfolio-box mix web mobile ai-cloud" data-slug="solvance">
-        <div class="portfolio-img">
-          <img src="img/opt/solvance.webp" alt="Solvance Smart Solar Microgrid Trading System" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>Solvance &mdash; Smart Solar Microgrid Trading System</h3>
-          <p>
-            Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations &amp; QR verification.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: C# ASP.NET Core, React, Vite, Android (Java), MongoDB, Google Maps | Role: Group Leader &amp; Full-Stack Engineer
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=solvance" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-play-circle"></i> Demo Video</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud" data-slug="heart">
-        <div class="portfolio-img">
-          <img src="img/opt/heart-ui.webp" alt="HEART Human Behavior-Aware Robustness Testing Framework UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>HEART &mdash; Mobile Robustness Testing Framework</h3>
-          <p>
-            Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental &amp; human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: React 18, Vite, Three.js, Recharts, Qwen2-VL, Sentence-BERT | ID: J26-SE-334
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=heart" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live Prototype</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web mobile ai-cloud" data-slug="bizpilot-ai">
-        <div class="portfolio-visual">
-          <i class="bx bx-bot"></i>
-          <span>AI Business OS Monorepo</span>
-        </div>
-        <div class="portfolio-content">
-          <h3>BizPilot AI &mdash; SME Business Operating System</h3>
-          <p>
-            Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Shadcn UI, Flutter, Groq AI
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=bizpilot-ai" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud" data-slug="synapsecare">
-        <div class="portfolio-img">
-          <img src="img/opt/synapsecare.webp" alt="SynapseCare cloud-native healthcare platform UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>SynapseCare &mdash; Cloud-Native Healthcare Platform</h3>
-          <p>
-            Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: Java Spring Boot, PostgreSQL 15, RabbitMQ, Docker, Kubernetes | Roles: Microservices &amp; Backend Engineer
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=synapsecare" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud" data-slug="trustfund">
-        <div class="portfolio-img">
-          <img src="img/opt/trustfund.webp" alt="TrustFund NGO donation and transparency tracker UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>TrustFund &mdash; NGO Donation &amp; Transparency Tracker</h3>
-          <p>
-            Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: React, Vite, Tailwind CSS, Node.js (Express v5), MongoDB, Mapbox, PayHere, Gemini AI | Roles: Full Stack Lead
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=trustfund" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud" data-slug="novapos">
-        <div class="portfolio-img">
-          <img src="img/opt/novapos.webp" alt="NovaPOS AI-powered point of sale system UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>NovaPOS &mdash; AI-Powered Point of Sale System</h3>
-          <p>
-            Smart retail POS application with real-time barcode scanning, conversational AI assistant, intelligent product recommendations, and live sales analytics.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: React 18, Vite, Tailwind CSS, Node.js, Express, MongoDB, Docker | Roles: Full Stack Developer
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=novapos" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix mobile ai-cloud" data-slug="biznest">
-        <div class="portfolio-img">
-          <img src="img/opt/biznest.webp" alt="BizNest entrepreneurial toolkit mobile app UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>BizNest &mdash; Entrepreneurial Toolkit Mobile App</h3>
-          <p>
-            Comprehensive mobile toolkit empowering entrepreneurs with AI business planning, financial modeling, and KPI tracking.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: Flutter, Dart, OpenRouter API, Provider | Roles: Mobile Engineer &amp; UI Designer
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=biznest" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud" data-slug="buildmart-secure">
-        <div class="portfolio-img">
-          <img src="img/opt/buildmart.webp" alt="BuildMart auction and procurement platform UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>BuildMart &amp; BuildMart Secure &mdash; Construction Marketplace</h3>
-          <p>
-            Scalable MERN auction &amp; procurement platform for the construction industry, hardened in <strong>BuildMart-Secure</strong> by remediating 25 distinct CWE vulnerabilities (NoSQLi, IDOR, mass assignment, stored XSS) and adding Google OAuth 2.0 / OIDC.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: MongoDB, Express, React, Tailwind CSS, OAuth 2.0, Helmet/CSP
-          </p>
-          <div class="portfolio-links">
-            <a href="projects/?slug=buildmart-secure" class="portfolio-link case-study"><i class="bx bx-book-open"></i> Case Study</a>
-            <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bx-shield-quarter"></i> Secure Repo</a>
-            <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/urbancare.webp" alt="UrbanCare smart healthcare management system UI" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>UrbanCare &mdash; Smart Healthcare Management System</h3>
-          <p>
-            A comprehensive Smart Healthcare Management System developed as a CSSE module group project.
-          </p>
-          <p class="portfolio-keywords">
-            Roles: Backend Lead, API Engineer | Sri Lankan Health Tech Platform
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/UrbanCare_Hospital_System" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/ripple-web.webp" alt="Ripple Studio recording studio booking platform" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>Ripple Studio &mdash; Modern Recording Studio Booking Platform</h3>
-          <p>
-            Ripple Studio is a full-stack web platform connecting musicians with recording studios through real-time
-            discovery, booking, and payments.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Ripple-Studio-Booking-Platform" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://ripple-studio-booking-platform-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/e-grama.webp" alt="e-Grama digital certificate issuance platform" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>e-Grama &mdash; Digital Certificate Issuance Platform</h3>
-          <p>
-            Top 10 Finalist Proof-of-Concept built for ReviveNation CodeFest 2025 to modernize Sri
-            Lanka's Grama Niladhari certificate issuance and division assignment process.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/e-Grama-digital-certificate-issuance-and-management-platform-for-Sri-Lanka" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud">
-        <div class="portfolio-img">
-          <img src="img/opt/langbridge.webp" alt="LangBridge language translator web app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+      <p class="count" role="status"></p>
+      <ul class="index">
+        <li data-tags="web mobile ai-cloud" data-img="img/opt/solvance.webp" data-find="solvance &mdash; smart solar microgrid trading system enterprise energy trading ecosystem featuring an asp.net core backend api, react + vite web portal, and native android google maps station explorer with hourly slot reservations &amp; qr verification. stack: c# asp.net core, react, vite, android (java), mongodb, google maps | role: group leader &amp; full-stack engineer">
+          <h3>Solvance: Smart Solar Microgrid Trading System</h3>
+          <p>Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations &amp; QR verification.</p>
+          <div class="links"><a href="projects/?slug=solvance">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/heart-ui.webp" data-find="heart &mdash; mobile robustness testing framework final-year research platform (j26-se-334) detecting non-crash mobile gui defects under environmental &amp; human stress using on-device quantized vision-language models (qwen2-vl) and sentence-bert self-healing locators. stack: react 18, vite, three.js, recharts, qwen2-vl, sentence-bert | id: j26-se-334">
+          <h3>HEART: Mobile Robustness Testing Framework</h3>
+          <p>Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental &amp; human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.</p>
+          <div class="links"><a href="projects/?slug=heart">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web mobile ai-cloud" data-img="img/bizpilot-poster.png" data-find="bizpilot ai &mdash; sme business operating system multi-platform ai business os automating whatsapp customer interactions (groq llama 3 + waapi), inventory, dynamic pdf quotations, tesseract.js ocr invoice parsing, and a flutter companion app. stack: typescript, node.js, express, prisma, postgresql, react, shadcn ui, flutter, groq ai">
+          <h3>BizPilot AI: SME Business Operating System</h3>
+          <p>Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.</p>
+          <div class="links"><a href="projects/?slug=bizpilot-ai">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/synapsecare.webp" data-find="synapsecare &mdash; cloud-native healthcare platform cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications. stack: java spring boot, postgresql 15, rabbitmq, docker, kubernetes | roles: microservices &amp; backend engineer">
+          <h3>SynapseCare: Cloud-Native Healthcare Platform</h3>
+          <p>Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.</p>
+          <div class="links"><a href="projects/?slug=synapsecare">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/trustfund.webp" data-find="trustfund &mdash; ngo donation &amp; transparency tracker full-stack transparency platform featuring donation verification, charity trust score algorithm, and ai donor affinity matching powered by google gemini. stack: react, vite, tailwind css, node.js (express v5), mongodb, mapbox, payhere, gemini ai | roles: full stack lead">
+          <h3>TrustFund: NGO Donation &amp; Transparency Tracker</h3>
+          <p>Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.</p>
+          <div class="links"><a href="projects/?slug=trustfund">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/novapos.webp" data-find="novapos &mdash; ai-powered point of sale system smart retail pos application with real-time barcode scanning, conversational ai assistant, intelligent product recommendations, and live sales analytics. stack: react 18, vite, tailwind css, node.js, express, mongodb, docker | roles: full stack developer">
+          <h3>NovaPOS: AI-Powered Point of Sale System</h3>
+          <p>Smart retail POS application with real-time barcode scanning, conversational AI assistant, intelligent product recommendations, and live sales analytics.</p>
+          <div class="links"><a href="projects/?slug=novapos">Case study</a> <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="mobile ai-cloud" data-img="img/opt/biznest.webp" data-find="biznest &mdash; entrepreneurial toolkit mobile app comprehensive mobile toolkit empowering entrepreneurs with ai business planning, financial modeling, and kpi tracking. stack: flutter, dart, openrouter api, provider | roles: mobile engineer &amp; ui designer">
+          <h3>BizNest: Entrepreneurial Toolkit Mobile App</h3>
+          <p>Comprehensive mobile toolkit empowering entrepreneurs with AI business planning, financial modeling, and KPI tracking.</p>
+          <div class="links"><a href="projects/?slug=biznest">Case study</a> <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/buildmart.webp" data-find="buildmart &amp; buildmart secure &mdash; construction marketplace scalable mern auction &amp; procurement platform for the construction industry, hardened in buildmart-secure by remediating 25 distinct cwe vulnerabilities (nosqli, idor, mass assignment, stored xss) and adding google oauth 2.0 / oidc. stack: mongodb, express, react, tailwind css, oauth 2.0, helmet/csp">
+          <h3>BuildMart &amp; BuildMart Secure: Construction Marketplace</h3>
+          <p>Scalable MERN auction &amp; procurement platform for the construction industry, hardened in BuildMart-Secure by remediating 25 distinct CWE vulnerabilities (NoSQLi, IDOR, mass assignment, stored XSS) and adding Google OAuth 2.0 / OIDC.</p>
+          <div class="links"><a href="projects/?slug=buildmart-secure">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/urbancare.webp" data-find="urbancare &mdash; smart healthcare management system a comprehensive smart healthcare management system developed as a csse module group project. roles: backend lead, api engineer | sri lankan health tech platform">
+          <h3>UrbanCare: Smart Healthcare Management System</h3>
+          <p>A comprehensive Smart Healthcare Management System developed as a CSSE module group project.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/UrbanCare_Hospital_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/ripple-web.webp" data-find="ripple studio &mdash; modern recording studio booking platform ripple studio is a full-stack web platform connecting musicians with recording studios through real-time discovery, booking, and payments. ">
+          <h3>Ripple Studio: Modern Recording Studio Booking Platform</h3>
+          <p>Ripple Studio is a full-stack web platform connecting musicians with recording studios through real-time discovery, booking, and payments.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Ripple-Studio-Booking-Platform" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://ripple-studio-booking-platform-ten.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/e-grama.webp" data-find="e-grama &mdash; digital certificate issuance platform top 10 finalist proof-of-concept built for revivenation codefest 2025 to modernize sri lanka's grama niladhari certificate issuance and division assignment process. ">
+          <h3>e-Grama: Digital Certificate Issuance Platform</h3>
+          <p>Top 10 Finalist Proof-of-Concept built for ReviveNation CodeFest 2025 to modernize Sri Lanka's Grama Niladhari certificate issuance and division assignment process.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/e-Grama-digital-certificate-issuance-and-management-platform-for-Sri-Lanka" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/langbridge.webp" data-find="langbridge language translator a full-stack web app for translating sinhala, english, and tamil with features like voice input, quizzes, community, and ai examples. ">
           <h3>LangBridge Language Translator</h3>
-          <p>
-            A full-stack web app for translating Sinhala, English, and Tamil with features like voice input, quizzes,
-            community, and AI examples.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/LangBridge-Language-Translator" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://langbridge-language-translator.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web ai-cloud">
-        <div class="portfolio-img">
-          <img src="img/opt/creativestudio.webp" alt="CreativeForge creative studio AI tools dashboard" loading="lazy"
-            decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>A full-stack web app for translating Sinhala, English, and Tamil with features like voice input, quizzes, community, and AI examples.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/LangBridge-Language-Translator" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://langbridge-language-translator.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web ai-cloud" data-img="img/opt/creativestudio.webp" data-find="creativeforge creative studio creativeforge streamlines media tasks with ai tools for documents, images, qr codes, urls, email, chatbot, and real-time dashboard. built with mern stack and tailwind css. ">
           <h3>CreativeForge Creative Studio</h3>
-          <p>
-            CreativeForge streamlines media tasks with AI tools for documents, images, QR codes, URLs, email, chatbot,
-            and real-time dashboard. Built with MERN Stack and Tailwind CSS.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/CreativeForge-Creative-Studio" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://creative-forge-creative-studio.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/lms.webp" alt="Learning Management System interface" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>CreativeForge streamlines media tasks with AI tools for documents, images, QR codes, URLs, email, chatbot, and real-time dashboard. Built with MERN Stack and Tailwind CSS.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/CreativeForge-Creative-Studio" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://creative-forge-creative-studio.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/lms.webp" data-find="learning management system developed a mern-based learning management system with role-based access, enabling course management, student submissions, real-time notifications, grading logic, and a modern, responsive interface. ">
           <h3>Learning Management System</h3>
-          <p>
-            Developed a MERN-based Learning Management System with role-based access, enabling course management,
-            student submissions, real-time notifications, grading logic, and a modern, responsive interface.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/MERN-LMS-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/yieldcore.webp" alt="YieldCore Systems Data Science Agency website" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>YieldCore Systems &mdash; Data Science Agency</h3>
-          <p>
-            Modern, futuristic corporate web platform built with React 18, Tailwind CSS, Framer Motion, and Headless UI featuring interactive case studies, service cards, and blog views.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/YieldCore-Systems-Data-Science-Agency-Website" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://yield-core-systems-data-science-age.vercel.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-visual">
-          <i class="bx bx-music"></i>
-          <span>Music Studio Booking</span>
-        </div>
-        <div class="portfolio-content">
-          <h3>TuneLink &mdash; Music Booking Platform</h3>
-          <p>
-            Full-stack music booking platform connecting artists, recording studios, and clients with genre/location filtering, session scheduling, reviews, and role-based dashboards.
-          </p>
-          <p class="portfolio-keywords">
-            Stack: React 18, Tailwind CSS, Framer Motion, Node.js, Express, MongoDB, JWT
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/TuneLink_Music_Studio_Booking_WebApp" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/tradesphere.webp" alt="TradeSphere marketplace app screenshot" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Developed a MERN-based Learning Management System with role-based access, enabling course management, student submissions, real-time notifications, grading logic, and a modern, responsive interface.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/MERN-LMS-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/yieldcore.webp" data-find="yieldcore systems &mdash; data science agency modern, futuristic corporate web platform built with react 18, tailwind css, framer motion, and headless ui featuring interactive case studies, service cards, and blog views. ">
+          <h3>YieldCore Systems: Data Science Agency</h3>
+          <p>Modern, futuristic corporate web platform built with React 18, Tailwind CSS, Framer Motion, and Headless UI featuring interactive case studies, service cards, and blog views.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/YieldCore-Systems-Data-Science-Agency-Website" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://yield-core-systems-data-science-age.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="" data-find="tunelink &mdash; music booking platform full-stack music booking platform connecting artists, recording studios, and clients with genre/location filtering, session scheduling, reviews, and role-based dashboards. stack: react 18, tailwind css, framer motion, node.js, express, mongodb, jwt">
+          <h3>TuneLink: Music Booking Platform</h3>
+          <p>Full-stack music booking platform connecting artists, recording studios, and clients with genre/location filtering, session scheduling, reviews, and role-based dashboards.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/TuneLink_Music_Studio_Booking_WebApp" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/tradesphere.webp" data-find="tradesphere marketplace a full-stack mern e-commerce platform for seamless buying &amp; selling. built with mern stack and tailwind css. ">
           <h3>TradeSphere Marketplace</h3>
-          <p>
-            A Full-Stack MERN E-Commerce Platform for Seamless Buying &amp; Selling. Built with MERN Stack and Tailwind
-            CSS.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/TradeSphere_Marketplace" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://tradesphere-backend.vercel.app" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-visual">
-          <i class="bx bx-id-card"></i>
-          <span>.NET 8 &amp; PostgreSQL</span>
-        </div>
-        <div class="portfolio-content">
+          <p>A Full-Stack MERN E-Commerce Platform for Seamless Buying &amp; Selling. Built with MERN Stack and Tailwind CSS.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/TradeSphere_Marketplace" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://tradesphere-backend.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="" data-find="employee management system (.net 8) enterprise crud employee management system built with asp.net core razor pages (.net 8, c# 12), entity framework core, postgresql, bootstrap 5, and jquery validation. ">
           <h3>Employee Management System (.NET 8)</h3>
-          <p>
-            Enterprise CRUD Employee Management System built with ASP.NET Core Razor Pages (.NET 8, C# 12), Entity Framework Core, PostgreSQL, Bootstrap 5, and jQuery validation.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/EmployeeManagementSystem_CRUD_ASP.Net-PostgreSQL-jQuery" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/oillamp.webp" alt="Smart Board Opening Ceremony Interactive Oil Lamp web app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>Smart Board Opening Ceremony &mdash; Oil Lamp</h3>
-          <p>
-            Interactive ceremonial web application for Mahinda Rajapaksha College Homagama featuring 18 progressive animated oil lamps optimized for smart board displays.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Smart_Board_Opening_Ceremony_OilLamp" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-            <a href="https://sakithliyanage.github.io/Smart_Board_Opening_Ceremony_OilLamp/" target="_blank" rel="noopener noreferrer" class="portfolio-link live"><i class="bx bx-link-external"></i> Live</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/lankaspire.webp" alt="LankaSpire Cinnamon Shop e-commerce mockup" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>LankaSpire &mdash; Cinnamon E-Commerce</h3>
-          <p>
-            Responsive front-end e-commerce storefront showcasing authentic Sri Lankan cinnamon products with clean SCSS styling and product discovery.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/lankaspire-web-project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix mobile">
-        <div class="portfolio-img">
-          <img src="img/opt/cashwire.webp" alt="CashWire financial tracking mobile app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>CashWire &mdash; Smart Money Management</h3>
-          <p>
-            Kotlin Android finance app for tracking LKR income &amp; expenses, smart category budgeting, spending analysis charts, and savings goals.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/CashWire_Financial_Tracking_Mobile_App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix mobile">
-        <div class="portfolio-img">
-          <img src="img/opt/swiftride.webp" alt="SwiftRide transport mobile app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>SwiftRide &mdash; Mobile Transport App</h3>
-          <p>
-            Native Kotlin Android application featuring ride onboarding, authentication, booking workflows, and user profile management.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/SwiftRide_Mobile_App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/pixelite.webp" alt="Pixelite photography portfolio and booking website" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>Pixelite &mdash; Photography Studio Platform</h3>
-          <p>
-            Multi-page photography showcase and booking website featuring service galleries, interactive slideshows, and booking workflows.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Pixelite-Web-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/commercewiki.webp" alt="SL Commerce Wiki A/L commerce learning platform" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>SL Commerce Wiki &mdash; Learning Platform</h3>
-          <p>
-            Open-source educational portal offering Sri Lankan G.C.E. A/L Commerce stream lessons and past papers across Accounting, Business Studies, and Economics.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/slcommercewiki" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/socialmedia.webp" alt="ConnectHub social media web app UI" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Enterprise CRUD Employee Management System built with ASP.NET Core Razor Pages (.NET 8, C# 12), Entity Framework Core, PostgreSQL, Bootstrap 5, and jQuery validation.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/EmployeeManagementSystem_CRUD_ASP.Net-PostgreSQL-jQuery" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/oillamp.webp" data-find="smart board opening ceremony &mdash; oil lamp interactive ceremonial web application for mahinda rajapaksha college homagama featuring 18 progressive animated oil lamps optimized for smart board displays. ">
+          <h3>Smart Board Opening Ceremony: Oil Lamp</h3>
+          <p>Interactive ceremonial web application for Mahinda Rajapaksha College Homagama featuring 18 progressive animated oil lamps optimized for smart board displays.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Smart_Board_Opening_Ceremony_OilLamp" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://sakithliyanage.github.io/Smart_Board_Opening_Ceremony_OilLamp/" target="_blank" rel="noopener noreferrer">Live</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/lankaspire.webp" data-find="lankaspire &mdash; cinnamon e-commerce responsive front-end e-commerce storefront showcasing authentic sri lankan cinnamon products with clean scss styling and product discovery. ">
+          <h3>LankaSpire: Cinnamon E-Commerce</h3>
+          <p>Responsive front-end e-commerce storefront showcasing authentic Sri Lankan cinnamon products with clean SCSS styling and product discovery.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/lankaspire-web-project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="mobile" data-img="img/opt/cashwire.webp" data-find="cashwire &mdash; smart money management kotlin android finance app for tracking lkr income &amp; expenses, smart category budgeting, spending analysis charts, and savings goals. ">
+          <h3>CashWire: Smart Money Management</h3>
+          <p>Kotlin Android finance app for tracking LKR income &amp; expenses, smart category budgeting, spending analysis charts, and savings goals.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/CashWire_Financial_Tracking_Mobile_App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="mobile" data-img="img/opt/swiftride.webp" data-find="swiftride &mdash; mobile transport app native kotlin android application featuring ride onboarding, authentication, booking workflows, and user profile management. ">
+          <h3>SwiftRide: Mobile Transport App</h3>
+          <p>Native Kotlin Android application featuring ride onboarding, authentication, booking workflows, and user profile management.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/SwiftRide_Mobile_App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/pixelite.webp" data-find="pixelite &mdash; photography studio platform multi-page photography showcase and booking website featuring service galleries, interactive slideshows, and booking workflows. ">
+          <h3>Pixelite: Photography Studio Platform</h3>
+          <p>Multi-page photography showcase and booking website featuring service galleries, interactive slideshows, and booking workflows.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Pixelite-Web-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/commercewiki.webp" data-find="sl commerce wiki &mdash; learning platform open-source educational portal offering sri lankan g.c.e. a/l commerce stream lessons and past papers across accounting, business studies, and economics. ">
+          <h3>SL Commerce Wiki: Learning Platform</h3>
+          <p>Open-source educational portal offering Sri Lankan G.C.E. A/L Commerce stream lessons and past papers across Accounting, Business Studies, and Economics.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/slcommercewiki" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/socialmedia.webp" data-find="connecthub social media webapp connecthub, a modern social media web application that leverages cutting-edge technologies to deliver a responsive, engaging user experience. ">
           <h3>ConnectHub Social Media WebApp</h3>
-          <p>
-            ConnectHub, a modern social media web application that leverages
-            cutting-edge technologies to deliver a responsive, engaging user
-            experience.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/ConnectHub-Social-Media-App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix mobile">
-        <div class="portfolio-img">
-          <img src="img/opt/eventix.webp" alt="Eventix ticket booking mobile app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>ConnectHub, a modern social media web application that leverages cutting-edge technologies to deliver a responsive, engaging user experience.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/ConnectHub-Social-Media-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="mobile" data-img="img/opt/eventix.webp" data-find="eventix event ticket booking mobile app eventix is a sleek, user-friendly kotlin mobile application designed to simplify how you discover, book, and manage tickets for a wide range of events. ">
           <h3>Eventix Event Ticket Booking Mobile App</h3>
-          <p>
-            Eventix is a sleek, user-friendly Kotlin mobile application designed to
-            simplify how you discover, book, and manage tickets for a wide
-            range of events.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Eventix_Mobile_App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix mobile">
-        <div class="portfolio-img">
-          <img src="img/opt/finflow.webp" alt="FinFlow financial tracking mobile app" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Eventix is a sleek, user-friendly Kotlin mobile application designed to simplify how you discover, book, and manage tickets for a wide range of events.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Eventix_Mobile_App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="mobile" data-img="img/opt/finflow.webp" data-find="finflow financial tracking mobile app finflow, a comprehensive financial tracking mobile application developed entirely in kotlin to help users take control of their finances. ">
           <h3>FinFlow Financial Tracking Mobile App</h3>
-          <p>
-            FinFlow, a comprehensive financial tracking mobile application
-            developed entirely in Kotlin to help users take control of their finances.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/FinFlow-Financial-Tracking-Mobile-App" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/tonegallery.webp" alt="ToneGallery online music store project" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>FinFlow, a comprehensive financial tracking mobile application developed entirely in Kotlin to help users take control of their finances.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/FinFlow-Financial-Tracking-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/tonegallery.webp" data-find="tonegallery online music store built a java-based music product catalog system with admin panel, search functionality, and payment simulation. technologies: java, sql, bootstrap. ">
           <h3>ToneGallery Online Music Store</h3>
-          <p>
-            Built a Java-based music product catalog system with admin panel, search functionality, and payment
-            simulation. Technologies: Java, SQL, Bootstrap.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/ToneGallery_Java" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/images.webp" alt="GalleryGavel online art marketplace project" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
-          <h3>GalleryGavel &mdash; Online Art Marketplace</h3>
-          <p>
-            Combined e-commerce and auction concepts in an online platform for artists and buyers. Technologies: PHP,
-            MySQL, JavaScript.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/GalleryGavel-Web-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/vns.webp" alt="VN Sports Dressings website redesign" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Built a Java-based music product catalog system with admin panel, search functionality, and payment simulation. Technologies: Java, SQL, Bootstrap.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/ToneGallery_Java" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/images.webp" data-find="gallerygavel &mdash; online art marketplace combined e-commerce and auction concepts in an online platform for artists and buyers. technologies: php, mysql, javascript. ">
+          <h3>GalleryGavel: Online Art Marketplace</h3>
+          <p>Combined e-commerce and auction concepts in an online platform for artists and buyers. Technologies: PHP, MySQL, JavaScript.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/GalleryGavel-Web-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/vns.webp" data-find="vn sports dressings revamped vn sports dressings site with dynamic design and innovative features, embodying the brand's essence in sports fashion. ">
           <h3>VN Sports Dressings</h3>
-          <p>
-            Revamped VN Sports Dressings site with dynamic design and
-            innovative features, embodying the brand's essence in sports fashion.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/VN-Sports-New-Web-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/orbiter.webp" alt="Orbiter Shoes ecommerce project" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Revamped VN Sports Dressings site with dynamic design and innovative features, embodying the brand's essence in sports fashion.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/VN-Sports-New-Web-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/orbiter.webp" data-find="orbiter shoes stepping into innovation, the orbiter shoes project showcases a fusion of cutting-edge design, comfort, and style in footwear fashion. ">
           <h3>Orbiter Shoes</h3>
-          <p>
-            Stepping into innovation, the Orbiter Shoes project showcases a
-            fusion of cutting-edge design, comfort, and style in footwear fashion.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Orbiter-Shoes-Website-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/rapid-cart.webp" alt="Rapid Cart shopping web application" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Stepping into innovation, the Orbiter Shoes project showcases a fusion of cutting-edge design, comfort, and style in footwear fashion.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Orbiter-Shoes-Website-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/rapid-cart.webp" data-find="rapid cart shopping revolutionizing the shopping experience, rapid cart combines sleek design with seamless functionality. ">
           <h3>Rapid Cart Shopping</h3>
-          <p>
-            Revolutionizing the shopping experience, Rapid Cart combines sleek
-            design with seamless functionality.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/Rapid-Cart-Web-Project" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/colorscape.webp" alt="ColorScape IT Solutions website" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Revolutionizing the shopping experience, Rapid Cart combines sleek design with seamless functionality.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/Rapid-Cart-Web-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/colorscape.webp" data-find="colorscape it solutions in the colorscape it solutions project, i infused vibrant creativity into technology, delivering bespoke solutions that harmonize innovation with functionality. ">
           <h3>ColorScape IT Solutions</h3>
-          <p>
-            In the ColorScape IT Solutions project, I infused vibrant
-            creativity into technology, delivering bespoke solutions that
-            harmonize innovation with functionality.
-          </p>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/appdiscover.webp" alt="Appdiscover.io platform interface" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>In the ColorScape IT Solutions project, I infused vibrant creativity into technology, delivering bespoke solutions that harmonize innovation with functionality.</p>
+          <div class="links"></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/appdiscover.webp" data-find="appdiscover.io elevating app exploration, appdiscover.io showcases a seamless platform that simplifies app discovery. ">
           <h3>Appdiscover.io</h3>
-          <p>
-            Elevating app exploration, Appdiscover.io showcases a seamless
-            platform that simplifies app discovery.
-          </p>
-          <div class="portfolio-links">
-            <a href="https://github.com/SakithLiyanage/appdiscover.github.io" target="_blank" rel="noopener noreferrer" class="portfolio-link"><i class="bx bxl-github"></i> GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix branding">
-        <div class="portfolio-img">
-          <img src="img/opt/inland.webp" alt="New Inland Coffee package design" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Elevating app exploration, Appdiscover.io showcases a seamless platform that simplifies app discovery.</p>
+          <div class="links"><a href="https://github.com/SakithLiyanage/appdiscover.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </li>
+        <li data-tags="branding" data-img="img/opt/inland.webp" data-find="new inland coffee package design eye-catching packaging design that resonates with coffee enthusiasts, blending aesthetics and functionality. ">
           <h3>New Inland Coffee Package Design</h3>
-          <p>
-            Eye-catching packaging design that resonates with coffee enthusiasts, blending aesthetics and functionality.
-          </p>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix branding">
-        <div class="portfolio-img">
-          <img src="img/opt/inland-logo.webp" alt="New Inland Coffee logo design" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Eye-catching packaging design that resonates with coffee enthusiasts, blending aesthetics and functionality.</p>
+          <div class="links"></div>
+        </li>
+        <li data-tags="branding" data-img="img/opt/inland-logo.webp" data-find="new inland coffee logo design crafting a distinctive brand identity, combining elegance and uniqueness to visually represent the soulful experience of inland coffee. ">
           <h3>New Inland Coffee Logo Design</h3>
-          <p>
-            Crafting a distinctive brand identity, combining elegance and uniqueness to visually represent the soulful
-            experience of Inland Coffee.
-          </p>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/openlk.webp" alt="Open LK YouTube channel website" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Crafting a distinctive brand identity, combining elegance and uniqueness to visually represent the soulful experience of Inland Coffee.</p>
+          <div class="links"></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/openlk.webp" data-find="open lk yt channel website bringing the open lk youtube channel to the web, seamlessly merging video content with an engaging online platform. ">
           <h3>Open LK YT Channel Website</h3>
-          <p>
-            Bringing the Open LK YouTube Channel to the web, seamlessly merging video content with an engaging online
-            platform.
-          </p>
-        </div>
-      </div>
-
-      <div class="portfolio-box mix web">
-        <div class="portfolio-img">
-          <img src="img/opt/sricare.webp" alt="SriCare services healthcare project" loading="lazy" decoding="async" width="640" height="360" />
-        </div>
-        <div class="portfolio-content">
+          <p>Bringing the Open LK YouTube Channel to the web, seamlessly merging video content with an engaging online platform.</p>
+          <div class="links"></div>
+        </li>
+        <li data-tags="web" data-img="img/opt/sricare.webp" data-find="sricare services empowering healthcare through sricare services, integrating cutting-edge technology with compassionate care. ">
           <h3>SriCare Services</h3>
-          <p>
-            Empowering healthcare through SriCare Services, integrating cutting-edge technology with compassionate care.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="portfolio-empty" id="portfolioEmpty" hidden>
-      <i class="bx bx-folder-open"></i>
-      <p>No projects matched your search.</p>
-      <button type="button" class="btn btn-outline" id="resetPortfolioFilters">Reset Filters</button>
-    </div>
-
-    <div class="portfolio-toggle-wrap" id="portfolioToggleWrap">
-      <button type="button" class="btn btn-outline" id="toggleAllProjects">
-        <span>Show All 38 Projects</span>
-        <i class="bx bx-chevron-down"></i>
-      </button>
-    </div>
-
-    <div class="github-activity">
-      <h3>My GitHub Contributions</h3>
-      <div class="github-chart">
-        <img src="https://ghchart.rshah.org/SakithLiyanage" alt="Sakith Liyanage GitHub contribution chart"
-          class="contribution-graph" loading="lazy" decoding="async" width="720" height="112" />
-      </div>
-      <p>See more of my work and contributions on GitHub</p>
-      <a href="https://github.com/SakithLiyanage" class="btn" target="_blank" rel="noopener noreferrer">View GitHub Profile <i
-          class="bx bxl-github"></i></a>
-    </div>
-
-    <div class="fillter-buttons" style="margin-top: 2.5rem;">
-      <br />
-      <a href="https://www.linkedin.com/in/sakith-chanlaka/details/projects/" class="btn" target="_blank" rel="noopener noreferrer">View More
-        LinkedIn Projects <i class="bx bxl-linkedin"></i></a>
-      <a href="https://github.com/SakithLiyanage?tab=repositories" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View GitHub
-        Repositories <i class="bx bxl-github"></i></a>
+          <p>Empowering healthcare through SriCare Services, integrating cutting-edge technology with compassionate care.</p>
+          <div class="links"></div>
+        </li>
+      </ul>
+      <p class="none" hidden>No project matches that. Try a technology, such as React or Kotlin.</p>
+      <button type="button" class="btn more" id="moreProjects" hidden>Show all 38</button>
     </div>
   </section>
 
-
-
-  <!-- ==================== EXPERIENCE ==================== -->
-  <section class="experience-section" id="experience">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">05 // EXPERIENCE</div>
-      <h2 class="heading">Professional Experience</h2>
-      <span>Verified enterprise engineering, academic leadership, and continuous delivery</span>
-    </div>
-
-    <div class="timeline">
-      <article class="timeline-item">
-        <span class="timeline-dot" aria-hidden="true"></span>
-        <div class="timeline-card">
-          <div class="timeline-header">
-            <h3>Software Engineer</h3>
-            <span class="timeline-date">Aug 2025 &ndash; Present</span>
-          </div>
-          <div class="timeline-org">Data Management Systems (Pvt) Ltd (Division 2) &middot; Full-time (Hybrid) &middot; Colombo, Sri Lanka</div>
-          <p>
-            Engineering enterprise-grade software applications within the Software Division &mdash; delivering full-stack features, reliable backend services, and maintainable production releases.
-          </p>
-          <ul class="timeline-list">
-            <li>Enterprise software engineering &amp; full-stack development</li>
-            <li>Backend REST API design &amp; system architecture</li>
-            <li>Database engineering, schema modeling &amp; query optimization</li>
-            <li>Production deployment workflows &amp; software performance tuning</li>
+  <section class="band career" id="experience">
+    <div class="wrap">
+      <h2>Ten years, traced like a request</h2>
+      <div class="trace">
+        <div class="years" aria-hidden="true"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+        <div class="span"><div class="bar" style="--a:2016;--b:2022.95;--k:#fff;--t:var(--ink)">Mahinda Rajapaksha College</div></div>
+        <div class="span"><div class="bar" data-now style="--a:2021.33;--b:2026.98;--k:var(--orange);--t:var(--ink)">Writing code</div></div>
+        <div class="span"><div class="bar" style="--a:2023;--b:2027.95">SLIIT, BSc (Hons)</div></div>
+        <div class="span"><div class="bar" data-now style="--a:2025.58;--b:2026.98;--k:var(--ink)"><span>Data Management Systems</span></div></div>
+        <div class="span"><span class="ticklabel">Certificates</span>
+          <i class="tick" style="--a:2022.17" title="Python for Beginners, Mar 2022"></i><i class="tick" style="--a:2022.5" title="Responsive Web Design, Jul 2022"></i><i class="tick" style="--a:2023.5" title="Graphic Designing, Jul 2023"></i><i class="tick" style="--a:2023.75" title="Web Designing, Oct 2023"></i><i class="tick" style="--a:2024.5" title="Introduction to Java, Jul 2024"></i><i class="tick" style="--a:2024.83" title="JavaScript for Beginners, Nov 2024"></i><i class="tick" style="--a:2026.08" title="Next.js full-stack site, Feb 2026"></i><i class="tick" style="--a:2026.33" title="AWS Essential Training, May 2026"></i>
+        </div>
+      </div>
+      <div class="jobs">
+        <article>
+          <h3>Software Engineer, Data Management Systems (Pvt) Ltd</h3>
+          <p class="meta">Division 2, full-time (hybrid), Colombo. August 2025 to present</p>
+          <p>Engineering enterprise software in the Software Division: full-stack features, reliable backend services and maintainable production releases.</p>
+          <ul>
+            <li>Enterprise software engineering and full-stack development</li>
+            <li>Backend REST API design and system architecture</li>
+            <li>Database engineering, schema modelling and query optimisation</li>
+            <li>Production deployment workflows and performance tuning</li>
           </ul>
-          <div class="timeline-tags">
-            <span>Enterprise Engineering</span>
-            <span>Full-Stack</span>
-            <span>Backend APIs</span>
-            <span>Databases</span>
-            <span>Production Deployment</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <span class="timeline-dot secondary" aria-hidden="true"></span>
-        <div class="timeline-card">
-          <div class="timeline-header">
-            <h3>BSc (Hons) in IT &mdash; Software Engineering</h3>
-            <span class="timeline-date">2023 &ndash; 2027</span>
-          </div>
-          <div class="timeline-org">Sri Lanka Institute of Information Technology (SLIIT) &middot; Cumulative GPA: 3.55</div>
-          <p>
-            3&times; Dean's List Honoree (SGPA &gt; 3.70) leading full-stack, cloud-native, security, and AI research projects including Solvance, HEART (J26-SE-334), and SynapseCare.
-          </p>
-          <div class="timeline-tags">
-            <span>3&times; Dean's List</span>
-            <span>MS Club of SLIIT</span>
-            <span>SLIIT FOSS Community</span>
-            <span>Rotaract Club</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="awards-section" id="awards">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">06 // RECOGNITION</div>
-      <h2 class="heading">Awards &amp; Achievements</h2>
-      <span>Recognition for excellence in academics and competitions</span>
-    </div>
-    <div class="awards-container">
-      <div class="award-item">
-        <div class="award-icon">
-          <i class="bx bx-trophy"></i>
-        </div>
-        <div class="award-content">
-          <h3>Dean's List (3&times; Honoree) · SLIIT</h3>
-          <p>Year 1 Sem 2 &middot; Year 2 Sem 1 &middot; Year 2 Sem 2</p>
-          <span>Awarded for maintaining Semester GPA &gt; 3.70 (Cumulative GPA: 3.55)</span>
-        </div>
+        </article>
+        <article>
+          <h3>BSc (Hons) in IT, Software Engineering, SLIIT</h3>
+          <p class="meta">2023 to 2027. Cumulative GPA 3.55</p>
+          <p>Leading full-stack, cloud-native, security and AI research projects including Solvance, HEART (J26-SE-334) and SynapseCare. Member of the Microsoft Club of SLIIT, the SLIIT FOSS Community and the Rotaract Club.</p>
+          <p><b>Before that:</b> Mahinda Rajapaksha College, Homagama, 2016 to 2022. A/L A2 C1 (Business Studies, Accounting, IT), O/L A7 B2. President of the Commerce Society.</p>
+        </article>
       </div>
-      <div class="award-item">
-        <div class="award-icon">
-          <i class="bx bx-medal"></i>
-        </div>
-        <div class="award-content">
-          <h3>1st Runners-Up</h3>
-          <p>SLIIT MS Club Mini Hackathon 2025</p>
-          <span>Recognized for rapid problem solving and prototype engineering with Team Nexor</span>
-        </div>
-      </div>
-      <div class="award-item">
-        <div class="award-icon">
-          <i class="bx bx-star"></i>
-        </div>
-        <div class="award-content">
-          <h3>Top 10 Finalist</h3>
-          <p>ReviveNation CodeFest 2025</p>
-          <span>National level hackathon finalist for e-Grama digital certificate platform</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="certs-highlight-wrap">
-      <h3 class="certs-highlight-title">Verified Professional Certifications</h3>
-      <div class="certs-highlight-grid">
-        <div class="cert-pill-card">
-          <i class="bx bxl-aws"></i>
-          <div><strong>AWS Essential Training for Developers</strong><span>LinkedIn Learning &middot; May 2026</span></div>
-        </div>
-        <div class="cert-pill-card">
-          <i class="bx bx-layer"></i>
-          <div><strong>Next.js: Creating &amp; Hosting a Full-Stack Site</strong><span>LinkedIn Learning &middot; Feb 2026</span></div>
-        </div>
-        <div class="cert-pill-card">
-          <i class="bx bx-brain"></i>
-          <div><strong>AI/ML Engineer &ndash; Stage 1</strong><span>SLIIT</span></div>
-        </div>
-        <div class="cert-pill-card">
-          <i class="bx bxl-mongodb"></i>
-          <div><strong>MongoDB Node.js Developer Path</strong><span>MongoDB</span></div>
-        </div>
+      <ul class="awards" id="awards">
+        <li><b>3×</b><h3>Dean's List, SLIIT</h3><p>Year 1 semester 2, year 2 semester 1 and year 2 semester 2, each with a semester GPA above 3.70.</p></li>
+        <li><b>2nd</b><h3>SLIIT MS Club Mini Hackathon 2025</h3><p>1st Runners-Up with Team Nexor, for rapid problem solving and prototyping.</p></li>
+        <li><b>Top 10</b><h3>ReviveNation CodeFest 2025</h3><p>Finalist at the national hackathon with e-Grama, a digital certificate platform.</p></li>
+      </ul>
+      <div class="certs">
+        <h3>Certificates</h3>
+        <ul>
+          <li><b>AWS Essential Training for Developers</b><span>LinkedIn Learning · May 2026</span></li>
+          <li><b>Next.js: Creating and Hosting a Full-Stack Site</b><span>LinkedIn Learning · Feb 2026</span></li>
+          <li><b>AI/ML Engineer &ndash; Stage 1</b><span>Sri Lanka Institute of Information Technology (SLIIT)</span></li>
+          <li><b>MongoDB Node.js Developer Path</b><span>MongoDB</span></li>
+          <li><b>JavaScript for Beginners Complete Course</b><span>Udemy · Nov 2024</span></li>
+          <li><b>Introduction to Java</b><span>Sololearn · Credential ID: CC-Q0EVVKUS · Jul 2024</span></li>
+          <li><b>Certificate Course in Web Designing</b><span>University of Kelaniya Sri Lanka · Credential ID: WD28/009 · Oct 2023</span></li>
+          <li><b>Certificate Course in Graphic Designing</b><span>University of Kelaniya Sri Lanka · Credential ID: GD16/052 · Jul 2023</span></li>
+          <li><b>The Complete HTML &amp; CSS Course: Build Websites like a Pro</b><span>Udemy · Credential ID: UC-52d54a00-0e47-4740-8afb-493dc7c8ddae</span></li>
+          <li><b>Python for Beginners</b><span>University of Moratuwa · Credential ID: EIvEg3O7o2 · Mar 2022</span></li>
+          <li><b>Web Design for Beginners</b><span>University of Moratuwa · Credential ID: QMODdWAeOJ</span></li>
+          <li><b>Front-End Web Development</b><span>University of Moratuwa</span></li>
+          <li><b>Responsive Web Design Course, HTML &amp; CSS</b><span>Sololearn · Jul 2022</span></li>
+          <li><b>Problem Solving (Intermediate)</b><span>HackerRank</span></li>
+          <li><b>Project Management Foundations</b><span>LinkedIn Learning</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
-  <section class="down-box" id="contact">
-    <div class="main-text">
-      <div class="section-tag" style="justify-content: center; margin-bottom: 1rem;">07 // CONNECT</div>
-      <h2 class="heading">Get In Touch</h2>
-      <span>Let's build something amazing together</span>
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="portrait"><img src="img/opt/itz-me.webp" width="720" height="960" alt="Sakith Liyanage drinking from a paper cup under a blue sky" loading="lazy" /></div>
+        <div>
+          <h2>Hi, I'm Sakith</h2>
+          <p class="lede">I work as a software engineer at Data Management Systems while finishing my software engineering degree at SLIIT. I have been writing code for more than five years.</p>
+          <p>Most of that time has gone into full-stack work: React and Next.js at the front, Spring Boot and .NET behind it, mobile apps beside it, and lately AI running through all of it. Recent builds include Solvance, HEART and BizPilot AI.</p>
+          <p>I care about clean architecture, security by default, performance you can measure, and visual craft. A complex backend should feel effortless to the person using it.</p>
+          <dl class="nums">
+            <div><dt>public repositories</dt><dd>42</dd></div>
+            <div><dt>contributions this past year</dt><dd>1,650+</dd></div>
+            <div><dt>contributions in total</dt><dd>2,700+</dd></div>
+            <div><dt>LinkedIn connections</dt><dd>500+</dd></div>
+          </dl>
+          <div class="chart">
+            <img src="https://ghchart.rshah.org/7d0f33/SakithLiyanage" width="663" height="104" alt="Sakith's GitHub contributions over the past year" loading="lazy" />
+            <p><a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer">GitHub profile</a> &nbsp; <a href="https://github.com/SakithLiyanage?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories</a> &nbsp; <a href="https://www.linkedin.com/in/sakith-chanlaka/details/projects/" target="_blank" rel="noopener noreferrer">Projects on LinkedIn</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="term" id="heroTerminal" role="region" aria-label="Interactive terminal">
+        <div class="quick"><button type="button">whoami</button><button type="button">stack</button><button type="button">projects</button><button type="button">awards</button><button type="button">neofetch</button><button type="button">help</button></div>
+        <output aria-live="polite" tabindex="0" aria-label="Terminal output"></output>
+        <label for="termInput">sakith@colombo:~$ <input id="termInput" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+      </div>
     </div>
-    <div class="contact-container">
-      <div class="contact-info-container">
-        <div class="contact-info-card">
-          <div class="contact-icon">
-            <i class="bx bx-map"></i>
-          </div>
-          <div class="contact-details">
-            <h3>My Location</h3>
-            <p>Colombo, Western Province, Sri Lanka &#127473;&#127472;</p>
-          </div>
-        </div>
+  </section>
 
-        <div class="contact-info-card">
-          <div class="contact-icon">
-            <i class="bx bx-envelope"></i>
-          </div>
-          <div class="contact-details">
-            <h3>Email Me</h3>
-            <p>
-              <a href="mailto:sakithchanlaka2004@gmail.com">sakithchanlaka2004@gmail.com</a>
-            </p>
-          </div>
-          <button type="button" class="copy-btn" data-copy="sakithchanlaka2004@gmail.com" aria-label="Copy email address" title="Copy email">
-            <i class="bx bx-copy"></i>
-          </button>
-        </div>
-
-        <div class="contact-info-card">
-          <div class="contact-icon">
-            <i class="bx bx-phone"></i>
-          </div>
-          <div class="contact-details">
-            <h3>Call Me</h3>
-            <p><a href="tel:+94769092755">+94 76 909 2755</a></p>
-          </div>
-          <button type="button" class="copy-btn" data-copy="+94769092755" aria-label="Copy phone number" title="Copy phone number">
-            <i class="bx bx-copy"></i>
-          </button>
-        </div>
-
-        <div class="social-contact">
-          <h3>Connect With Me</h3>
-          <div class="social-icons">
-            <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
-                class="bx bxl-github"></i></a>
-            <a href="https://www.linkedin.com/in/sakith-chanlaka/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
-                class="bx bxl-linkedin"></i></a>
-            <a href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
-                class="bx bxl-whatsapp"></i></a>
-            <a href="https://www.youtube.com/channel/UCV0CYfi3zsP5MEstI24aPMA" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
-                class="bx bxl-youtube"></i></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-form-container">
-        <form action="https://formsubmit.co/sakithchanlaka2004@gmail.com" method="POST" class="modern-form">
-          <div class="form-group">
-            <div class="input-group">
-              <input type="text" id="fname" name="fname" required autocomplete="off" />
-              <label for="fname">First Name</label>
-              <span class="highlight"></span>
-            </div>
-            <div class="input-group">
-              <input type="text" id="lname" name="lname" required autocomplete="off" />
-              <label for="lname">Last Name</label>
-              <span class="highlight"></span>
-            </div>
-          </div>
-
-          <div class="input-group full-width">
-            <input type="email" id="email" name="email" required autocomplete="off" />
-            <label for="email">Email Address</label>
-            <span class="highlight"></span>
-          </div>
-
-          <div class="input-group full-width">
-            <input type="text" id="_subject" name="_subject" required autocomplete="off" />
-            <label for="_subject">Subject</label>
-            <span class="highlight"></span>
-          </div>
-
-          <div class="input-group full-width">
-            <textarea id="message" name="message" rows="5" required></textarea>
-            <label for="message">Your Message</label>
-            <span class="highlight"></span>
-          </div>
-
-          <button type="submit" class="send-btn">
-            <span style="color: #fff">Send Message</span>
-            <i class="bx bx-send"></i>
-          </button>
-          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-
-          <input type="hidden" name="_captcha" value="false" />
-        </form>
-      </div>
+  <section class="band does" id="services">
+    <div class="wrap">
+      <h2>What I can take on</h2>
+      <ul>
+        <li><h3>Full-Stack Application Development</h3><p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p></li>
+        <li><h3>Enterprise Backend Development</h3><p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p></li>
+        <li><h3>Cloud &amp; DevOps Engineering</h3><p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p></li>
+        <li><h3>AI Integration</h3><p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p></li>
+        <li><h3>Mobile Application Development</h3><p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p></li>
+        <li><h3>UI/UX &amp; Interactive Web Experiences</h3><p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p></li>
+      </ul>
     </div>
   </section>
   </main>
 
-  <footer>
-    <div class="footer-content">
-      <div class="ide-status-bar">
-        <span class="ide-pill ide-branch"><i class="bx bx-git-branch"></i> main</span>
-        <span class="ide-pill"><i class="bx bx-check-double"></i> 0 errors</span>
-        <span class="ide-pill">UTF-8</span>
-        <span class="ide-pill">Colombo, LK &middot; <span id="liveClock">--:--</span></span>
-        <span class="ide-pill">v4.0</span>
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2><span class="sr">Say hello</span><span class="name" aria-hidden="true" style="display:block"><span class="row">Say hello</span></span></h2>
+      <div class="contact-grid">
+        <ul class="ways">
+          <li><span>Email</span><a href="mailto:sakithchanlaka2004@gmail.com">sakithchanlaka2004@gmail.com</a><button type="button" data-copy="sakithchanlaka2004@gmail.com" aria-label="Copy email address">Copy</button></li>
+          <li><span>Phone</span><a href="tel:+94769092755">+94 76 909 2755</a><button type="button" data-copy="+94769092755" aria-label="Copy phone number">Copy</button></li>
+          <li><span>WhatsApp</span><a href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer">Start a chat</a></li>
+          <li><span>Based in</span><b>Colombo, Sri Lanka</b></li>
+        </ul>
+        <form action="https://formsubmit.co/sakithchanlaka2004@gmail.com" method="POST">
+          <label for="fname">First name<input id="fname" name="fname" required autocomplete="given-name" /></label>
+          <label for="lname">Last name<input id="lname" name="lname" required autocomplete="family-name" /></label>
+          <label for="email">Email<input id="email" type="email" name="email" required autocomplete="email" /></label>
+          <label for="_subject">Subject<input id="_subject" name="_subject" required /></label>
+          <label for="message" class="w">Message<textarea id="message" name="message" rows="5" required></textarea></label>
+          <input type="hidden" name="_captcha" value="false" />
+          <button class="btn" type="submit">Send message</button>
+          <p class="status" role="status"></p>
+        </form>
       </div>
-      <p>
-        Copyright &copy; 2026 Engineered by
-        <span>&lt;Sakith.dev /&gt;</span> &middot; All Rights Reserved.
-      </p>
-      <div class="footer-social">
-        <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-        <a href="https://www.linkedin.com/in/sakith-chanlaka/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-        <a href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
-        <a href="https://www.youtube.com/channel/UCV0CYfi3zsP5MEstI24aPMA" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
-            class="bx bxl-youtube"></i></a>
-      </div>
+      <footer>
+        <p>© 2026 Sakith Liyanage. It is <span id="liveClock">--:--</span> in Colombo.</p>
+        <nav aria-label="Social">
+          <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sakith-chanlaka/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.youtube.com/channel/UCV0CYfi3zsP5MEstI24aPMA" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="projects/">Case studies</a>
+        </nav>
+      </footer>
     </div>
-  </footer>
+  </section>
 
-  <!-- Scroll to Top Button -->
-  <div id="progress">
-    <span id="progress-value">
-      <i class="bx bxs-chevrons-up"></i>
-    </span>
-  </div>
+  <div class="peek" aria-hidden="true"><img alt="" /></div>
+  <dialog id="jump" aria-label="Jump to a section or project"><input type="text" id="cmdInput" placeholder="Section or project" aria-label="Section or project" autocomplete="off" /><ul></ul></dialog>
 
-  <!-- ==================== AI PERSONAL ASSISTANT ==================== -->
   <div class="sakith-assistant" id="sakithAssistant">
 
     <!-- Toggle FAB -->
     <button class="sa-fab" id="saToggle" aria-label="Open Sakith Assistant">
       <span class="sa-fab-icon open">
-        <video class="sa-orb-video" autoplay loop muted playsinline preload="auto" poster="img/ai-orb-poster.png">
+        <video class="sa-orb-video" autoplay loop muted playsinline preload="none" poster="img/ai-orb-poster.png">
           <source src="img/ai-orb.webm" type="video/webm" />
           <source src="img/ai-orb.mp4" type="video/mp4" />
         </video>
@@ -1996,49 +928,9 @@
     </div>
   </div>
 
-  <!-- ==================== COMMAND PALETTE MODAL ==================== -->
-  <div class="cmd-overlay" id="cmdPalette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick command palette">
-    <div class="cmd-dialog">
-      <div class="cmd-input-row">
-        <i class="bx bx-search"></i>
-        <input type="text" id="cmdInput" placeholder="Type a command, section, or project name..." autocomplete="off" />
-        <kbd>ESC</kbd>
-      </div>
-      <div class="cmd-results" id="cmdResults"></div>
-      <div class="cmd-footer">
-        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
-        <span><kbd>Enter</kbd> Select</span>
-        <span><kbd>Esc</kbd> Close</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== PROJECT QUICK-VIEW MODAL ==================== -->
-  <div class="pmodal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmodalTitle">
-    <div class="pmodal-dialog">
-      <button type="button" class="pmodal-close" id="pmodalClose" aria-label="Close project details"><i class="bx bx-x"></i></button>
-      <div class="pmodal-media" id="pmodalMedia"></div>
-      <div class="pmodal-body">
-        <div class="pmodal-tags" id="pmodalTags"></div>
-        <h3 id="pmodalTitle"></h3>
-        <p class="pmodal-desc" id="pmodalDesc"></p>
-        <div class="pmodal-stack" id="pmodalStack"></div>
-        <div class="pmodal-actions" id="pmodalActions"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="sa-toast" id="saToast" role="status" aria-live="polite"></div>
-
-  <!-- GSAP & ScrollTrigger for subtle editorial reveals -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="script.js"></script>
-  <!-- Sakith Personal Assistant -->
-  <script src="assistant.js"></script>
-  <!-- Modular Three.js WebGL + Blender GLB Scene -->
-  <script type="module" src="js/three/main.js"></script>
+  
+  <script src="assistant.js" defer></script>
+  <script type="module" src="js/site.js"></script>
 </body>
 
 </html>
