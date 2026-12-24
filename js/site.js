@@ -1,54 +1,6 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+import { $, $$, clamp, reduced, riseHeadings, stretchNames } from './motion.js';
 
-/* ---------- names set in a variable font: letters widen near the pointer,
-   the others give up the room, so each line always fills its measure ---------- */
-function stretch(el) {
-  const rows = $$('.row', el).map((row) => {
-    const text = row.textContent; row.textContent = '';
-    return { row, letters: [...text].map((ch) => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; row.append(s); return { s, t: 0.4, min: 0, max: 0 }; }) };
-  });
-  let W = 0, x = -1, y = -1, seen = true, raf = 0, near = 0;
-  const set = (l, t) => { l.s.style.fontVariationSettings = `"wdth" ${(25 + t * 126).toFixed(1)}, "wght" 850`; };
-  function measure() {
-    W = el.clientWidth;
-    for (const edge of ['min', 'max']) {
-      rows.forEach((r) => r.letters.forEach((l) => set(l, edge === 'min' ? 0 : 1)));
-      rows.forEach((r) => r.letters.forEach((l) => { l[edge] = l.s.getBoundingClientRect().width; }));
-    }
-    paint(performance.now(), true);
-  }
-  function paint(now, hard) {
-    const box = el.getBoundingClientRect();
-    near += ((x >= 0 ? 1 : 0) - near) * 0.08;
-    rows.forEach((r, ri) => {
-      const ry = (ri + 0.5) / rows.length * box.height, n = r.letters.length;
-      const pull = near * Math.exp(-(((y - ry) / (box.height * 0.45)) ** 2));
-      const want = r.letters.map((l, i) => {
-        const c = (i + 0.5) / n;
-        const idle = reduced ? 0 : 0.28 * Math.sin(now / 1500 + c * 5 + ri * 2.2);
-        return idle * (1 - pull) + pull * 1.3 * Math.exp(-(((x / W - c) * n / 1.5) ** 2));
-      });
-      let lo = -2, hi = 2;
-      for (let k = 0; k < 18; k++) {
-        const o = (lo + hi) / 2;
-        const sum = r.letters.reduce((a, l, i) => a + l.min + (l.max - l.min) * clamp(o + want[i], 0, 1), 0);
-        if (sum > W) hi = o; else lo = o;
-      }
-      r.letters.forEach((l, i) => { const to = clamp(lo + want[i], 0, 1); l.t = hard ? to : l.t + (to - l.t) * 0.16; set(l, l.t); });
-    });
-  }
-  const loop = (now) => { raf = 0; paint(now); wake(); };
-  const wake = () => { if (!reduced && seen && !raf && !document.hidden) raf = requestAnimationFrame(loop); };
-  el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); x = e.clientX - b.left; y = e.clientY - b.top; });
-  el.addEventListener('pointerleave', () => { x = -1; });
-  document.addEventListener('visibilitychange', wake);
-  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }); io.observe(el);
-  let lastW = 0;
-  const ro = new ResizeObserver(() => { if (el.clientWidth !== lastW) { lastW = el.clientWidth; measure(); } }); ro.observe(el);
-}
-document.fonts.load('850 80px "Roboto Flex"').then(() => $$('.name').forEach(stretch)).catch(() => {});
+stretchNames();
 
 /* ---------- scroll: ground colour, rail, nav, card deck ---------- */
 const journey = $('.journey'), steps = $$('.step'), railBox = $('.rail'), rail = $$('.rail a'), nav = $('.nav'), cases = $$('.case');
@@ -73,14 +25,43 @@ function onScroll() {
   let cur = -1;
   marks.forEach((m, i) => { if (m && m.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
   navLinks.forEach((a, i) => a.toggleAttribute('aria-current', i === cur));
-  if (!reduced && innerWidth > 860) {
-    const r = cases.map((c) => c.getBoundingClientRect());
-    cases.forEach((c, i) => { const n = r[i + 1]; if (n) c.style.setProperty('--s', (1 - 0.07 * clamp(1 - (n.top - 86) / innerHeight, 0, 1)).toFixed(4)); });
-  }
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 addEventListener('resize', () => { measureSteps(); onScroll(); });
 measureSteps(); onScroll();
+
+/* ---------- project gallery: panels swing past on a ring, resting on each one ---------- */
+const deck = $('.deck'), deckBar = $('.orbit-bar i'), ring = matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
+let turn = 0, deckOn = false, deckRaf = 0;
+const deckAt = () => { const b = deck.getBoundingClientRect(); return clamp(-b.top / (b.height - innerHeight), 0, 1) * (cases.length - 1); };
+function spin() {
+  deckRaf = 0;
+  if (!ring.matches) return;
+  const raw = deckAt(), i = Math.floor(raw), f = clamp((raw - i - 0.22) / 0.56, 0, 1), goal = i + f * f * (3 - 2 * f);
+  turn += (goal - turn) * 0.14;
+  cases.forEach((c, n) => {
+    const d = n - turn, far = Math.abs(d);
+    c.style.transform = `translate3d(${(d * 74).toFixed(2)}vw, 0, ${(-far * 460).toFixed(0)}px) rotateY(${(-d * 46).toFixed(2)}deg)`;
+    c.style.opacity = clamp(1.9 - far, 0, 1).toFixed(3); c.style.zIndex = 20 - Math.round(far * 2);
+    c.style.pointerEvents = far < 0.5 ? 'auto' : 'none';
+    // a playing video halves the frame rate, so it only runs while its panel rests in front
+    const v = c.querySelector('video');
+    if (v && v.paused === (deckOn && far < 0.02)) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
+  });
+  deckBar.style.transform = `scaleX(${((turn + 1) / cases.length).toFixed(4)})`;
+  if (deckOn) deckRaf = requestAnimationFrame(spin);
+}
+const deckIO = new IntersectionObserver(([e]) => { deckOn = e.isIntersecting; if (deckOn && !deckRaf) spin(); }, { rootMargin: '200px' });
+deckIO.observe(deck);
+ring.addEventListener('change', () => { if (ring.matches) spin(); else cases.forEach((c) => { c.style.transform = c.style.opacity = c.style.zIndex = c.style.pointerEvents = ''; }); });
+// keyboard users: focusing a link brings its panel to the front
+cases.forEach((c, n) => c.addEventListener('focusin', () => {
+  if (!ring.matches || !c.matches(':has(:focus-visible)') || Math.abs(n - turn) < 0.5) return;
+  scrollTo({ top: deck.getBoundingClientRect().top + scrollY + (deck.offsetHeight - innerHeight) * n / (cases.length - 1), behavior: 'instant' });
+}));
+// the clicked project's screenshot becomes the picture on its case study page
+cases.forEach((c) => c.addEventListener('click', (e) => { if (e.target.closest('a[href^="projects/"]')) $('.shot > *', c).style.viewTransitionName = 'shot'; }));
+addEventListener('pageshow', () => cases.forEach((c) => { $('.shot > *', c).style.viewTransitionName = ''; }));
 
 /* ---------- the 3D tower arrives after the words ---------- */
 let tower = null;
@@ -102,18 +83,27 @@ ping.addEventListener('click', async () => {
   await shown; pong.textContent = line; ping.disabled = false;
 });
 
+/* figures count up once */
+if (!reduced) {
+  const count = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    count.unobserve(e.target);
+    const final = e.target.textContent, n = +final.replace(/\D/g, ''), t0 = performance.now();
+    e.target.style.minWidth = `${e.target.offsetWidth}px`;
+    const step = (now) => {
+      const k = clamp((now - t0) / 1300, 0, 1), v = Math.round(n * (1 - (1 - k) ** 4));
+      e.target.textContent = k < 1 ? v.toLocaleString('en-US') : final;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$('.nums dd').forEach((d) => count.observe(d));
+}
+
 /* headings rise word by word; screenshots open and lean toward the pointer */
 if (!reduced) {
   const show = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); } }), { threshold: 0.25 });
-  $$('.band h2').forEach((h) => {
-    if ($('.name', h)) return;
-    const words = h.textContent.trim().split(/\s+/);
-    h.replaceChildren(...words.flatMap((w, i) => {
-      const o = document.createElement('span'), s = document.createElement('span');
-      o.className = 'w'; s.textContent = w; s.style.setProperty('--n', i); o.append(s); return i ? [' ', o] : [o];
-    }));
-    h.classList.add('rise'); show.observe(h);
-  });
+  riseHeadings('.band h2');
   $$('.shot').forEach((s) => { s.classList.add('open'); show.observe(s); });
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) cases.forEach((c) => {
     c.addEventListener('pointermove', (e) => {
@@ -252,5 +242,5 @@ const today = new Date();
 $$('[data-now]').forEach((b) => b.style.setProperty('--b', Math.min(2028, today.getFullYear() + today.getMonth() / 12 + today.getDate() / 365)));
 
 /* play the one video only while it is on screen */
-const vio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !reduced) e.target.play().catch(() => {}); else e.target.pause(); }));
+const vio = new IntersectionObserver((es) => es.forEach((e) => { if (ring.matches) return; if (e.isIntersecting && !reduced) e.target.play().catch(() => {}); else e.target.pause(); }));
 $$('.shot video').forEach((v) => vio.observe(v));

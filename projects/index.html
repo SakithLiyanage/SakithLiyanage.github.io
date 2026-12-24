@@ -1,172 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>{ const s = new URLSearchParams(location.search).get('slug'), ok = ["solvance","heart","bizpilot-ai","synapsecare","buildmart-secure","trustfund","novapos","biznest"]; if (ok.includes(s)) location.replace(s + '/'); }</script>
+  <!-- first, so the page morph is already allowed when the page appears -->
+  <style>@view-transition { navigation: auto; }</style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-00BY6LSH6F"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-00BY6LSH6F');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFB61E" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#14040b" />
+  <meta name="color-scheme" content="dark" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="Sakith Liyanage" />
-  <title>Engineering Case Studies | Sakith Liyanage</title>
-  <meta name="description" content="Software engineering case studies by Sakith Liyanage: Solvance, HEART, BizPilot AI, SynapseCare, BuildMart Secure, TrustFund, NovaPOS, and BizNest." />
-  <link rel="canonical" id="canonicalLink" href="https://sakith.me/projects/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Sakith Liyanage Portfolio" />
-  <meta property="og:title" id="ogTitle" content="Engineering Case Studies | Sakith Liyanage" />
-  <meta property="og:description" id="ogDesc" content="Architecture, problem statements, tech stacks, and repositories for Sakith Liyanage's flagship software engineering projects." />
-  <meta property="og:url" id="ogUrl" content="https://sakith.me/projects/" />
-  <meta property="og:image" content="https://sakith.me/img/og-card.jpg" />
+  <title>Case studies | Sakith Liyanage</title>
+  <meta name="description" content="Software engineering case studies by Sakith Liyanage: Solvance, HEART, BizPilot AI, SynapseCare, BuildMart Secure, TrustFund, NovaPOS, BizNest." />
+  <link rel="canonical" href="https://sakith.me/projects/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sakith Liyanage" />
+  <meta property="og:title" content="Case studies | Sakith Liyanage" />
+  <meta property="og:description" content="Software engineering case studies by Sakith Liyanage: Solvance, HEART, BizPilot AI, SynapseCare, BuildMart Secure, TrustFund, NovaPOS, BizNest." />
+  <meta property="og:url" content="https://sakith.me/projects/" />
+  <meta property="og:image" content="https://sakith.me/img/og-stack.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" id="twTitle" content="Engineering Case Studies | Sakith Liyanage" />
-  <meta name="twitter:description" id="twDesc" content="Architecture, problem statements, tech stacks, and repositories for Sakith Liyanage's flagship software engineering projects." />
-  <meta name="twitter:image" content="https://sakith.me/img/og-card.jpg" />
-  <script type="application/ld+json" id="projectSchema">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "CollectionPage",
-          "name": "Engineering Case Studies — Sakith Liyanage",
-          "url": "https://sakith.me/projects/",
-          "author": { "@type": "Person", "name": "Sakith Liyanage", "url": "https://sakith.me/" }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sakith.me/" },
-            { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://sakith.me/projects/" }
-          ]
-        }
-      ]
-    }
-  </script>
+  <meta name="twitter:title" content="Case studies | Sakith Liyanage" />
+  <meta name="twitter:description" content="Software engineering case studies by Sakith Liyanage: Solvance, HEART, BizPilot AI, SynapseCare, BuildMart Secure, TrustFund, NovaPOS, BizNest." />
+  <meta name="twitter:image" content="https://sakith.me/img/og-stack.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Case studies by Sakith Liyanage","url":"https://sakith.me/projects/","author":{"@id":"https://sakith.me/#person"},"hasPart":[{"@type":"SoftwareSourceCode","name":"Solvance — Smart Solar Microgrid Trading System","url":"https://sakith.me/projects/solvance/"},{"@type":"SoftwareSourceCode","name":"HEART (J26-SE-334) — Mobile Robustness Testing Framework","url":"https://sakith.me/projects/heart/"},{"@type":"SoftwareSourceCode","name":"BizPilot AI — SME Business Operating System","url":"https://sakith.me/projects/bizpilot-ai/"},{"@type":"SoftwareSourceCode","name":"SynapseCare — Cloud-Native Healthcare Platform","url":"https://sakith.me/projects/synapsecare/"},{"@type":"SoftwareSourceCode","name":"BuildMart & BuildMart Secure — Hardened Construction Marketplace","url":"https://sakith.me/projects/buildmart-secure/"},{"@type":"SoftwareSourceCode","name":"TrustFund — NGO Donation & Transparency Tracker","url":"https://sakith.me/projects/trustfund/"},{"@type":"SoftwareSourceCode","name":"NovaPOS — AI-Powered Point of Sale System","url":"https://sakith.me/projects/novapos/"},{"@type":"SoftwareSourceCode","name":"BizNest — Entrepreneurial Toolkit Mobile App","url":"https://sakith.me/projects/biznest/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sakith.me/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://sakith.me/projects/"}]}]}</script>
   <link rel="icon" type="image/png" href="../img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Instrument+Sans:wght@400..700&display=swap" />
   <link rel="stylesheet" href="../css/site.css" />
 </head>
-<body>
+<body class="cs">
+  <a href="#main" class="skip">Skip to main content</a>
   <header class="nav">
     <a href="../#home" class="me">Sakith</a>
     <nav aria-label="Main">
+      <a href="../projects/" class="wide">Case studies</a>
       <a href="../#index" class="keep">All projects</a>
       <a href="../#contact" class="keep">Contact</a>
     </nav>
   </header>
-
-  <main id="csRoot">
-    <noscript>
-      <h1>Featured Software Engineering Case Studies — Sakith Liyanage</h1>
-      <p>Explore flagship software engineering projects by Sakith Liyanage:</p>
-      <ul>
-        <li><a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System">Solvance — Smart Solar Microgrid Trading System</a></li>
-        <li><a href="https://github.com/SakithLiyanage/J26-SE-334">HEART (J26-SE-334) — Mobile Robustness Testing Framework</a></li>
-        <li><a href="https://github.com/SakithLiyanage/BizPilot-Project">BizPilot AI — Multi-Platform SME Business OS</a></li>
-        <li><a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform">SynapseCare — Cloud-Native Healthcare Platform</a></li>
-        <li><a href="https://github.com/SakithLiyanage/BuildMart-Secure">BuildMart Secure — Security-Hardened Construction Marketplace</a></li>
-        <li><a href="https://github.com/SakithLiyanage/NGO-donation-tracker">TrustFund — NGO Donation &amp; Transparency Tracker</a></li>
-        <li><a href="https://github.com/SakithLiyanage/NovaPOS_POS_System">NovaPOS — AI-Powered Point of Sale System</a></li>
-        <li><a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App">BizNest — Entrepreneurial Toolkit Mobile App</a></li>
-      </ul>
-    </noscript>
+  <main id="main">
+    <section class="cs-index"><div class="wrap">
+      <h1><span class="sr">Case studies</span><span class="name" aria-hidden="true" style="--f:14;--l:68"><span class="row">Case</span><span class="row">studies</span></span></h1>
+      <p class="lede">The problem, the architecture and what I built, for eight projects.</p>
+      <div class="cs-cards">
+        <a href="solvance/" style="--c:var(--sun)"><span class="pic"><img src="../img/opt/solvance.webp" alt="" loading="lazy" /></span><b>Solvance</b><span>Smart Solar Microgrid Trading System</span></a>
+        <a href="heart/" style="--c:var(--orange)"><span class="pic"><img src="../img/opt/heart-ui.webp" alt="" loading="lazy" /></span><b>HEART</b><span>Mobile Robustness Testing Framework</span></a>
+        <a href="bizpilot-ai/" style="--c:var(--pink)"><span class="pic"><img src="../img/bizpilot-poster.png" alt="" loading="lazy" /></span><b>BizPilot AI</b><span>SME Business Operating System</span></a>
+        <a href="synapsecare/" style="--c:var(--sky)"><span class="pic"><img src="../img/opt/synapsecare.webp" alt="" loading="lazy" /></span><b>SynapseCare</b><span>Cloud-Native Healthcare Platform</span></a>
+        <a href="buildmart-secure/" style="--c:var(--orange)"><span class="pic"><img src="../img/opt/buildmart.webp" alt="" loading="lazy" /></span><b>BuildMart Secure</b><span>Hardened Construction Marketplace</span></a>
+        <a href="trustfund/" style="--c:var(--pink)"><span class="pic"><img src="../img/opt/trustfund.webp" alt="" loading="lazy" /></span><b>TrustFund</b><span>NGO Donation &amp; Transparency Tracker</span></a>
+        <a href="novapos/" style="--c:var(--butter)"><span class="pic"><img src="../img/opt/novapos.webp" alt="" loading="lazy" /></span><b>NovaPOS</b><span>AI-Powered Point of Sale System</span></a>
+        <a href="biznest/" style="--c:var(--sky)"><span class="pic"><img src="../img/opt/biznest.webp" alt="" loading="lazy" /></span><b>BizNest</b><span>Entrepreneurial Toolkit Mobile App</span></a>
+      </div>
+    </div></section>
   </main>
-
-  <script type="module">
-    import { CASE_STUDIES } from '../js/projects-data.js';
-
-    const params = new URLSearchParams(window.location.search);
-    const slug = (params.get('slug') || '').toLowerCase();
-    const root = document.getElementById('csRoot');
-    const allStudies = Object.values(CASE_STUDIES);
-    const study = CASE_STUDIES[slug];
-    const COLOURS = { solvance: 'sun', heart: 'orange', 'bizpilot-ai': 'pink', synapsecare: 'sky', 'buildmart-secure': 'orange', trustfund: 'pink', novapos: 'butter', biznest: 'sky' };
-    const split = s => s.title.split(' — ');
-    const listOf = l => l.map(s => `<a href="?slug=${s.slug}"><b>${split(s)[0]}</b><span>${split(s)[1]}</span></a>`).join('');
-
-    if (!study) {
-      document.title = 'Engineering Case Studies | Sakith Liyanage';
-      root.innerHTML = `
-        <section class="cs-top"><div class="wrap">
-          <h1>Case studies</h1>
-          <p class="sub">The problem, the architecture and what I built, for eight projects.</p>
-          <div class="cs-list">${listOf(allStudies)}</div>
-        </div></section>
-      `;
-    } else {
-      document.title = `${study.title} | Sakith Liyanage`;
-      const canonicalUrl = `https://sakith.me/projects/?slug=${study.slug}`;
-      const descMeta = document.querySelector('meta[name="description"]');
-      if (descMeta) descMeta.setAttribute('content', study.summary.slice(0, 158));
-      const canonEl = document.getElementById('canonicalLink');
-      if (canonEl) canonEl.setAttribute('href', canonicalUrl);
-      const ogTitle = document.getElementById('ogTitle');
-      if (ogTitle) ogTitle.setAttribute('content', `${study.title} | Sakith Liyanage`);
-      const ogDesc = document.getElementById('ogDesc');
-      if (ogDesc) ogDesc.setAttribute('content', study.summary.slice(0, 158));
-      const ogUrl = document.getElementById('ogUrl');
-      if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-      const twTitle = document.getElementById('twTitle');
-      if (twTitle) twTitle.setAttribute('content', `${study.title} | Sakith Liyanage`);
-      const twDesc = document.getElementById('twDesc');
-      if (twDesc) twDesc.setAttribute('content', study.summary.slice(0, 158));
-      const schemaEl = document.getElementById('projectSchema');
-      if (schemaEl) {
-        schemaEl.textContent = JSON.stringify({
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'SoftwareSourceCode',
-              name: study.title,
-              description: study.summary,
-              url: canonicalUrl,
-              codeRepository: study.github,
-              programmingLanguage: study.stack,
-              author: { '@type': 'Person', name: 'Sakith Liyanage', url: 'https://sakith.me/' }
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sakith.me/' },
-                { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://sakith.me/projects/' },
-                { '@type': 'ListItem', position: 3, name: study.title, item: canonicalUrl }
-              ]
-            }
-          ]
-        });
-      }
-      const at = allStudies.indexOf(study);
-      const related = [1, 2, 3].map(n => allStudies[(at + n) % allStudies.length]);
-      const [name, sub] = split(study);
-      root.style.setProperty('--c', `var(--${COLOURS[slug] || 'sun'})`);
-      root.innerHTML = `
-        <section class="cs-top"><div class="wrap">
-          <h1>${name.replace(/ \(.*\)$/, "")}</h1>
-          <p class="sub">${sub}</p>
-          <p class="lede">${study.summary}</p>
-          <div class="acts">
-            ${study.demo ? `<a href="${study.demo}" target="_blank" rel="noopener noreferrer" class="btn solid">${study.demoLabel || 'Live demo'}</a>` : ''}
-            <a href="${study.github}" target="_blank" rel="noopener noreferrer" class="btn">View repository</a>
-          </div>
-        </div></section>
-        <div class="cs-shot"><img src="${study.image}" alt="${name} screenshot" /></div>
-        <section class="band"><div class="wrap cs-body">
-          <div class="cs-row"><h2>Role</h2><p>${study.role}<br />${study.category}</p></div>
-          <div class="cs-row"><h2>Problem</h2><p>${study.problem}</p></div>
-          <div class="cs-row"><h2>Solution</h2><p>${study.solution}</p></div>
-          <div class="cs-row"><h2>Architecture</h2><p>${study.architecture}</p></div>
-          <div class="cs-row"><h2>What I did</h2><ul>${study.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul></div>
-          <div class="cs-row"><h2>Key features</h2><ul>${study.keyFeatures.map(f => `<li>${f}</li>`).join('')}</ul></div>
-          <div class="cs-row"><h2>Built with</h2><ul class="tech">${study.stack.map(t => `<li>${t}</li>`).join('')}</ul></div>
-        </div></section>
-        <section class="band cs-next"><div class="wrap">
-          <h2>More case studies</h2>
-          <div class="cs-list">${listOf(related)}</div>
-        </div></section>
-      `;
-    }
-  </script>
+  <footer class="cs-foot"><a href="../">Home</a><a href="../#index">All projects</a><a href="../#contact">Get in touch</a></footer>
+  <script type="module" src="../js/case.js"></script>
 </body>
 </html>

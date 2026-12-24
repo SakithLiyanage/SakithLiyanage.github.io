@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- first, so the page morph is already allowed when the page appears -->
+  <style>@view-transition { navigation: auto; }</style>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-00BY6LSH6F"></script>
@@ -64,12 +66,12 @@
   <meta property="profile:last_name" content="Liyanage" />
   <meta property="profile:username" content="SakithLiyanage" />
   <meta property="og:url" content="https://sakith.me/" />
-  <meta property="og:image" content="https://sakith.me/img/og-card.jpg" />
-  <meta property="og:image:secure_url" content="https://sakith.me/img/og-card.jpg" />
+  <meta property="og:image" content="https://sakith.me/img/og-stack.jpg" />
+  <meta property="og:image:secure_url" content="https://sakith.me/img/og-stack.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Portrait of Sri Lankan software engineer Sakith Liyanage" />
+  <meta property="og:image:alt" content="Sakith Liyanage, software engineer, beside a glowing five-layer glass tower" />
   <meta property="og:locale" content="en_LK" />
   <meta property="og:site_name" content="Sakith Liyanage Portfolio" />
   <!-- Twitter Card -->
@@ -79,8 +81,8 @@
   <meta name="twitter:title" content="Sakith Liyanage — Software Engineer &amp; Full Stack Developer" />
   <meta name="twitter:description"
     content="Connect with Sri Lankan software engineer Sakith Liyanage (Sakith Chanlaka) to build scalable full-stack web, cloud, mobile, and AI solutions." />
-  <meta name="twitter:image" content="https://sakith.me/img/og-card.jpg" />
-  <meta name="twitter:image:alt" content="Portrait of Sri Lankan software engineer Sakith Liyanage" />
+  <meta name="twitter:image" content="https://sakith.me/img/og-stack.jpg" />
+  <meta name="twitter:image:alt" content="Sakith Liyanage, software engineer, beside a glowing five-layer glass tower" />
   <meta name="twitter:site" content="@sakithchanlaka" />
   <meta name="twitter:creator" content="@sakithchanlaka" />
   <!-- Structured Data -->
@@ -373,7 +375,7 @@
         <h2>Interface</h2>
         <p>What people touch. Web apps in React and Next.js, native Android and Flutter on phones.</p>
         <ul class="tech"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Framer Motion</li><li>Three.js</li><li>Flutter</li><li>Kotlin</li></ul>
-        <p>Solvance pairs a React portal with a native Android station map. <a href="projects/?slug=solvance">Read the case study</a></p>
+        <p>Solvance pairs a React portal with a native Android station map. <a href="projects/solvance/">Read the case study</a></p>
       </div>
     </section>
     <section class="step" id="api" style="--g:#2a0f05;--a:var(--orange)" aria-label="API">
@@ -381,7 +383,7 @@
         <h2>API</h2>
         <p>Where rules live. Enterprise services in Spring Boot and .NET, with sign-in and permissions handled properly.</p>
         <ul class="tech"><li>Java Spring Boot</li><li>ASP.NET Core (.NET 8)</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>OAuth 2.0 / OIDC</li><li>JWT</li></ul>
-        <p>BuildMart Secure closed 25 distinct CWE weaknesses here. <a href="projects/?slug=buildmart-secure">Read the case study</a></p>
+        <p>BuildMart Secure closed 25 distinct CWE weaknesses here. <a href="projects/buildmart-secure/">Read the case study</a></p>
       </div>
     </section>
     <section class="step" id="queue" style="--g:#06202c;--a:var(--sky)" aria-label="Queue and containers">
@@ -389,7 +391,7 @@
         <h2>Queue and containers</h2>
         <p>Work that should not make anyone wait goes on a queue, and every service ships in its own container.</p>
         <ul class="tech"><li>RabbitMQ</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>IIS</li><li>DigitalOcean</li><li>Vercel</li></ul>
-        <p>SynapseCare sends its notifications over RabbitMQ. <a href="projects/?slug=synapsecare">Read the case study</a></p>
+        <p>SynapseCare sends its notifications over RabbitMQ. <a href="projects/synapsecare/">Read the case study</a></p>
       </div>
     </section>
     <section class="step" id="ai" style="--g:#261903;--a:var(--butter)" aria-label="AI">
@@ -397,7 +399,7 @@
         <h2>AI</h2>
         <p>Models with a job to do: reading invoices, answering customers, spotting broken screens.</p>
         <ul class="tech"><li>Google Gemini</li><li>Groq (Llama 3)</li><li>OpenRouter</li><li>Qwen2-VL</li><li>Sentence-BERT</li><li>Tesseract.js OCR</li></ul>
-        <p>HEART uses a vision-language model to find GUI defects. <a href="projects/?slug=heart">Read the case study</a></p>
+        <p>HEART uses a vision-language model to find GUI defects. <a href="projects/heart/">Read the case study</a></p>
       </div>
     </section>
     <section class="step" id="data" style="--g:#16040c;--a:var(--paper)" aria-label="Data">
@@ -405,29 +407,29 @@
         <h2>Data</h2>
         <p>Where it all has to be right. Relational when the shape is known, documents when it is not.</p>
         <ul class="tech"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>SQL</li></ul>
-        <p>BizPilot AI keeps stock, quotes and invoices in PostgreSQL. <a href="projects/?slug=bizpilot-ai">Read the case study</a></p>
+        <p>BizPilot AI keeps stock, quotes and invoices in PostgreSQL. <a href="projects/bizpilot-ai/">Read the case study</a></p>
       </div>
     </section>
     <section class="step" id="finale" style="--g:#14040b;--a:var(--sun)" aria-label="What came out of the stack">
       <div class="step-body">
         <h2>38 projects came out the other end</h2>
-        <p>Web platforms, mobile apps, AI tools and brand work. Eight of them are worth taking apart.</p>
+        <p>Web platforms, mobile apps, AI tools and brand work. Six of them are worth taking apart.</p>
       </div>
     </section>
   </div>
 
   <section class="band work" id="portfolio">
     <div class="wrap">
-      <h2>Eight systems worth opening up</h2>
+      <h2>Six systems worth opening up</h2>
       <p class="lede">Each has a case study covering the problem, the architecture and what I was responsible for.</p>
-      <div class="deck">
+      <div class="deck"><div class="orbit">
       <article class="case" style="--c:var(--sun)">
         <div class="case-text">
           <h3>Solvance</h3>
           <p class="kind">Smart solar microgrid trading</p>
           <p class="sum">Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations and QR verification.</p>
           <dl><dt>Role</dt><dd>Group Leader &amp; Full-Stack Engineer</dd><dt>Built with</dt><dd>C# ASP.NET Core, React, Vite, Android (Java), MongoDB, Google Maps SDK, QR Verification</dd></dl>
-          <div class="acts"><a href="projects/?slug=solvance">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
+          <div class="acts"><a href="projects/solvance/">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
         </div>
         <div class="shot"><img class="tall" width="720" height="1600" src="img/opt/solvance.webp" alt="Solvance screenshot" loading="lazy" /></div>
       </article>
@@ -437,7 +439,7 @@
           <p class="kind">Mobile robustness testing, final-year research</p>
           <p class="sum">Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental and human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.</p>
           <dl><dt>Role</dt><dd>Research Engineer &amp; Full-Stack Developer</dd><dt>Built with</dt><dd>React 18, Vite, Three.js, Recharts, Python, Qwen2-VL, Sentence-BERT</dd></dl>
-          <div class="acts"><a href="projects/?slug=heart">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
+          <div class="acts"><a href="projects/heart/">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
         </div>
         <div class="shot"><img width="1000" height="625" src="img/opt/heart-ui.webp" alt="HEART screenshot" loading="lazy" /></div>
       </article>
@@ -447,7 +449,7 @@
           <p class="kind">A business operating system for small companies</p>
           <p class="sum">Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.</p>
           <dl><dt>Role</dt><dd>Full-Stack &amp; AI Systems Engineer</dd><dt>Built with</dt><dd>TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Shadcn UI, Flutter, Groq AI (Llama 3), Tesseract.js OCR</dd></dl>
-          <div class="acts"><a href="projects/?slug=bizpilot-ai">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="acts"><a href="projects/bizpilot-ai/">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
         <div class="shot"><video muted loop playsinline preload="none" width="512" height="288" poster="img/bizpilot-poster.png" aria-label="BizPilot AI product animation"><source src="img/bizpilot-3d.webm" type="video/webm" /><source src="img/bizpilot-3d.mp4" type="video/mp4" /></video></div>
       </article>
@@ -457,7 +459,7 @@
           <p class="kind">Cloud-native healthcare platform</p>
           <p class="sum">Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.</p>
           <dl><dt>Role</dt><dd>Microservices &amp; Backend Engineer</dd><dt>Built with</dt><dd>Java Spring Boot, PostgreSQL 15, RabbitMQ, Docker, Kubernetes, REST APIs</dd></dl>
-          <div class="acts"><a href="projects/?slug=synapsecare">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="acts"><a href="projects/synapsecare/">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
         <div class="shot"><img width="1000" height="558" src="img/opt/synapsecare.webp" alt="SynapseCare screenshot" loading="lazy" /></div>
       </article>
@@ -467,7 +469,7 @@
           <p class="kind">A hardened construction marketplace</p>
           <p class="sum">Scalable MERN auction and procurement platform for the construction industry, hardened in BuildMart-Secure by remediating 25 distinct CWE vulnerabilities and adding Google OAuth 2.0 / OIDC.</p>
           <dl><dt>Role</dt><dd>Full-Stack &amp; Security Remediation Engineer</dd><dt>Built with</dt><dd>MongoDB, Express, React, Tailwind CSS, Google OAuth 2.0 / OIDC, Helmet / CSP, OWASP / CWE Remediation</dd></dl>
-          <div class="acts"><a href="projects/?slug=buildmart-secure">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+          <div class="acts"><a href="projects/buildmart-secure/">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
         </div>
         <div class="shot"><img width="1000" height="668" src="img/opt/buildmart.webp" alt="BuildMart Secure screenshot" loading="lazy" /></div>
       </article>
@@ -477,31 +479,11 @@
           <p class="kind">NGO donation and transparency tracker</p>
           <p class="sum">Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.</p>
           <dl><dt>Role</dt><dd>Full Stack Lead</dd><dt>Built with</dt><dd>React, Vite, Tailwind CSS, Node.js (Express v5), MongoDB, Mapbox, PayHere, Google Gemini AI</dd></dl>
-          <div class="acts"><a href="projects/?slug=trustfund">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="acts"><a href="projects/trustfund/">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </div>
         <div class="shot"><img width="1000" height="558" src="img/opt/trustfund.webp" alt="TrustFund screenshot" loading="lazy" /></div>
       </article>
-      <article class="case" style="--c:var(--butter)">
-        <div class="case-text">
-          <h3>NovaPOS</h3>
-          <p class="kind">AI-powered point of sale</p>
-          <p class="sum">Smart retail POS application with real-time barcode scanning, conversational AI assistant, intelligent product recommendations, and live sales analytics.</p>
-          <dl><dt>Role</dt><dd>Full Stack Developer</dd><dt>Built with</dt><dd>React 18, Vite, Tailwind CSS, Node.js, Express, MongoDB, Docker</dd></dl>
-          <div class="acts"><a href="projects/?slug=novapos">Case study</a> <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        </div>
-        <div class="shot"><img width="1000" height="558" src="img/opt/novapos.webp" alt="NovaPOS screenshot" loading="lazy" /></div>
-      </article>
-      <article class="case" style="--c:var(--sky)">
-        <div class="case-text">
-          <h3>BizNest</h3>
-          <p class="kind">A mobile toolkit for entrepreneurs</p>
-          <p class="sum">Comprehensive mobile toolkit empowering entrepreneurs with AI business planning, financial modeling, and KPI tracking.</p>
-          <dl><dt>Role</dt><dd>Mobile Engineer &amp; UI Designer</dd><dt>Built with</dt><dd>Flutter, Dart, OpenRouter API, Provider, Mobile UI/UX</dd></dl>
-          <div class="acts"><a href="projects/?slug=biznest">Case study</a> <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-        </div>
-        <div class="shot"><img width="1000" height="666" src="img/opt/biznest.webp" alt="BizNest screenshot" loading="lazy" /></div>
-      </article>
-      </div>
+      <div class="orbit-bar" aria-hidden="true"><i></i></div></div></div>
     </div>
   </section>
 
@@ -524,42 +506,42 @@
         <li data-tags="web mobile ai-cloud" data-img="img/opt/solvance.webp" data-find="solvance &mdash; smart solar microgrid trading system enterprise energy trading ecosystem featuring an asp.net core backend api, react + vite web portal, and native android google maps station explorer with hourly slot reservations &amp; qr verification. stack: c# asp.net core, react, vite, android (java), mongodb, google maps | role: group leader &amp; full-stack engineer">
           <h3>Solvance: Smart Solar Microgrid Trading System</h3>
           <p>Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations &amp; QR verification.</p>
-          <div class="links"><a href="projects/?slug=solvance">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
+          <div class="links"><a href="projects/solvance/">Case study</a> <a href="https://github.com/SakithLiyanage/Solvance-Smart-SolarMicrogrid-Trading-System" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://youtu.be/ESs88kLkrvk" target="_blank" rel="noopener noreferrer">Demo video</a></div>
         </li>
         <li data-tags="web ai-cloud" data-img="img/opt/heart-ui.webp" data-find="heart &mdash; mobile robustness testing framework final-year research platform (j26-se-334) detecting non-crash mobile gui defects under environmental &amp; human stress using on-device quantized vision-language models (qwen2-vl) and sentence-bert self-healing locators. stack: react 18, vite, three.js, recharts, qwen2-vl, sentence-bert | id: j26-se-334">
           <h3>HEART: Mobile Robustness Testing Framework</h3>
           <p>Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental &amp; human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.</p>
-          <div class="links"><a href="projects/?slug=heart">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
+          <div class="links"><a href="projects/heart/">Case study</a> <a href="https://github.com/SakithLiyanage/J26-SE-334" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://heart-sand.vercel.app" target="_blank" rel="noopener noreferrer">Live</a></div>
         </li>
         <li data-tags="web mobile ai-cloud" data-img="img/bizpilot-poster.png" data-find="bizpilot ai &mdash; sme business operating system multi-platform ai business os automating whatsapp customer interactions (groq llama 3 + waapi), inventory, dynamic pdf quotations, tesseract.js ocr invoice parsing, and a flutter companion app. stack: typescript, node.js, express, prisma, postgresql, react, shadcn ui, flutter, groq ai">
           <h3>BizPilot AI: SME Business Operating System</h3>
           <p>Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.</p>
-          <div class="links"><a href="projects/?slug=bizpilot-ai">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="links"><a href="projects/bizpilot-ai/">Case study</a> <a href="https://github.com/SakithLiyanage/BizPilot-Project" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </li>
         <li data-tags="web ai-cloud" data-img="img/opt/synapsecare.webp" data-find="synapsecare &mdash; cloud-native healthcare platform cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications. stack: java spring boot, postgresql 15, rabbitmq, docker, kubernetes | roles: microservices &amp; backend engineer">
           <h3>SynapseCare: Cloud-Native Healthcare Platform</h3>
           <p>Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.</p>
-          <div class="links"><a href="projects/?slug=synapsecare">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="links"><a href="projects/synapsecare/">Case study</a> <a href="https://github.com/SakithLiyanage/SynapseCare-Cloud-Native-Healthcare-Platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </li>
         <li data-tags="web ai-cloud" data-img="img/opt/trustfund.webp" data-find="trustfund &mdash; ngo donation &amp; transparency tracker full-stack transparency platform featuring donation verification, charity trust score algorithm, and ai donor affinity matching powered by google gemini. stack: react, vite, tailwind css, node.js (express v5), mongodb, mapbox, payhere, gemini ai | roles: full stack lead">
           <h3>TrustFund: NGO Donation &amp; Transparency Tracker</h3>
           <p>Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.</p>
-          <div class="links"><a href="projects/?slug=trustfund">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="links"><a href="projects/trustfund/">Case study</a> <a href="https://github.com/SakithLiyanage/NGO-donation-tracker" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </li>
         <li data-tags="web ai-cloud" data-img="img/opt/novapos.webp" data-find="novapos &mdash; ai-powered point of sale system smart retail pos application with real-time barcode scanning, conversational ai assistant, intelligent product recommendations, and live sales analytics. stack: react 18, vite, tailwind css, node.js, express, mongodb, docker | roles: full stack developer">
           <h3>NovaPOS: AI-Powered Point of Sale System</h3>
           <p>Smart retail POS application with real-time barcode scanning, conversational AI assistant, intelligent product recommendations, and live sales analytics.</p>
-          <div class="links"><a href="projects/?slug=novapos">Case study</a> <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="links"><a href="projects/novapos/">Case study</a> <a href="https://github.com/SakithLiyanage/NovaPOS_POS_System" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </li>
         <li data-tags="mobile ai-cloud" data-img="img/opt/biznest.webp" data-find="biznest &mdash; entrepreneurial toolkit mobile app comprehensive mobile toolkit empowering entrepreneurs with ai business planning, financial modeling, and kpi tracking. stack: flutter, dart, openrouter api, provider | roles: mobile engineer &amp; ui designer">
           <h3>BizNest: Entrepreneurial Toolkit Mobile App</h3>
           <p>Comprehensive mobile toolkit empowering entrepreneurs with AI business planning, financial modeling, and KPI tracking.</p>
-          <div class="links"><a href="projects/?slug=biznest">Case study</a> <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="links"><a href="projects/biznest/">Case study</a> <a href="https://github.com/SakithLiyanage/BizNest-Entrepreneurial-Toolkit-Mobile-App" target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </li>
         <li data-tags="web ai-cloud" data-img="img/opt/buildmart.webp" data-find="buildmart &amp; buildmart secure &mdash; construction marketplace scalable mern auction &amp; procurement platform for the construction industry, hardened in buildmart-secure by remediating 25 distinct cwe vulnerabilities (nosqli, idor, mass assignment, stored xss) and adding google oauth 2.0 / oidc. stack: mongodb, express, react, tailwind css, oauth 2.0, helmet/csp">
           <h3>BuildMart &amp; BuildMart Secure: Construction Marketplace</h3>
           <p>Scalable MERN auction &amp; procurement platform for the construction industry, hardened in BuildMart-Secure by remediating 25 distinct CWE vulnerabilities (NoSQLi, IDOR, mass assignment, stored XSS) and adding Google OAuth 2.0 / OIDC.</p>
-          <div class="links"><a href="projects/?slug=buildmart-secure">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
+          <div class="links"><a href="projects/buildmart-secure/">Case study</a> <a href="https://github.com/SakithLiyanage/BuildMart-Secure" target="_blank" rel="noopener noreferrer">Secure repo</a> <a href="https://github.com/SakithLiyanage/BuildMart" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://buildmart-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></div>
         </li>
         <li data-tags="web" data-img="img/opt/urbancare.webp" data-find="urbancare &mdash; smart healthcare management system a comprehensive smart healthcare management system developed as a csse module group project. roles: backend lead, api engineer | sri lankan health tech platform">
           <h3>UrbanCare: Smart Healthcare Management System</h3>

@@ -4,8 +4,8 @@
   "description": "Portfolio of Sakith Liyanage (Sakith Chanlaka) — Software Engineer & Full Stack Developer in Sri Lanka.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07090F",
-  "theme_color": "#07090F",
+  "background_color": "#14040b",
+  "theme_color": "#14040b",
   "icons": [
     {
       "src": "img/favicon.png",
