@@ -1,6 +1,8 @@
 import { $, $$, reduced, riseHeadings, stretchNames } from './motion.js';
+import { everything } from './fx.js';
 
 stretchNames();
+everything({ revealSel: '.cs-top .sub, .cs-top .lede, .cs-top .acts, .cs-row, .cs-two .wrap > *, .cs-cards a, .cs-list a' });
 riseHeadings('.cs-arch h2, .cs-two h2, .cs-row h2');
 
 /* the diagram draws itself when it comes into view, and only runs while visible */

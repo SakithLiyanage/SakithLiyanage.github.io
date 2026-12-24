@@ -1,6 +1,8 @@
 import { $, $$, clamp, reduced, riseHeadings, stretchNames } from './motion.js';
+import { everything } from './fx.js';
 
 stretchNames();
+everything({ revealSel: '.band .eyebrow, .band .lede, .tools, .trace, .jobs article, .awards li, .certs li, .portrait, .nums div, .chart, .term, .does li, .contact-kicker, .ways li, .contact form' });
 
 /* ---------- scroll: ground colour, rail, nav, card deck ---------- */
 const journey = $('.journey'), steps = $$('.step'), railBox = $('.rail'), rail = $$('.rail a'), nav = $('.nav'), cases = $$('.case');
@@ -18,7 +20,7 @@ const progress = () => {
 function onScroll() {
   queued = false;
   const at = Math.round(progress());
-  journey.style.setProperty('--ground', at ? steps[at - 1].style.getPropertyValue('--g') : '#14040b');
+  journey.style.setProperty('--ground', at ? steps[at - 1].style.getPropertyValue('--g') : '#07050a');
   railBox.classList.toggle('on', progress() > 0.6 && progress() < 5.5);
   rail.forEach((a, i) => a.toggleAttribute('aria-current', i === at - 1));
   if (Math.abs(scrollY - lastY) > 6) { nav.classList.toggle('away', scrollY > lastY && scrollY > innerHeight * 0.6); lastY = scrollY; }

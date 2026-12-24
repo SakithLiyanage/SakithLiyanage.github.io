@@ -9,7 +9,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const C = { maroon: '#a3124a', ink: '#25060f', white: '#ffffff', pink: '#ff7fae', orange: '#ff6a2b', sky: '#4dbdf5', sun: '#ffb000' };
-const GROUND = ['#14040b', '#2b0617', '#2a0f05', '#06202c', '#261903', '#16040c', '#14040b'].map((c) => new THREE.Color(c));
+const GROUND = ['#07050a', '#13060f', '#140805', '#04111a', '#121003', '#0b0709', '#07050a'].map((c) => new THREE.Color(c));
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;

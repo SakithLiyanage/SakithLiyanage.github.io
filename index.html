@@ -3,6 +3,17 @@
 <head>
   <!-- first, so the page morph is already allowed when the page appears -->
   <style>@view-transition { navigation: auto; }</style>
+  <script>
+    /* the intro plays once a session; if scripts fail, the page shows itself anyway */
+    (function (d) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-load');
+      try { if (sessionStorage.getItem('seen')) d.classList.add('seen'); } catch (e) {}
+      setTimeout(function () { d.classList.add('ready', 'seen'); }, 3500);
+    })(document.documentElement);
+    /* scripts could not load (for example, the file was opened from disk): show everything at once */
+    function noFx() { document.documentElement.classList.add('ready', 'seen', 'nofx'); }
+  </script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-00BY6LSH6F"></script>
@@ -15,8 +26,8 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#14040b" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#07050a" />
+  <meta name="color-scheme" content="dark" />
   <meta name="title" content="Sakith Liyanage (Sakith Chanlaka) | Software Engineer &amp; Full Stack Developer" />
   <meta name="description"
     content="Sakith Liyanage — Software Engineer at Data Management Systems &amp; SLIIT undergraduate building React, Next.js, Spring Boot, .NET 8, AI, and 3D WebGL systems." />
@@ -49,7 +60,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Instrument+Sans:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="assistant.css" />
   <link rel="stylesheet" href="css/site.css" />
   <!-- icon font: used only by the chat assistant, so it does not block rendering -->
@@ -331,11 +342,20 @@
     </script>
 
 </head>
-<body>
+<body class="home">
   <a href="#main-content" class="skip">Skip to main content</a>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-in">
+      <p class="loader-tag"><span>Sakith Liyanage</span><span>Portfolio &rsquo;26</span></p>
+      <p class="loader-num"><span id="loaderNum">0</span><i>%</i></p>
+      <div class="loader-bar"><i></i></div>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="cursor" aria-hidden="true"><i class="cursor-dot"></i><i class="cursor-ring"><b></b></i></div>
 
   <header class="nav">
-    <a href="#home" class="me">Sakith</a>
+    <a href="#home" class="me"><i class="logo" aria-hidden="true">S</i>Sakith<span class="live" title="Open to collaborations">Available</span></a>
     <nav aria-label="Main">
       <a href="#tech-skills">Stack</a>
       <a href="#portfolio" class="keep">Work</a>
@@ -359,72 +379,93 @@
       </nav>
     </div></div>
     <section class="hero" aria-label="Introduction">
+      <p class="chip hero-in" style="--d:0"><span class="pulse-dot"></span>Software engineer &middot; Colombo, Sri Lanka</p>
       <h1><span class="sr">Sakith Liyanage, software engineer</span>
         <span class="name" aria-hidden="true" style="display:block"><span class="row">Sakith</span><span class="row">Liyanage</span></span></h1>
-      <p class="lede">Software engineer in Colombo, Sri Lanka. I build web, cloud, mobile and AI systems, from the screen down to the database.</p>
-      <div class="acts">
-        <a class="btn solid" href="#portfolio">See the work</a>
-        <a class="btn" href="img/resume.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+      <p class="lede hero-in" style="--d:2">I build web, cloud, mobile and AI systems, <em>from the screen down to the database.</em></p>
+      <div class="acts hero-in" style="--d:3">
+        <a class="btn solid" href="#portfolio"><span>See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="img/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Download CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
       </div>
-      <p class="now">Now at Data Management Systems. Open to collaborations.</p>
-      <p class="ping"><button type="button" id="ping">Send a request through the stack</button> <span role="status" id="pong"></span></p>
+      <dl class="hero-meta hero-in" style="--d:4">
+        <div><dt>Now</dt><dd>Software Engineer at DMS</dd></div>
+        <div><dt>Shipped</dt><dd>38 projects</dd></div>
+        <div><dt>Studying</dt><dd>SLIIT &middot; GPA 3.55</dd></div>
+      </dl>
+      <p class="ping hero-in" style="--d:5"><button type="button" id="ping">Send a request through the stack</button> <span role="status" id="pong"></span></p>
+      <a class="scroll-cue hero-in" style="--d:6" href="#interface" aria-label="Scroll to the stack"><span>Scroll</span><i></i></a>
     </section>
     <span id="tech-skills"></span>
-    <section class="step" id="interface" style="--g:#2b0617;--a:var(--pink)" aria-label="Interface">
+    <section class="step" id="interface" style="--g:#13060f;--a:var(--pink)" aria-label="Interface">
       <div class="step-body">
+        <p class="eyebrow"><span>Layer 01 / 05</span></p>
         <h2>Interface</h2>
         <p>What people touch. Web apps in React and Next.js, native Android and Flutter on phones.</p>
         <ul class="tech"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Framer Motion</li><li>Three.js</li><li>Flutter</li><li>Kotlin</li></ul>
         <p>Solvance pairs a React portal with a native Android station map. <a href="projects/solvance/">Read the case study</a></p>
       </div>
     </section>
-    <section class="step" id="api" style="--g:#2a0f05;--a:var(--orange)" aria-label="API">
+    <section class="step" id="api" style="--g:#140805;--a:var(--orange)" aria-label="API">
       <div class="step-body">
+        <p class="eyebrow"><span>Layer 02 / 05</span></p>
         <h2>API</h2>
         <p>Where rules live. Enterprise services in Spring Boot and .NET, with sign-in and permissions handled properly.</p>
         <ul class="tech"><li>Java Spring Boot</li><li>ASP.NET Core (.NET 8)</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>OAuth 2.0 / OIDC</li><li>JWT</li></ul>
         <p>BuildMart Secure closed 25 distinct CWE weaknesses here. <a href="projects/buildmart-secure/">Read the case study</a></p>
       </div>
     </section>
-    <section class="step" id="queue" style="--g:#06202c;--a:var(--sky)" aria-label="Queue and containers">
+    <section class="step" id="queue" style="--g:#04111a;--a:var(--sky)" aria-label="Queue and containers">
       <div class="step-body">
+        <p class="eyebrow"><span>Layer 03 / 05</span></p>
         <h2>Queue and containers</h2>
         <p>Work that should not make anyone wait goes on a queue, and every service ships in its own container.</p>
         <ul class="tech"><li>RabbitMQ</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>IIS</li><li>DigitalOcean</li><li>Vercel</li></ul>
         <p>SynapseCare sends its notifications over RabbitMQ. <a href="projects/synapsecare/">Read the case study</a></p>
       </div>
     </section>
-    <section class="step" id="ai" style="--g:#261903;--a:var(--butter)" aria-label="AI">
+    <section class="step" id="ai" style="--g:#121003;--a:var(--butter)" aria-label="AI">
       <div class="step-body">
+        <p class="eyebrow"><span>Layer 04 / 05</span></p>
         <h2>AI</h2>
         <p>Models with a job to do: reading invoices, answering customers, spotting broken screens.</p>
         <ul class="tech"><li>Google Gemini</li><li>Groq (Llama 3)</li><li>OpenRouter</li><li>Qwen2-VL</li><li>Sentence-BERT</li><li>Tesseract.js OCR</li></ul>
         <p>HEART uses a vision-language model to find GUI defects. <a href="projects/heart/">Read the case study</a></p>
       </div>
     </section>
-    <section class="step" id="data" style="--g:#16040c;--a:var(--paper)" aria-label="Data">
+    <section class="step" id="data" style="--g:#0b0709;--a:var(--paper)" aria-label="Data">
       <div class="step-body">
+        <p class="eyebrow"><span>Layer 05 / 05</span></p>
         <h2>Data</h2>
         <p>Where it all has to be right. Relational when the shape is known, documents when it is not.</p>
         <ul class="tech"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>SQL</li></ul>
         <p>BizPilot AI keeps stock, quotes and invoices in PostgreSQL. <a href="projects/bizpilot-ai/">Read the case study</a></p>
       </div>
     </section>
-    <section class="step" id="finale" style="--g:#14040b;--a:var(--sun)" aria-label="What came out of the stack">
+    <section class="step" id="finale" style="--g:#07050a;--a:var(--sun)" aria-label="What came out of the stack">
       <div class="step-body">
+        <p class="eyebrow"><span>Output</span></p>
         <h2>38 projects came out the other end</h2>
         <p>Web platforms, mobile apps, AI tools and brand work. Six of them are worth taking apart.</p>
       </div>
     </section>
   </div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span>
+      <span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span>
+    </div>
+  </div>
+
   <section class="band work" id="portfolio">
     <div class="wrap">
+      <p class="eyebrow"><span>01</span> Selected work</p>
       <h2>Six systems worth opening up</h2>
       <p class="lede">Each has a case study covering the problem, the architecture and what I was responsible for.</p>
       <div class="deck"><div class="orbit">
       <article class="case" style="--c:var(--sun)">
         <div class="case-text">
+          <span class="no">01 <i>/ 06</i></span>
           <h3>Solvance</h3>
           <p class="kind">Smart solar microgrid trading</p>
           <p class="sum">Enterprise energy trading ecosystem featuring an ASP.NET Core backend API, React + Vite web portal, and native Android Google Maps station explorer with hourly slot reservations and QR verification.</p>
@@ -433,8 +474,9 @@
         </div>
         <div class="shot"><img class="tall" width="720" height="1600" src="img/opt/solvance.webp" alt="Solvance screenshot" loading="lazy" /></div>
       </article>
-      <article class="case" style="--c:var(--maroon);--f:#fff">
+      <article class="case" style="--c:var(--pink)">
         <div class="case-text">
+          <span class="no">02 <i>/ 06</i></span>
           <h3>HEART</h3>
           <p class="kind">Mobile robustness testing, final-year research</p>
           <p class="sum">Final-year research platform (J26-SE-334) detecting non-crash mobile GUI defects under environmental and human stress using on-device quantized Vision-Language Models (Qwen2-VL) and Sentence-BERT self-healing locators.</p>
@@ -443,8 +485,9 @@
         </div>
         <div class="shot"><img width="1000" height="625" src="img/opt/heart-ui.webp" alt="HEART screenshot" loading="lazy" /></div>
       </article>
-      <article class="case" style="--c:var(--pink)">
+      <article class="case" style="--c:var(--magenta)">
         <div class="case-text">
+          <span class="no">03 <i>/ 06</i></span>
           <h3>BizPilot AI</h3>
           <p class="kind">A business operating system for small companies</p>
           <p class="sum">Multi-platform AI business OS automating WhatsApp customer interactions (Groq Llama 3 + WaAPI), inventory, dynamic PDF quotations, Tesseract.js OCR invoice parsing, and a Flutter companion app.</p>
@@ -455,6 +498,7 @@
       </article>
       <article class="case" style="--c:var(--sky)">
         <div class="case-text">
+          <span class="no">04 <i>/ 06</i></span>
           <h3>SynapseCare</h3>
           <p class="kind">Cloud-native healthcare platform</p>
           <p class="sum">Cloud-native healthcare platform with microservices architecture, secure patient medical record management, and asynchronous event notifications.</p>
@@ -465,6 +509,7 @@
       </article>
       <article class="case" style="--c:var(--orange)">
         <div class="case-text">
+          <span class="no">05 <i>/ 06</i></span>
           <h3>BuildMart Secure</h3>
           <p class="kind">A hardened construction marketplace</p>
           <p class="sum">Scalable MERN auction and procurement platform for the construction industry, hardened in BuildMart-Secure by remediating 25 distinct CWE vulnerabilities and adding Google OAuth 2.0 / OIDC.</p>
@@ -473,8 +518,9 @@
         </div>
         <div class="shot"><img width="1000" height="668" src="img/opt/buildmart.webp" alt="BuildMart Secure screenshot" loading="lazy" /></div>
       </article>
-      <article class="case" style="--c:var(--maroon);--f:#fff">
+      <article class="case" style="--c:var(--violet)">
         <div class="case-text">
+          <span class="no">06 <i>/ 06</i></span>
           <h3>TrustFund</h3>
           <p class="kind">NGO donation and transparency tracker</p>
           <p class="sum">Full-stack transparency platform featuring donation verification, charity trust score algorithm, and AI donor affinity matching powered by Google Gemini.</p>
@@ -489,6 +535,7 @@
 
   <section class="band" id="index">
     <div class="wrap">
+      <p class="eyebrow"><span>02</span> Archive</p>
       <h2>All 38 projects</h2>
       <div class="tools">
         <label class="sr" for="projectSearch">Search projects</label>
@@ -701,6 +748,7 @@
 
   <section class="band career" id="experience">
     <div class="wrap">
+      <p class="eyebrow"><span>03</span> Experience</p>
       <h2>Ten years, traced like a request</h2>
       <div class="trace">
         <div class="years" aria-hidden="true"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
@@ -732,9 +780,9 @@
         </article>
       </div>
       <ul class="awards" id="awards">
-        <li><b>3×</b><h3>Dean's List, SLIIT</h3><p>Year 1 semester 2, year 2 semester 1 and year 2 semester 2, each with a semester GPA above 3.70.</p></li>
-        <li><b>2nd</b><h3>SLIIT MS Club Mini Hackathon 2025</h3><p>1st Runners-Up with Team Nexor, for rapid problem solving and prototyping.</p></li>
-        <li><b>Top 10</b><h3>ReviveNation CodeFest 2025</h3><p>Finalist at the national hackathon with e-Grama, a digital certificate platform.</p></li>
+        <li class="spot"><b>3×</b><h3>Dean's List, SLIIT</h3><p>Year 1 semester 2, year 2 semester 1 and year 2 semester 2, each with a semester GPA above 3.70.</p></li>
+        <li class="spot"><b>2nd</b><h3>SLIIT MS Club Mini Hackathon 2025</h3><p>1st Runners-Up with Team Nexor, for rapid problem solving and prototyping.</p></li>
+        <li class="spot"><b>Top 10</b><h3>ReviveNation CodeFest 2025</h3><p>Finalist at the national hackathon with e-Grama, a digital certificate platform.</p></li>
       </ul>
       <div class="certs">
         <h3>Certificates</h3>
@@ -764,6 +812,7 @@
       <div class="about-grid">
         <div class="portrait"><img src="img/opt/itz-me.webp" width="720" height="960" alt="Sakith Liyanage drinking from a paper cup under a blue sky" loading="lazy" /></div>
         <div>
+          <p class="eyebrow"><span>04</span> About</p>
           <h2>Hi, I'm Sakith</h2>
           <p class="lede">I work as a software engineer at Data Management Systems while finishing my software engineering degree at SLIIT. I have been writing code for more than five years.</p>
           <p>Most of that time has gone into full-stack work: React and Next.js at the front, Spring Boot and .NET behind it, mobile apps beside it, and lately AI running through all of it. Recent builds include Solvance, HEART and BizPilot AI.</p>
@@ -781,6 +830,7 @@
         </div>
       </div>
       <div class="term" id="heroTerminal" role="region" aria-label="Interactive terminal">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>sakith@colombo: ~</span></div>
         <div class="quick"><button type="button">whoami</button><button type="button">stack</button><button type="button">projects</button><button type="button">awards</button><button type="button">neofetch</button><button type="button">help</button></div>
         <output aria-live="polite" tabindex="0" aria-label="Terminal output"></output>
         <label for="termInput">sakith@colombo:~$ <input id="termInput" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
@@ -790,21 +840,25 @@
 
   <section class="band does" id="services">
     <div class="wrap">
+      <p class="eyebrow"><span>05</span> Services</p>
       <h2>What I can take on</h2>
       <ul>
-        <li><h3>Full-Stack Application Development</h3><p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p></li>
-        <li><h3>Enterprise Backend Development</h3><p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p></li>
-        <li><h3>Cloud &amp; DevOps Engineering</h3><p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p></li>
-        <li><h3>AI Integration</h3><p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p></li>
-        <li><h3>Mobile Application Development</h3><p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p></li>
-        <li><h3>UI/UX &amp; Interactive Web Experiences</h3><p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="M7 9l2 2-2 2M12 13h4"/></svg></span><span class="svc-no">01</span><h3>Full-Stack Application Development</h3><p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="svc-no">02</span><h3>Enterprise Backend Development</h3><p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></span><span class="svc-no">03</span><h3>Cloud &amp; DevOps Engineering</h3><p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span class="svc-no">04</span><h3>AI Integration</h3><p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="svc-no">05</span><h3>Mobile Application Development</h3><p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p></li>
+        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="svc-no">06</span><h3>UI/UX &amp; Interactive Web Experiences</h3><p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p></li>
       </ul>
     </div>
   </section>
   </main>
 
   <section class="band contact" id="contact">
+    <div class="knot" aria-hidden="true"><img src="img/knot.webp" width="1000" height="1000" alt="" loading="lazy" /></div>
     <div class="wrap">
+      <p class="eyebrow"><span>06</span> Contact</p>
+      <p class="contact-kicker">Have a system in mind? Let&rsquo;s build it properly.</p>
       <h2><span class="sr">Say hello</span><span class="name" aria-hidden="true" style="display:block"><span class="row">Say hello</span></span></h2>
       <div class="contact-grid">
         <ul class="ways">
@@ -820,11 +874,13 @@
           <label for="_subject">Subject<input id="_subject" name="_subject" required /></label>
           <label for="message" class="w">Message<textarea id="message" name="message" rows="5" required></textarea></label>
           <input type="hidden" name="_captcha" value="false" />
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn solid" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="status" role="status"></p>
         </form>
       </div>
       <footer>
+        <p class="wordmark" aria-hidden="true">Sakith</p>
+        <a class="top" href="#home">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
         <p>© 2026 Sakith Liyanage. It is <span id="liveClock">--:--</span> in Colombo.</p>
         <nav aria-label="Social">
           <a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -919,7 +975,8 @@
 
   
   <script src="assistant.js" defer></script>
-  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/site.js" onerror="noFx()"></script>
+  <script>if (location.protocol === 'file:') { noFx(); document.body.insertAdjacentHTML('beforeend', '<p class="filewarn">Opened from disk, so the browser blocks the scripts (3D, search, animations). Run a local server instead, for example <code>npx serve</code>, or VS Code Live Server.</p>'); }</script>
 </body>
 
 </html>
