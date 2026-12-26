@@ -24,12 +24,14 @@ export function mountStack(canvas, { progress, reduced }) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false; // refreshed every other frame in draw()
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; // applied by OutputPass
+  renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
   scene.background = GROUND[0].clone();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.42;
+  scene.environmentIntensity = 0.55;
   const camera = new THREE.PerspectiveCamera(28, 1, 1, 160);
   const sun = new THREE.DirectionalLight('#fff1dc', 1.7);
   sun.castShadow = true;
@@ -37,13 +39,69 @@ export function mountStack(canvas, { progress, reduced }) {
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 8, bottom: -8, near: 1, far: 42 });
   sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
+  const fill = new THREE.HemisphereLight('#c9d8ff', '#1c0f1a', 0.45);
+  const rimA = new THREE.DirectionalLight('#ff6fa5', 1.6), rimB = new THREE.DirectionalLight('#5ccbff', 1.4);
+  scene.add(fill, rimA, rimA.target, rimB, rimB.target);
 
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 }));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.55, 1);
   composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(new OutputPass());
 
   const mats = {};
-  for (const k in C) mats[k] = new THREE.MeshStandardMaterial({ color: C[k], roughness: 0.34 });
+  for (const k in C) {
+    const dark = k === 'ink';
+    mats[k] = new THREE.MeshPhysicalMaterial({ color: C[k], roughness: dark ? 0.38 : 0.28, metalness: dark ? 0.55 : 0, clearcoat: 0.85, clearcoatRoughness: 0.16, envMapIntensity: 1.1 });
+  }
+  mats.metal = new THREE.MeshPhysicalMaterial({ color: '#2a2433', metalness: 1, roughness: 0.32, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 1.3 });
+  const glowMats = {};
+  const glow = (c, k = 2.2) => glowMats[c + k] || (glowMats[c + k] = new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false }));
+  const emit = (c, k = 1.6) => glowMats['e' + c + k] || (glowMats['e' + c + k] = new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1 }));
+  // flat interfaces drawn on canvases, shown on the screens
+  const ui = (kind, accent, W = 512, H = 320) => {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), rr = (x, y, w, h, r, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    g.fillStyle = '#0d0a14'; g.fillRect(0, 0, W, H);
+    if (kind === 'phone') {
+      rr(18, 20, W - 36, 120, 22, accent);
+      g.fillStyle = '#0d0a14'; g.beginPath(); g.arc(70, 80, 28, 0, 7); g.fill();
+      rr(112, 60, 140, 16, 8, '#0d0a1499'); rr(112, 88, 90, 12, 6, '#0d0a1466');
+      for (let i = 0; i < 4; i++) { rr(18, 164 + i * 78, W - 36, 64, 16, '#1d1828'); rr(36, 182 + i * 78, 28, 28, 8, ['#ff6fa5', '#5ccbff', '#ffb61e', '#9b87ff'][i]); rr(80, 184 + i * 78, 110 + (i % 2) * 40, 10, 5, '#ffffff55'); rr(80, 202 + i * 78, 70, 8, 4, '#ffffff26'); }
+      rr(18, H - 70, W - 36, 48, 24, accent);
+    } else {
+      rr(0, 0, W, 34, 0, '#1a1524');
+      ['#ff5f57', '#febc2e', '#28c840'].forEach((d, i) => { g.fillStyle = d; g.beginPath(); g.arc(20 + i * 18, 17, 6, 0, 7); g.fill(); });
+      rr(W / 2 - 80, 10, 160, 14, 7, '#ffffff14');
+      if (kind === 'dash') {
+        rr(0, 34, 92, H - 34, 0, '#14101c');
+        for (let i = 0; i < 6; i++) rr(16, 54 + i * 34, 60, 14, 7, i ? '#ffffff1c' : accent);
+        rr(108, 50, W - 124, 136, 14, '#17121f');
+        const grd = g.createLinearGradient(0, 70, 0, 180); grd.addColorStop(0, accent + 'aa'); grd.addColorStop(1, accent + '00');
+        g.beginPath(); g.moveTo(120, 176);
+        const pts = [0.6, 0.45, 0.62, 0.3, 0.42, 0.2, 0.34, 0.12];
+        pts.forEach((v, i) => g.lineTo(120 + i * (W - 148) / (pts.length - 1), 70 + v * 100));
+        g.lineTo(W - 28, 176); g.closePath(); g.fillStyle = grd; g.fill();
+        g.strokeStyle = accent; g.lineWidth = 4; g.beginPath(); pts.forEach((v, i) => g.lineTo(120 + i * (W - 148) / (pts.length - 1), 70 + v * 100)); g.stroke();
+        for (let i = 0; i < 3; i++) { rr(108 + i * ((W - 124) / 3), 200, (W - 124) / 3 - 12, 104, 14, '#17121f'); rr(124 + i * ((W - 124) / 3), 222, 50, 10, 5, '#ffffff40'); rr(124 + i * ((W - 124) / 3), 244, 80, 26, 6, ['#ff6fa5', '#5ccbff', '#ffb61e'][i]); }
+      } else {
+        const cols = ['#ff6fa5', '#5ccbff', '#ffb61e', '#9b87ff', '#ffffff66'];
+        for (let i = 0; i < 9; i++) { const ind = [0, 1, 2, 2, 1, 2, 3, 1, 0][i] * 22; let x = 20 + ind; for (let j = 0; j < 3; j++) { const w = 30 + ((i * 7 + j * 13) % 5) * 18; rr(x, 52 + i * 28, w, 12, 6, cols[(i + j) % 5]); x += w + 10; } }
+      }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    return new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.25, 1.25, 1.25), toneMapped: false });
+  };
+  // a floor's name, floating at its corner like a tag
+  const tag = (text, color) => {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 112;
+    const g = c.getContext('2d');
+    g.fillStyle = '#0d0a14cc'; g.beginPath(); g.roundRect(4, 14, 504, 84, 42); g.fill();
+    g.strokeStyle = color; g.lineWidth = 3; g.stroke();
+    g.fillStyle = color; g.beginPath(); g.arc(56, 56, 12, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = '600 40px "JetBrains Mono", ui-monospace, monospace'; g.textBaseline = 'middle'; g.fillText(text, 88, 58);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.5 }));
+    sp.scale.set(2.05, 0.45, 1); return sp;
+  };
   const mesh = (geo, mat, parent, x = 0, y = 0, z = 0) => {
     const m = new THREE.Mesh(geo, mats[mat]);
     m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
@@ -59,53 +117,64 @@ export function mountStack(canvas, { progress, reduced }) {
   rimShape.lineTo(R, R - r); rimShape.quadraticCurveTo(R, R, R - r, R); rimShape.lineTo(-R + r, R);
   rimShape.quadraticCurveTo(-R, R, -R, R - r); rimShape.lineTo(-R, -R + r); rimShape.quadraticCurveTo(-R, -R, -R + r, -R);
   const rimPts = rimShape.getPoints(8).map((v) => new THREE.Vector3(v.x, 0, v.y)); rimPts.pop();
-  const rimGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, true, 'catmullrom', 0.05), 220, 0.026, 6, true);
-  const layers = ['pink', 'orange', 'sky', 'sun', 'white'].map((color) => {
-    const g = new THREE.Group(), kit = new THREE.Group();
-    const slab = new THREE.Mesh(slabGeo, new THREE.MeshPhysicalMaterial({ color: C[color], transparent: true, opacity: 0.42, roughness: 0.42, specularIntensity: 0.35, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.9 }));
+  const rimGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, true, 'catmullrom', 0.05), 220, 0.02, 6, true);
+  const trayGeo = box(4.56, 0.08, 4.56, 0.04);
+  const names = ['INTERFACE', 'API', 'QUEUE', 'AI', 'DATA'];
+  const layers = ['pink', 'orange', 'sky', 'sun', 'white'].map((color, i) => {
+    const g = new THREE.Group(), kit = new THREE.Group(), base = new THREE.Color(C[color]);
+    // glass that bends the floors beneath it
+    const slab = new THREE.Mesh(slabGeo, new THREE.MeshPhysicalMaterial({
+      color: base.clone().lerp(new THREE.Color('#ffffff'), 0.55), transmission: 1, thickness: 0.9, ior: 1.5, roughness: 0.16, metalness: 0,
+      attenuationColor: base, attenuationDistance: 1.6, clearcoat: 1, clearcoatRoughness: 0.08, specularIntensity: 1, envMapIntensity: 1.2,
+      emissive: base, emissiveIntensity: 0,
+    }));
     slab.receiveShadow = true; g.add(slab);
-    const base = new THREE.Color(C[color]), rim = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: base }));
-    g.add(rim); kit.position.y = 0.15; g.add(kit); tower.add(g);
-    return { g, kit, rim, slab, base, heat: 0, tick: () => {} };
+    const tray = new THREE.Mesh(trayGeo, mats.metal); tray.position.y = -0.2; tray.receiveShadow = tray.castShadow = true; g.add(tray);
+    const rim = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: base.clone(), toneMapped: false })); rim.position.y = -0.155;
+    const label = tag(`0${i + 1}  ${names[i]}`, C[color]);
+    label.material.depthTest = false; label.renderOrder = 10; label.visible = false;
+    g.add(rim); tower.add(label); kit.position.y = 0.15; g.add(kit); tower.add(g);
+    return { g, kit, rim, slab, label, base, heat: 0, tick: () => {} };
   });
 
   { // interface: two windows and a phone
     const { kit } = layers[0], parts = [];
-    const win = (x, z, w, h, bar) => {
+    // thin dark bezels around lit screens, each showing a real interface
+    const win = (x, z, w, h, kind, accent) => {
       const p = new THREE.Group(); p.position.set(x, 0, z); p.rotation.y = Math.PI / 4; kit.add(p);
-      mesh(box(w, h, 0.12), 'white', p, 0, h / 2 + 0.1, 0);
-      mesh(box(w, 0.2, 0.14, 0.04), bar, p, 0, h, 0.01);
-      mesh(box(w * 0.42, h * 0.42, 0.06, 0.03), bar, p, -w * 0.21, h * 0.46, 0.07);
-      for (let i = 0; i < 3; i++) mesh(box(w * 0.3, 0.08, 0.05, 0.02), 'ink', p, w * 0.26, h * 0.62 - i * 0.2, 0.07);
+      mesh(box(w, h, 0.09, 0.05), 'metal', p, 0, h / 2 + 0.1, 0);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.09, h - 0.09), ui(kind, accent)); scr.position.set(0, h / 2 + 0.1, 0.047); p.add(scr);
       parts.push(p);
     };
-    win(-0.75, -0.75, 2.5, 1.75, 'orange');
-    win(0.95, -0.55, 1.5, 1.1, 'sky');
+    win(-0.75, -0.75, 2.5, 1.6, 'dash', '#ff7a3d');
+    win(0.95, -0.55, 1.5, 1.0, 'code', '#5ccbff');
     const phone = new THREE.Group(); phone.position.set(-0.35, 0, 1.15); phone.rotation.y = Math.PI / 4; kit.add(phone);
-    mesh(box(0.68, 1.3, 0.12, 0.05), 'ink', phone, 0, 0.75, 0);
-    mesh(box(0.56, 1.1, 0.04, 0.02), 'sun', phone, 0, 0.75, 0.06);
-    mesh(box(0.4, 0.24, 0.04, 0.02), 'maroon', phone, 0, 1.05, 0.085);
+    mesh(box(0.66, 1.32, 0.09, 0.09), 'metal', phone, 0, 0.75, 0);
+    const pscr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 1.22), ui('phone', '#ffb61e', 256, 512)); pscr.position.set(0, 0.75, 0.047); phone.add(pscr);
     parts.push(phone);
     layers[0].tick = (t) => parts.forEach((p, i) => { p.position.y = 0.08 + Math.sin(t * 1.3 + i * 1.9) * 0.07; });
   }
   { // API: a field of handlers answering in waves
-    const n = 6, inst = new THREE.InstancedMesh(box(0.38, 1, 0.38, 0.05), new THREE.MeshStandardMaterial({ roughness: 0.62 }), n * n);
-    const m = new THREE.Matrix4(), col = new THREE.Color();
-    inst.castShadow = inst.receiveShadow = true; inst.frustumCulled = false;
-    for (let i = 0; i < n * n; i++) inst.setColorAt(i, col.set([C.maroon, C.maroon, C.orange, C.maroon, C.pink][(i * 7) % 5]));
-    layers[1].kit.add(inst);
+    const n = 6, inst = new THREE.InstancedMesh(box(0.38, 1, 0.38, 0.05), new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.15, envMapIntensity: 1.1 }), n * n);
+    const caps = new THREE.InstancedMesh(box(0.3, 0.04, 0.3, 0.015), new THREE.MeshBasicMaterial({ toneMapped: false }), n * n);
+    const m = new THREE.Matrix4(), col = new THREE.Color(), hot = new THREE.Color(C.sun).multiplyScalar(2.6), cool = new THREE.Color(C.orange).multiplyScalar(0.35);
+    inst.castShadow = inst.receiveShadow = true; inst.frustumCulled = caps.frustumCulled = false;
+    for (let i = 0; i < n * n; i++) { inst.setColorAt(i, col.set([C.maroon, C.maroon, C.ink, C.maroon, C.pink][(i * 7) % 5])); caps.setColorAt(i, cool); }
+    layers[1].kit.add(inst, caps);
     layers[1].tick = (t) => {
       for (let i = 0; i < n * n; i++) {
         const x = i % n, z = (i / n) | 0, h = 0.75 + 0.5 * Math.sin(t * 1.7 - x * 0.75 - z * 0.5);
         m.makeScale(1, h, 1).setPosition((x - 2.5) * 0.52, h / 2, (z - 2.5) * 0.52);
         inst.setMatrixAt(i, m);
+        m.makeTranslation((x - 2.5) * 0.52, h + 0.02, (z - 2.5) * 0.52); caps.setMatrixAt(i, m);
+        caps.setColorAt(i, col.copy(cool).lerp(hot, clamp((h - 0.95) / 0.3) ** 2));
       }
-      inst.instanceMatrix.needsUpdate = true;
+      inst.instanceMatrix.needsUpdate = caps.instanceMatrix.needsUpdate = caps.instanceColor.needsUpdate = true;
     };
   }
   { // queue: parcels on a loop around stacked containers
     const { kit } = layers[2], parcels = [];
-    [['maroon', 0, 0.3, 0.32], ['white', 0, 0.3, -0.32], ['sun', 0, 0.9, 0]].forEach(([c, x, y, z]) => {
+    [['maroon', 0, 0.3, 0.32], ['metal', 0, 0.3, -0.32], ['sun', 0, 0.9, 0]].forEach(([c, x, y, z]) => {
       mesh(box(1.7, 0.56, 0.58, 0.04), c, kit, x, y, z);
       for (let i = 0; i < 6; i++) mesh(box(0.05, 0.44, 0.03, 0.01), 'ink', kit, x - 0.65 + i * 0.26, y, z + 0.29);
     });
@@ -113,7 +182,7 @@ export function mountStack(canvas, { progress, reduced }) {
     belt.rotation.set(-Math.PI / 2, 0, Math.PI / 4); belt.scale.z = 0.2; belt.receiveShadow = true; belt.position.y = 0.03;
     belt.scale.x = belt.scale.y = 1.3;
     kit.add(belt);
-    for (let i = 0; i < 9; i++) parcels.push(mesh(box(0.34, 0.34, 0.34), ['orange', 'sky', 'white'][i % 3], kit));
+    for (let i = 0; i < 9; i++) { const pk = mesh(box(0.3, 0.3, 0.3, 0.06), 'ink', kit); pk.material = i % 3 === 2 ? mats.white : emit(['#ff7a3d', '#5ccbff'][i % 3], 1.4); parcels.push(pk); }
     const S = 1.3;
     layers[2].tick = (t) => parcels.forEach((p, i) => {
       const u = ((t * 0.07 + i / 9) % 1) * 4, s = u | 0, f = (u - s) * 2 * S - S;
@@ -135,17 +204,20 @@ export function mountStack(canvas, { progress, reduced }) {
       r.scale.y = a.distanceTo(b); r.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize());
     }));
     const ball = new THREE.SphereGeometry(0.19, 24, 16);
-    const nodes = pts.map((p, i) => mesh(ball, ['maroon', 'white', 'sky'][i % 3], net, p.x, p.y, p.z));
-    const core = mesh(new THREE.SphereGeometry(0.42, 32, 24), 'sun', net);
+    const nodes = pts.map((p, i) => { const b = mesh(ball, ['maroon', 'white', 'sky'][i % 3], net, p.x, p.y, p.z); if (i % 3 === 2) b.material = emit('#5ccbff', 1.3); return b; });
+    const core = mesh(new THREE.SphereGeometry(0.42, 32, 24), 'sun', net); core.material = emit('#ffb61e', 1.8); core.castShadow = false;
     layers[3].tick = (t) => {
       net.rotation.set(t * 0.18, t * 0.3, 0); core.scale.setScalar(1 + Math.sin(t * 2) * 0.07);
       nodes.forEach((n, i) => n.scale.setScalar(1 + 0.4 * Math.max(0, Math.sin(t * 2.2 - i * 0.9))));
     };
   }
   { // data: four databases, discs lifting as they are read
-    const disc = new THREE.CylinderGeometry(0.62, 0.62, 0.3, 40), discs = [];
+    const disc = new THREE.CylinderGeometry(0.62, 0.62, 0.3, 48), ring = new THREE.CylinderGeometry(0.628, 0.628, 0.035, 48, 1, true), discs = [];
     [['maroon', -0.85, -0.85], ['white', 0.85, -0.85], ['sun', -0.85, 0.85], ['orange', 0.85, 0.85]].forEach(([c, x, z], k) => {
-      for (let i = 0; i < 4; i++) { const d = mesh(disc, i % 2 && c === 'white' ? 'pink' : c, layers[4].kit, x, 0, z); d.userData = { i, k }; discs.push(d); }
+      for (let i = 0; i < 4; i++) {
+        const d = mesh(disc, i % 2 ? 'metal' : c, layers[4].kit, x, 0, z); d.userData = { i, k }; discs.push(d);
+        const led = new THREE.Mesh(ring, glow([C.pink, C.sky, C.sun, C.orange][k], 2)); d.add(led);
+      }
     });
     layers[4].tick = (t) => discs.forEach((d) => {
       const { i, k } = d.userData, open = smooth(Math.sin(t * 0.9 - k * 1.57) * 1.4);
@@ -215,6 +287,7 @@ export function mountStack(canvas, { progress, reduced }) {
   let w = 0, h = 0, p = progress(), px = 0, py = 0, tx = 0, ty = 0, visible = true, raf = 0, last = 0, t = 1.2;
   let born = reduced ? 9 : 0, speed = 0, sent = -1, done = null, slow = 0, frames = 0, odd = false, smoothEdges = true;
   const aim = new THREE.Vector3(), bg = new THREE.Color();
+  let camTurn = Math.PI / 4;
 
   function draw(dt) {
     const narrow = w < 861, a = p - 1, open = smooth(p), end = smooth((p - 5.08) / 0.75);
@@ -238,7 +311,13 @@ export function mountStack(canvas, { progress, reduced }) {
       const here = i === li && end < 0.5 ? 1 : 0;
       l.heat += (here - l.heat) * (1 - Math.exp(-dt * (here ? 14 : 2.6)));
       l.rim.material.color.copy(l.base).multiplyScalar(0.55 + l.heat * (sent >= 0 ? 3.4 : 2));
-      l.slab.material.opacity = 0.4 + l.heat * 0.22;
+      l.slab.material.emissiveIntensity = l.heat * 0.3;
+      // only the floor in view is named, at its corner nearest the camera, once the fly-through starts
+      const want = i === Math.round(clamp(a, 0, 4)) && sent < 0 ? 1 : 0;
+      l.lab = (l.lab || 0) + (want - (l.lab || 0)) * (1 - Math.exp(-dt * 6));
+      const named = l.lab * smooth((p - 0.45) / 0.4) * (1 - out) * (land > 0.98 ? 1 : 0);
+      l.label.visible = named > 0.02; l.label.material.opacity = named;
+      if (l.label.visible) l.label.position.set(Math.sin(camTurn) * 2.6, l.g.position.y + 0.55, Math.cos(camTurn) * 2.6);
       l.tick(t + i);
     });
 
@@ -257,12 +336,15 @@ export function mountStack(canvas, { progress, reduced }) {
     const dist = high / (2 * Math.tan(THREE.MathUtils.degToRad(14)));
     const turn = Math.PI / 4 + (Math.floor(c) + smooth(c - Math.floor(c))) * Math.PI / 2 + px * 0.26 + (reduced ? 0 : Math.sin(t * 0.25) * 0.06) - (1 - smooth(born / 2.2)) * 1.1;
     const tilt = 0.52 - py * 0.13 - swing * 0.3;
+    camTurn = turn;
     aim.set(0, mix(0, (2 - clamp(a, 0, 4)) * gap + 0.75, open), 0);
     camera.position.set(Math.sin(turn) * Math.cos(tilt), Math.sin(tilt), Math.cos(turn) * Math.cos(tilt)).multiplyScalar(dist).add(aim);
     camera.lookAt(aim);
     const ox = narrow ? 0 : -w * 0.25, oy = narrow ? h * mix(0.2, 0.235, open) : 0;
     camera.setViewOffset(w, h, ox, oy, w, h);
     sun.position.set(aim.x - 5, aim.y + 15, 6); sun.target.position.copy(aim);
+    rimA.position.set(aim.x - 9, aim.y + 3, -7); rimA.target.position.copy(aim);
+    rimB.position.set(aim.x + 9, aim.y + 1, -8); rimB.target.position.copy(aim);
 
     U.t.value = t; U.wide.value = narrow ? 0 : 1; U.form.value = smooth((p - 5.15) / 0.8); U.aimY.value = aim.y;
     U.scale.value = narrow ? Math.min(2.2, high * aspect / 4.4) : Math.min(high * 0.24, high * aspect * 0.12);

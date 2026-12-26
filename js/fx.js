@@ -133,7 +133,16 @@ export function knot() {
   const k = $('.knot'); if (!k) return;
   const img = $('img', k);
   const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  if (!reduced && !safari && document.createElement('video').canPlayType('video/webm; codecs="vp9"')) {
+  // first choice: the knot rendered live in WebGL, loaded only as the contact section comes near
+  const gl = !reduced && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  if (gl) {
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      import('./knot3d.js').then((m) => m.mountKnot(k)).catch(() => k.classList.remove('gl-on'));
+    }, { rootMargin: '600px' });
+    near.observe(k);
+  } else if (!reduced && !safari && document.createElement('video').canPlayType('video/webm; codecs="vp9"')) {
     const v = document.createElement('video');
     Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: img.getAttribute('src') });
     v.setAttribute('aria-hidden', 'true'); v.src = 'img/knot.webm';

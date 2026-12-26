@@ -2,7 +2,7 @@ import { $, $$, clamp, reduced, riseHeadings, stretchNames } from './motion.js';
 import { everything } from './fx.js';
 
 stretchNames();
-everything({ revealSel: '.band .eyebrow, .band .lede, .tools, .trace, .jobs article, .awards li, .certs li, .portrait, .nums div, .chart, .term, .does li, .contact-kicker, .ways li, .contact form' });
+everything({ revealSel: '.band .eyebrow, .band .lede, .tools, .trace, .jobs article, .awards li, .certs li, .portrait, .nums div, .chart, .term, .does li, .contact-kicker, .ways li, .contact form, .idea .acts, .idea-art' });
 
 /* ---------- scroll: ground colour, rail, nav, card deck ---------- */
 const journey = $('.journey'), steps = $$('.step'), railBox = $('.rail'), rail = $$('.rail a'), nav = $('.nav'), cases = $$('.case');
@@ -117,8 +117,32 @@ if (!reduced) {
 }
 
 /* ---------- index: search, filter, preview ---------- */
-const items = $$('.index li'), search = $('#projectSearch'), more = $('#moreProjects'), none = $('.none');
+const items = $$('.index li'), search = $('#projectSearch'), more = $('#moreProjects'), none = $('.none'), box = $('.index');
 let filter = 'all', all = false;
+// every project gets a cover for the grid; the two without a screenshot get their initials on a colour of their own
+items.forEach((li) => {
+  const t = document.createElement('div'), name = $('h3', li).textContent, src = li.dataset.img;
+  t.className = 'thumb'; t.setAttribute('aria-hidden', 'true');
+  t.style.setProperty('--hue', [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7));
+  if (src) { const i = new Image(); i.src = src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; t.append(i); }
+  else {
+    // "TuneLink: Music…" becomes TL, "Employee Management System (.NET 8)" becomes EMS
+    const words = name.split(/[:(]/)[0].trim().split(/\s+/), b = document.createElement('b');
+    b.textContent = (words.length > 1 ? words.map((w) => w[0]).join('') : words[0].replace(/[^A-Z]/g, '')).slice(0, 3);
+    t.append(b);
+  }
+  li.prepend(t);
+});
+// cards glide to their new places when the filter, search or layout changes
+const morph = (change) => {
+  if (reduced || !document.startViewTransition) return change(true);
+  items.forEach((li, i) => { li.style.viewTransitionName = `card-${i}`; li.style.viewTransitionClass = 'card'; });
+  document.documentElement.classList.add('vt-cards');
+  document.startViewTransition(() => change(false)).finished.finally(() => {
+    items.forEach((li) => { li.style.viewTransitionName = ''; });
+    document.documentElement.classList.remove('vt-cards');
+  });
+};
 function list(animate = true) {
   const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = items.filter((li) => (filter === 'all' || li.dataset.tags.split(' ').includes(filter)) && words.every((w) => li.dataset.find.includes(w)));
@@ -130,11 +154,20 @@ function list(animate = true) {
   none.hidden = shown.length > 0;
   more.hidden = !browsing; more.textContent = all ? 'Show fewer' : `Show all ${items.length}`; more.setAttribute('aria-expanded', all);
 }
-search.addEventListener('input', () => list());
-more.addEventListener('click', () => { all = !all; list(); if (!all) $('#index').scrollIntoView(); });
+let typing = 0;
+search.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => morph(list), 120); });
+more.addEventListener('click', () => { all = !all; if (all) morph(list); else { list(); $('#index').scrollIntoView(); } });
 $$('.filters button').forEach((b) => b.addEventListener('click', () => {
-  filter = b.dataset.filter; $$('.filters button').forEach((o) => o.setAttribute('aria-pressed', o === b)); list();
+  filter = b.dataset.filter; $$('.filters button').forEach((o) => o.setAttribute('aria-pressed', o === b)); morph(list);
 }));
+const setView = (v) => {
+  box.classList.toggle('grid', v === 'grid');
+  $$('.views button').forEach((o) => o.setAttribute('aria-pressed', o.dataset.view === v));
+  try { localStorage.setItem('view', v); } catch {}
+};
+let saved = 'grid'; try { saved = localStorage.getItem('view') || 'grid'; } catch {}
+setView(saved);
+$$('.views button').forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') morph(() => setView(b.dataset.view)); }));
 list(false);
 
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -145,10 +178,10 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     peek.style.transform = `translate(${cx}px, ${cy}px) rotate(${clamp((mx - cx) / 14, -9, 9)}deg)`;
     if (live) requestAnimationFrame(move);
   };
-  const box = $('.index');
   box.addEventListener('pointermove', (e) => {
     mx = Math.min(e.clientX + 28, innerWidth - 350); my = clamp(e.clientY - 240, 10, innerHeight - 230);
-    const li = e.target.closest('li'), src = li && li.dataset.img;
+    // the grid already shows every cover, so the floating preview is only for the list
+    const li = !box.classList.contains('grid') && e.target.closest('li'), src = li && li.dataset.img;
     if (src && img.getAttribute('src') !== src) img.src = src;
     peek.classList.toggle('on', !!src);
     if (!live) { live = true; cx = mx; cy = my; move(); }
@@ -246,3 +279,161 @@ $$('[data-now]').forEach((b) => b.style.setProperty('--b', Math.min(2028, today.
 /* play the one video only while it is on screen */
 const vio = new IntersectionObserver((es) => es.forEach((e) => { if (ring.matches) return; if (e.isIntersecting && !reduced) e.target.play().catch(() => {}); else e.target.pause(); }));
 $$('.shot video').forEach((v) => vio.observe(v));
+
+/* ---------- marquee: two rows that run faster, and turn round, with the scroll ---------- */
+const marquee = $('.marquee');
+if (marquee && !reduced) {
+  marquee.classList.add('driven');
+  const tracks = $$('.marquee-track', marquee).map((el, i) => ({ el, x: 0, w: 1, dir: i ? 1 : -1 }));
+  const measure = () => tracks.forEach((t) => { t.w = t.el.scrollWidth / 2 || 1; if (t.dir > 0) t.x = -t.w / 2; });
+  let vel = 0, way = 1, prevY = scrollY, prevT = 0, live = false, raf = 0;
+  const roll = (now) => {
+    raf = 0;
+    const dt = Math.min(0.05, (now - prevT) / 1000 || 0); prevT = now;
+    const dy = scrollY - prevY; prevY = scrollY;
+    vel += (dy - vel) * 0.12; if (Math.abs(dy) > 0.5) way = Math.sign(dy);
+    const speed = 42 + Math.min(Math.abs(vel), 80) * 22, skew = clamp(-vel * 0.18, -10, 10);
+    tracks.forEach((t) => {
+      t.x += t.dir * way * speed * dt;
+      t.x = ((t.x % t.w) + t.w) % t.w - t.w;
+      t.el.style.transform = `translate3d(${t.x.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+    });
+    if (live) raf = requestAnimationFrame(roll);
+  };
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !raf) { prevT = performance.now(); prevY = scrollY; raf = requestAnimationFrame(roll); } }).observe(marquee);
+  document.fonts.ready.then(measure); addEventListener('resize', measure); measure();
+}
+
+/* ---------- manifesto: each word lights as the reader reaches it ---------- */
+const man = $('.manifesto');
+if (man) {
+  const words = [], text = $('.manifesto-text', man);
+  const split = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType !== 3) return split(n);
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.append(part); return; }
+      const s = document.createElement('span'); s.className = 'mw'; s.textContent = part; words.push(s); frag.append(s);
+    });
+    n.replaceWith(frag);
+  });
+  split(text);
+  const bar = document.createElement('div'); bar.className = 'manifesto-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+  text.after(bar);
+  if (!reduced) {
+    let q = false;
+    const light = () => {
+      q = false;
+      const b = man.getBoundingClientRect(), k = clamp((innerHeight * 0.35 - b.top) / (b.height - innerHeight * 0.9), 0, 1);
+      const n = Math.round(k * words.length);
+      words.forEach((w, i) => w.classList.toggle('lit', i < n));
+      bar.style.setProperty('--p', k.toFixed(3)); man.style.setProperty('--ox', `${(20 + k * 30).toFixed(1)}%`);
+    };
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(light); } }, { passive: true });
+    addEventListener('resize', light); light();
+  }
+}
+
+/* ---------- services: a vertical label for each closed panel ---------- */
+$$('.does li').forEach((li) => {
+  const v = document.createElement('span'); v.className = 'svc-v'; v.setAttribute('aria-hidden', 'true'); v.textContent = $('h3', li).textContent; li.append(v);
+});
+
+/* ---------- awards lean toward the pointer ---------- */
+if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  $$('.awards li').forEach((c) => {
+    c.addEventListener('pointermove', (e) => {
+      const b = c.getBoundingClientRect();
+      c.style.setProperty('--ry', `${(((e.clientX - b.left) / b.width - 0.5) * 14).toFixed(2)}deg`);
+      c.style.setProperty('--rx', `${(-((e.clientY - b.top) / b.height - 0.5) * 12).toFixed(2)}deg`);
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* footer: a light follows the pointer across the big name */
+  const mark = $('.wordmark'), foot = mark && mark.closest('footer');
+  if (foot) {
+    let gx = -999, gy = -999, cx = -999, cy = -999, on = false;
+    const glide = () => {
+      cx += (gx - cx) * 0.14; cy += (gy - cy) * 0.14;
+      mark.style.setProperty('--wx', `${cx.toFixed(1)}px`); mark.style.setProperty('--wy', `${cy.toFixed(1)}px`);
+      if (on || Math.abs(gx - cx) > 1) requestAnimationFrame(glide);
+    };
+    foot.addEventListener('pointermove', (e) => {
+      const b = mark.getBoundingClientRect(); gx = e.clientX - b.left; gy = e.clientY - b.top;
+      if (!on) { on = true; if (cx < -900) { cx = gx; cy = gy; } requestAnimationFrame(glide); }
+    });
+    foot.addEventListener('pointerleave', () => { on = false; gy = -600; });
+  }
+}
+
+/* ---------- section labels decode, like a terminal settling ---------- */
+if (!reduced) {
+  const glyphs = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/<>_#*+';
+  const decode = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    decode.unobserve(e.target);
+    const node = [...e.target.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!node) return;
+    const final = node.textContent, at = [...final].map((_, i) => i / final.length * 520 + Math.random() * 380), t0 = performance.now();
+    const step = (now) => {
+      const t = now - t0;
+      node.textContent = [...final].map((ch, i) => (ch === ' ' || t >= at[i] ? ch : glyphs[(Math.random() * glyphs.length) | 0])).join('');
+      if (t < 920) requestAnimationFrame(step); else node.textContent = final;
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 1 });
+  $$('.band .eyebrow, .manifesto .eyebrow').forEach((e) => decode.observe(e));
+}
+
+/* ---------- 3D renders play only while they are on screen ---------- */
+const v3 = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting && !reduced) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: '150px' });
+$$('video.v3d').forEach((v) => v3.observe(v));
+
+/* ---------- the portrait turns over ---------- */
+const portrait = $('.portrait'), flipBtn = $('.flip-btn');
+if (portrait && flipBtn) {
+  const label = $('span', flipBtn);
+  flipBtn.addEventListener('click', () => {
+    const on = portrait.classList.toggle('flipped');
+    flipBtn.setAttribute('aria-pressed', on); label.textContent = on ? 'Back to the photo' : 'See me in 3D';
+    const v = $('.back video', portrait); if (on && v && !reduced) v.play().catch(() => {});
+  });
+}
+
+/* ---------- pointer depth: cards lean, renders drift ---------- */
+if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const lean = (el, maxX, maxY, extra) => {
+    el.addEventListener('pointermove', (e) => {
+      const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      el.style.setProperty('--ry', `${((x - 0.5) * maxY).toFixed(2)}deg`); el.style.setProperty('--rx', `${(-(y - 0.5) * maxX).toFixed(2)}deg`);
+      if (extra) extra(el, x, y);
+    });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); if (extra) extra(el, 0.5, 0.5); });
+  };
+  // archive covers: the card tilts, the light follows, the picture slides the other way
+  items.forEach((li) => lean(li, 8, 10, (el, x, y) => {
+    if (!box.classList.contains('grid')) return;
+    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`); el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+    el.style.setProperty('--px', `${((0.5 - x) * 14).toFixed(1)}px`); el.style.setProperty('--py', `${((0.5 - y) * 10).toFixed(1)}px`);
+  }));
+  if (portrait) lean(portrait, 10, 14);
+  const idea = $('.idea'), tilt = $('.idea-tilt');
+  if (idea && tilt) {
+    idea.addEventListener('pointermove', (e) => {
+      const b = idea.getBoundingClientRect();
+      tilt.style.setProperty('--ry', `${(((e.clientX - b.left) / b.width - 0.5) * 30).toFixed(2)}deg`);
+      tilt.style.setProperty('--rx', `${(-((e.clientY - b.top) / b.height - 0.5) * 22).toFixed(2)}deg`);
+    });
+    idea.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+  const desk = $('.float3d.desk'), career = $('.career');
+  if (desk) career.addEventListener('pointermove', (e) => {
+    desk.style.setProperty('--fx', `${((e.clientX / innerWidth - 0.5) * -30).toFixed(1)}px`);
+    desk.style.setProperty('--fy', `${((e.clientY / innerHeight - 0.5) * -20).toFixed(1)}px`);
+  });
+}

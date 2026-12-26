@@ -451,10 +451,8 @@
   </div>
 
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span>
-      <span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span>
-    </div>
+    <div class="marquee-row"><div class="marquee-track"><span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span><span>React</span><span>Next.js</span><span>Spring Boot</span><span>.NET 8</span><span>TypeScript</span><span>Flutter</span><span>Kotlin</span><span>PostgreSQL</span><span>MongoDB</span></div></div>
+    <div class="marquee-row alt"><div class="marquee-track"><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span><span>Redis</span><span>RabbitMQ</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Gemini</span><span>Llama 3</span><span>Three.js</span><span>Blender</span><span>Redis</span></div></div>
   </div>
 
   <section class="band work" id="portfolio">
@@ -546,6 +544,10 @@
           <button type="button" data-filter="ai-cloud" aria-pressed="false">AI, cloud and security 10</button>
           <button type="button" data-filter="mobile" aria-pressed="false">Mobile 7</button>
           <button type="button" data-filter="branding" aria-pressed="false">Branding 2</button>
+        </div>
+        <div class="views" role="group" aria-label="Layout">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </div>
       </div>
       <p class="count" role="status"></p>
@@ -746,8 +748,16 @@
     </div>
   </section>
 
+  <section class="manifesto" aria-label="How I work">
+    <div class="manifesto-pin">
+      <p class="eyebrow"><span>&#10022;</span> How I work</p>
+      <p class="manifesto-text">I build systems that stay <em>fast</em>, <em>secure</em> and easy to change, from the pixels people touch to the rows in the database. A complex backend should feel <em>effortless</em> to the person using it.</p>
+    </div>
+  </section>
+
   <section class="band career" id="experience">
     <div class="wrap">
+      <div class="float3d desk" aria-hidden="true"><video class="v3d" muted loop playsinline preload="none" width="768" height="512" poster="img/hero-3d-poster.png" aria-hidden="true"><source src="img/hero-3d.webm" type="video/webm" /><source src="img/hero-3d.mp4" type="video/mp4" /></video></div>
       <p class="eyebrow"><span>03</span> Experience</p>
       <h2>Ten years, traced like a request</h2>
       <div class="trace">
@@ -780,7 +790,7 @@
         </article>
       </div>
       <ul class="awards" id="awards">
-        <li class="spot"><b>3×</b><h3>Dean's List, SLIIT</h3><p>Year 1 semester 2, year 2 semester 1 and year 2 semester 2, each with a semester GPA above 3.70.</p></li>
+        <li class="spot has-trophy"><video class="v3d trophy" muted loop playsinline preload="none" width="256" height="256" poster="img/trophy-poster.png" aria-hidden="true"><source src="img/trophy-3d.webm" type="video/webm" /><source src="img/trophy-3d.mp4" type="video/mp4" /></video><b>3×</b><h3>Dean's List, SLIIT</h3><p>Year 1 semester 2, year 2 semester 1 and year 2 semester 2, each with a semester GPA above 3.70.</p></li>
         <li class="spot"><b>2nd</b><h3>SLIIT MS Club Mini Hackathon 2025</h3><p>1st Runners-Up with Team Nexor, for rapid problem solving and prototyping.</p></li>
         <li class="spot"><b>Top 10</b><h3>ReviveNation CodeFest 2025</h3><p>Finalist at the national hackathon with e-Grama, a digital certificate platform.</p></li>
       </ul>
@@ -810,13 +820,19 @@
   <section class="band" id="about">
     <div class="wrap">
       <div class="about-grid">
-        <div class="portrait"><img src="img/opt/itz-me.webp" width="720" height="960" alt="Sakith Liyanage drinking from a paper cup under a blue sky" loading="lazy" /></div>
+        <div class="portrait">
+          <div class="flip">
+            <div class="face front"><img src="img/opt/itz-me.webp" width="720" height="960" alt="Sakith Liyanage drinking from a paper cup under a blue sky" loading="lazy" /></div>
+            <div class="face back" aria-hidden="true"><video class="v3d" muted loop playsinline preload="none" width="640" height="640" poster="img/about-avatar-poster.png" aria-hidden="true"><source src="img/about-avatar.webm" type="video/webm" /><source src="img/about-avatar.mp4" type="video/mp4" /></video><span>Me, in 3D</span></div>
+          </div>
+          <button type="button" class="flip-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span>See me in 3D</span></button>
+        </div>
         <div>
           <p class="eyebrow"><span>04</span> About</p>
           <h2>Hi, I'm Sakith</h2>
           <p class="lede">I work as a software engineer at Data Management Systems while finishing my software engineering degree at SLIIT. I have been writing code for more than five years.</p>
           <p>Most of that time has gone into full-stack work: React and Next.js at the front, Spring Boot and .NET behind it, mobile apps beside it, and lately AI running through all of it. Recent builds include Solvance, HEART and BizPilot AI.</p>
-          <p>I care about clean architecture, security by default, performance you can measure, and visual craft. A complex backend should feel effortless to the person using it.</p>
+          <p>I care about clean architecture, security by default, performance you can measure, and visual craft.</p>
           <dl class="nums">
             <div><dt>public repositories</dt><dd>42</dd></div>
             <div><dt>contributions this past year</dt><dd>1,650+</dd></div>
@@ -824,7 +840,7 @@
             <div><dt>LinkedIn connections</dt><dd>500+</dd></div>
           </dl>
           <div class="chart">
-            <img src="https://ghchart.rshah.org/7d0f33/SakithLiyanage" width="663" height="104" alt="Sakith's GitHub contributions over the past year" loading="lazy" />
+            <img src="https://ghchart.rshah.org/e09700/SakithLiyanage" width="663" height="104" alt="Sakith's GitHub contributions over the past year" loading="lazy" />
             <p><a href="https://github.com/SakithLiyanage" target="_blank" rel="noopener noreferrer">GitHub profile</a> &nbsp; <a href="https://github.com/SakithLiyanage?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories</a> &nbsp; <a href="https://www.linkedin.com/in/sakith-chanlaka/details/projects/" target="_blank" rel="noopener noreferrer">Projects on LinkedIn</a></p>
           </div>
         </div>
@@ -843,13 +859,24 @@
       <p class="eyebrow"><span>05</span> Services</p>
       <h2>What I can take on</h2>
       <ul>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="M7 9l2 2-2 2M12 13h4"/></svg></span><span class="svc-no">01</span><h3>Full-Stack Application Development</h3><p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p></li>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="svc-no">02</span><h3>Enterprise Backend Development</h3><p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p></li>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></span><span class="svc-no">03</span><h3>Cloud &amp; DevOps Engineering</h3><p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p></li>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span class="svc-no">04</span><h3>AI Integration</h3><p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p></li>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="svc-no">05</span><h3>Mobile Application Development</h3><p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p></li>
-        <li class="spot"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="svc-no">06</span><h3>UI/UX &amp; Interactive Web Experiences</h3><p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--sun)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="M7 9l2 2-2 2M12 13h4"/></svg></span><span class="svc-no">01</span><h3>Full-Stack Application Development</h3><p>Production web platforms engineered end-to-end with React, Next.js, TypeScript, Tailwind CSS, and clean modular architectures.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--orange)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="svc-no">02</span><h3>Enterprise Backend Development</h3><p>Scalable REST APIs, microservices, and transactional databases using Java Spring Boot, ASP.NET Core (.NET 8), Node.js, PostgreSQL, and MongoDB.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--sky)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></svg></span><span class="svc-no">03</span><h3>Cloud &amp; DevOps Engineering</h3><p>Containerized deployments, asynchronous messaging, and cloud operations with Docker, Kubernetes, RabbitMQ, AWS, and CI/CD pipelines.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--violet)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span class="svc-no">04</span><h3>AI Integration</h3><p>Practical LLM assistants, OCR pipelines, and vision-language workflows powered by Google Gemini, Groq Llama 3, Qwen2-VL, and OpenRouter.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--pink)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg></span><span class="svc-no">05</span><h3>Mobile Application Development</h3><p>Cross-platform Flutter (Dart) and native Android (Kotlin/Java) apps featuring maps, offline resilience, and real-time analytics.</p></li>
+        <li class="spot" tabindex="0" style="--c:var(--butter)"><span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><span class="svc-no">06</span><h3>UI/UX &amp; Interactive Web Experiences</h3><p>Editorial interfaces, Figma design systems, WebGL/Three.js scenes, and Blender 3D product visuals engineered for performance.</p></li>
       </ul>
+    </div>
+  </section>
+  <section class="band idea" aria-label="Start a project">
+    <div class="wrap idea-grid">
+      <div>
+        <p class="eyebrow"><span>&#10022;</span> Next step</p>
+        <h2>Got an idea worth building?</h2>
+        <p class="lede">Tell me what it should do. I will come back with how I would build it, what it needs, and how long it takes.</p>
+        <div class="acts"><a class="btn solid" href="#contact"><span>Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="https://api.whatsapp.com/send?phone=94769092755" target="_blank" rel="noopener noreferrer"><span>Message on WhatsApp</span></a></div>
+      </div>
+      <div class="idea-art" aria-hidden="true"><div class="idea-tilt"><video class="v3d" muted loop playsinline preload="none" width="640" height="640" poster="img/idea-poster.png" aria-hidden="true"><source src="img/idea-animation.webm" type="video/webm" /><source src="img/idea-animation.mp4" type="video/mp4" /></video></div></div>
     </div>
   </section>
   </main>
